@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"/>
 <meta name="theme-color" content="#090b0c"/>
 <title>RR: CyberScout Field Deck</title>
+<link rel="manifest" href="/manifest.webmanifest"/><link rel="icon" href="/icon.svg" type="image/svg+xml"/>
 <style>
 html,body{margin:0;background:#090b0c;color:#f2f4f5;font-family:system-ui,sans-serif}
 #boot-screen{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;background:#080a0b;text-align:center}
@@ -26,7 +27,7 @@ html,body{margin:0;background:#090b0c;color:#f2f4f5;font-family:system-ui,sans-s
 <svg class="boot-mark" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="39" stroke="#34413c" fill="none"/><circle cx="50" cy="50" r="31" stroke="#71f59c" stroke-width="1.5" fill="none"/><path d="M50 3 V22 M50 78 V97 M3 50 H22 M78 50 H97" stroke="#71f59c" stroke-width="2"/><path d="M50 27 L64 64 L50 56 L36 64 Z" fill="#71f59c"/><circle cx="50" cy="50" r="3" fill="#080a0b"/></svg>
 <h1 class="boot-title">RR: CyberScout</h1><div class="boot-subtitle">FIELD DECK</div>
 <div class="boot-track" aria-hidden="true"><span></span></div><div class="boot-status">INITIALIZING FIELD SYSTEMS</div>
-<div class="boot-tagline">INDEPENDENT · OFFLINE · READY</div><div id="boot-error" hidden>Unable to start the application. Check your connection and reload.<br/><button onclick="location.reload()">Reload</button></div>
+<div class="boot-tagline">INDEPENDENT · FIELD SYSTEM</div><div id="boot-error" hidden>Unable to start the application. Check your connection and reload.<br/><button onclick="location.reload()">Reload</button></div>
 <noscript>JavaScript is required to start CyberScout.</noscript>
 </div></div><div id="root"></div>
 <script>window.addEventListener('error',function(e){if(document.getElementById('boot-screen')){document.getElementById('boot-error').hidden=false;document.querySelector('.boot-track').hidden=true;document.querySelector('.boot-status').textContent='STARTUP FAILED'}},true);window.addEventListener('unhandledrejection',function(){if(document.getElementById('boot-screen'))document.getElementById('boot-error').hidden=false;});</script>

@@ -23,3 +23,6 @@ Map data: © OpenStreetMap contributors; online map provider: OpenFreeMap. Prese
 
 ## v0.2.0
 Searchable curated reference index, online Wikipedia search with locally saved introductions, local document import/export/delete (IndexedDB), emergency checklist, unit conversion and settings. Chat can surface references by keyword, not generative AI. Explicit online map lookup can retrieve approximate terrain elevation (Copernicus/Open-Meteo). Browser storage is not an encrypted vault. Full offline assets and emergency-grade verification remain future work.
+
+## v0.3.0
+Local chat history, user-configured OpenAI-compatible connections (OpenRouter session key or loopback server), service-worker shell precache, document reader (PDF/image/plain text), local waypoints and online map lookup improvements. No AI key or model is bundled. Hosted AI sends prompts to the chosen provider, which may charge. Offline shell does not include global tiles or new online results. Browser data can be cleared; do not use as an emergency-ready system.
