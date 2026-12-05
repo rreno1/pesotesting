@@ -44,3 +44,6 @@ The build automatically extracts four PMTiles datasets from a pinned official Op
 
 ## Philippines map package (v0.4.0)
 Maps automatically switches between online and packaged vector tiles, with nationwide Philippines zoom-14 coverage after its separate verified download. See docs/PHILIPPINES-MAPS.md.
+
+## Administrative boundaries (v0.4.0)
+Bundled indicative Philippine barangay geography, local point-in-polygon lookup, PSGC search and shared map overlay. See docs/ADMINISTRATIVE-MAPS.md. Run `npm run test:geo` after preparing the map data.

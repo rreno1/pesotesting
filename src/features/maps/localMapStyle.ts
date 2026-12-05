@@ -1,3 +1,0 @@
-import type {StyleSpecification} from 'maplibre-gl';
-import type {LocalMap} from './localMapStore';
-export function localMapStyle(m:LocalMap):StyleSpecification{return {version:8,sources:{local:{type:'geojson',data:m.data}},layers:[{id:'background',type:'background',paint:{'background-color':'#090b0c'}},{id:'areas',type:'fill',source:'local',filter:['==','$type','Polygon'],paint:{'fill-color':'#15191c','fill-opacity':0.8,'fill-outline-color':'#d5dadc'}},{id:'lines',type:'line',source:'local',filter:['==','$type','LineString'],paint:{'line-color':'#d5dadc','line-width':1.5}},{id:'points',type:'circle',source:'local',filter:['==','$type','Point'],paint:{'circle-radius':4,'circle-color':'#d5dadc'}}]}}
