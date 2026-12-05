@@ -38,3 +38,6 @@ Feature screens are lazy-loaded except chat. Data keys, service worker path, pro
 
 ## v0.4.0
 Offline data manager: three built-in source-attributed preparedness notes, imported plain-text knowledge packs, local regional GeoJSON rendering, storage estimates and persistence request. No full worldwide vector tile pack, offline routing or address index is included. Imported sources are unverified, and map data must be supplied by the user under appropriate license. See docs/OFFLINE-DATA.md.
+
+## Packaged maps (v0.4.0)
+The build automatically extracts four PMTiles datasets from a pinned official OpenFreeMap downloadable archive. All maps use the same MapLibre style and controls. The service worker pre-caches the local archives, glyphs and offline name index; no user imports. World/Philippines overview and Hilongos–Bato/Tacloban–Palo street detail are bundled. The browser prototype is not a full-world offline street map. Run `npm run prepare:maps` on Linux or set PMTILES_CLI to an installed CLI on other platforms. See docs/PACKAGED-MAPS.md.

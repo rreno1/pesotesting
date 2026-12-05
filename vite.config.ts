@@ -1,6 +1,10 @@
+import {readdirSync} from 'node:fs';
+import {join} from 'node:path';
 import {defineConfig} from 'vite';
 export default defineConfig({plugins:[{name:'cyberscout-offline-shell',apply:'build',enforce:'post',generateBundle(_,bundle){
-const assets=['/index.html','/manifest.webmanifest','/icon.svg',...Object.keys(bundle).filter(n=>n!=='index.html'&&n!=='sw.js').map(n=>'/'+n)];
+function walk(dir:string):string[]{return readdirSync(dir,{withFileTypes:true}).flatMap(e=>e.isDirectory()?walk(join(dir,e.name)):[join(dir,e.name)])}
+const packaged=walk('public/maps').filter(p=>!p.endsWith('.tmp')).map(p=>'/'+p.slice('public/'.length));
+const assets=[...packaged,'/index.html','/manifest.webmanifest','/icon.svg',...Object.keys(bundle).filter(n=>n!=='index.html'&&n!=='sw.js').map(n=>'/'+n)];
 const cache='cyberscout-shell-'+Date.now().toString(36)+'-'+Object.keys(bundle).join('|').split('').reduce((a,c)=>((a*31+c.charCodeAt(0))>>>0),0).toString(36);
 const source=[
 'const CACHE='+JSON.stringify(cache)+';const ASSETS='+JSON.stringify([...new Set(assets)])+';',
