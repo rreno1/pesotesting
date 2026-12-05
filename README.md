@@ -26,3 +26,12 @@ Searchable curated reference index, online Wikipedia search with locally saved i
 
 ## v0.3.0
 Local chat history, user-configured OpenAI-compatible connections (OpenRouter session key or loopback server), service-worker shell precache, document reader (PDF/image/plain text), local waypoints and online map lookup improvements. No AI key or model is bundled. Hosted AI sends prompts to the chosen provider, which may charge. Offline shell does not include global tiles or new online results. Browser data can be cleared; do not use as an emergency-ready system.
+
+## Architecture (v0.3.1)
+- app/: shell, module registry, version
+- core/: browser GPS adapter, local storage, offline shell registration
+- features/: chat, maps, library, encyclopedia, documents, utilities, settings
+- shared/ui/: reusable loading indicator
+- styles/: separate base, chat, map, module, reader and responsive styles
+
+Feature screens are lazy-loaded except chat. Data keys, service worker path, provider settings and map functionality are preserved. See docs/ARCHITECTURE.md for maintenance notes.

@@ -1,8 +1,8 @@
 import {useEffect,useState,useRef} from 'react';
 import {getDocument,GlobalWorkerOptions,type PDFDocumentProxy,type RenderTask} from 'pdfjs-dist';
 import worker from 'pdfjs-dist/build/pdf.worker.min.mjs?url';
-import {Spinner} from './Spinner';
-import type {SavedDocument} from './storage';
+import {Spinner} from '../../shared/ui/Spinner';
+import type {SavedDocument} from './documentStore';
 GlobalWorkerOptions.workerSrc=worker;
 export function DocumentReader({doc,close}:{doc:SavedDocument;close:()=>void}){const [pdf,setPdf]=useState<PDFDocumentProxy>(),[page,setPage]=useState(1),[zoom,setZoom]=useState(1),[text,setText]=useState(''),[url,setUrl]=useState(''),[error,setError]=useState(''),[busy,setBusy]=useState(true);const canvas=useRef<HTMLCanvasElement>(null);const isPdf=/\.pdf$/i.test(doc.name),isImage=/\.(png|jpe?g|webp|gif)$/i.test(doc.name);
 useEffect(()=>{let active=true;let task:ReturnType<typeof getDocument>|undefined;let object='';setBusy(true);setError('');if(isPdf){doc.blob.arrayBuffer().then(b=>{if(!active)return;task=getDocument({data:new Uint8Array(b),isEvalSupported:false});return task.promise}).then(p=>{if(active&&p)setPdf(p)}).catch(()=>{if(active)setError('Unable to open PDF. Try downloading the original.')}).finally(()=>{if(active)setBusy(false)})}else if(isImage){object=URL.createObjectURL(doc.blob);setUrl(object);setBusy(false)}else{doc.blob.slice(0,2*1024*1024).text().then(t=>{if(active)setText(t)}).catch(()=>{if(active)setError('Unable to read text.')}).finally(()=>{if(active)setBusy(false)})}return()=>{active=false;void task?.destroy().catch(()=>{});if(object)URL.revokeObjectURL(object)}},[doc,isPdf,isImage]);

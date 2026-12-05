@@ -1,0 +1,31 @@
+*{box-sizing:border-box}
+html,body,#root{height:100%;margin:0}
+body{font-family:Inter,system-ui,sans-serif;background:#090b0c;color:#e5e9eb}
+button,input{font:inherit}
+button{cursor:pointer;color:inherit}
+button:disabled{opacity:.45;cursor:default}
+button:focus-visible,input:focus-visible{outline:2px solid #71f59c;outline-offset:2px}
+.app{height:100dvh;display:flex;flex-direction:column;overflow:hidden}
+header{height:58px;flex:none;border-bottom:1px solid #242a2e;display:flex;align-items:center;gap:13px;padding:0 20px;background:#0d1012}
+.icon{display:grid;place-items:center;border:0;background:transparent;padding:7px;border-radius:8px}
+.icon:hover{background:#22292d}
+.brand{font-weight:650;letter-spacing:-.04em;white-space:nowrap}
+.brand span{color:#71f59c}
+.brand small{color:#909ba3;font-size:12px;font-weight:400;letter-spacing:0}
+.status{margin-left:auto;display:flex;align-items:center;gap:6px;font-size:10px;color:#a2adb4;letter-spacing:.08em;white-space:nowrap}
+.dot{display:inline-block;width:6px;height:6px;border-radius:50%;background:#71f59c}
+.scrim{position:fixed;inset:0;z-index:20;background:#0009;backdrop-filter:blur(3px)}
+aside{height:100%;width:min(310px,88vw);background:#111619;border-right:1px solid #30383d;display:flex;flex-direction:column;padding:16px}
+.drawer-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:24px}
+nav{display:grid;gap:4px;overflow:auto}
+nav button{display:flex;align-items:center;gap:12px;background:none;border:0;padding:12px;border-radius:9px;text-align:left;color:#b5c0c6}
+nav button.selected,nav button:hover{background:#222a2d;color:#71f59c}
+footer{margin-top:auto;color:#87949c;font-size:12px;padding:12px}
+.action{display:flex;align-items:center;gap:7px;background:#1a2d23;border:1px solid #304a38;color:#9ff7b9;border-radius:8px;padding:9px 12px;margin-top:10px;font-size:12px}
+.muted{color:#a2adb4;font-size:12px}
+/* Shared lightweight busy indicators */
+.spinner{display:inline-block;width:19px;height:19px;flex:none;border:2px solid #3a454a;border-top-color:#71f59c;border-radius:50%;animation:spin .75s linear infinite;vertical-align:middle}
+.loading-inline{display:flex;align-items:center;gap:8px}
+.module-loading{flex:1;display:grid;place-items:center}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.spinner{animation:none;border-color:#71f59c #3a454a #3a454a #3a454a}}

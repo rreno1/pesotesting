@@ -1,27 +1,15 @@
 import {useEffect,useRef,useState} from 'react';
-import maplibregl,{type Map as GLMap,type StyleSpecification,type LayerSpecification} from 'maplibre-gl';
+import maplibregl,{type Map as GLMap} from 'maplibre-gl';
 import {LocateFixed, Plus, Minus, X, MapPin, Globe, Satellite} from 'lucide-react';
 import 'maplibre-gl/dist/maplibre-gl.css';
 import './map-tools.css';
-import {Spinner} from './Spinner';
-import {readLocal,writeLocal} from './storage';
-export type Position={lat:number;lon:number;accuracy?:number;altitude?:number|null};
+import {Spinner} from '../../shared/ui/Spinner';
+import {readLocal,writeLocal} from '../../core/storage/localStorage';
+import type {Position} from '../../core/location/types';
+import {getCurrentPosition} from '../../core/location/browserLocation';
+import {loadStyle} from './mapStyle';
 type Waypoint={id:string;name:string;position:Position};
 type Place={name:string;address:string;road?:string;barangay?:string};
-const STYLE='https://tiles.openfreemap.org/styles/liberty';
-async function loadStyle():Promise<StyleSpecification>{
- const res=await fetch(STYLE);if(!res.ok)throw Error('Map style unavailable');const style=await res.json() as StyleSpecification;
- const layers=style.layers.filter(l=>!(/building|housenumber|poi|hillshade|satellite|landuse|landcover|park/i.test(l.id)||('source-layer' in l&&/building|poi|landuse|landcover/i.test(String(l['source-layer'])))));
- style.layers=layers.map(l=>{
- const id=l.id.toLowerCase(); const copy={...l,paint:{...('paint' in l?l.paint:{})}} as LayerSpecification;
- const paint=(copy as unknown as {paint:Record<string,unknown>}).paint;
- if(l.type==='background')paint['background-color']='#090b0c';
- if(l.type==='fill'){paint['fill-color']=id.includes('water')?'#090b0c':'#14191c';paint['fill-outline-color']='#555e64';delete paint['fill-pattern'];}
- if(l.type==='line'){paint['line-color']=/boundary|admin/.test(id)?'#717b80':/water/.test(id)?'#78858d':/motorway|trunk|primary/.test(id)?'#e1e5e8':'#9aa4aa';delete paint['line-pattern'];}
- if(l.type==='symbol'){paint['text-color']='#e5e9eb';paint['text-halo-color']='#090b0c';paint['text-halo-width']=1.5; if('layout' in copy){const layout={...copy.layout} as Record<string,unknown>;delete layout['icon-image'];(copy as unknown as {layout:Record<string,unknown>}).layout=layout;}}
- return copy;
- });return style;
-}
 export function FieldMap({target}:{target?:Position}){
  const el=useRef<HTMLDivElement>(null),map=useRef<GLMap|null>(null),marker=useRef<maplibregl.Marker|null>(null);
  const activePoint=useRef<Position|undefined>(target),request=useRef<AbortController|null>(null);
@@ -32,8 +20,8 @@ export function FieldMap({target}:{target?:Position}){
  useEffect(()=>{let live=true;let instance:GLMap|undefined;loadStyle().then(style=>{if(!live||!el.current)return;instance=new maplibregl.Map({container:el.current,style,center:target?[target.lon,target.lat]:[0,15],zoom:target?14:1.25,attributionControl:false,pitchWithRotate:false,dragRotate:false,maxPitch:0});map.current=instance;instance.addControl(new maplibregl.AttributionControl({compact:true}));instance.touchZoomRotate.disableRotation();instance.on('load',()=>{if(live)setState('')});instance.on('error',()=>{if(live)setState('Some online map data may be unavailable.')});instance.on('click',e=>{setCurrent(false);setPoint({lat:e.lngLat.lat,lon:e.lngLat.lng})}); if(activePoint.current)showMarker(activePoint.current,instance,marker);}).catch(()=>{if(live)setState('Map unavailable. This preview needs internet.');});return()=>{live=false;request.current?.abort();searchRequest.current?.abort();routeRequest.current?.abort();marker.current?.remove();marker.current=null;instance?.remove();map.current=null}},[]);
  useEffect(()=>{activePoint.current=point;request.current?.abort();routeRequest.current?.abort();setRouting(false);setRouteInfo('');const g=map.current;if(g?.getLayer('field-route-line'))g.removeLayer('field-route-line');if(g?.getSource('field-route'))g.removeSource('field-route');setElevation(undefined);if(!point){marker.current?.remove();marker.current=null;setPlace(undefined);return} if(map.current){showMarker(point,map.current,marker);map.current.flyTo({center:[point.lon,point.lat],zoom:Math.max(map.current.getZoom(),13),essential:true})}setPlace(undefined);setLookup('Coordinates available · place lookup not requested');},[point]);
  async function lookupPlace(){if(!point)return;if(Date.now()-lastGeocode.current<1100){setLookup('Please retry in a moment.');return}lastGeocode.current=Date.now();const p=point;request.current?.abort();const c=new AbortController();request.current=c;setLookup('Looking up place…');try{const response=await fetch('https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat='+encodeURIComponent(p.lat)+'&lon='+encodeURIComponent(p.lon)+'&zoom=18&addressdetails=1',{headers:{Accept:'application/json'},signal:c.signal});if(!response.ok)throw Error();const d=await response.json();if(d.error)throw Error();if(c.signal.aborted||activePoint.current!==p)return;const a=d.address??{};setPlace({name:d.name||a.village||a.suburb||a.city||a.town||'Selected location',address:[a.city||a.town||a.municipality,a.state,a.country].filter(Boolean).join(', '),road:a.road,barangay:a.quarter||a.suburb||a.village});setLookup('Online place lookup · OpenStreetMap contributors')}catch{if(!c.signal.aborted&&activePoint.current===p)setLookup('Place name unavailable. Coordinates are still shown.');}if(!c.signal.aborted){try{const r=await fetch('https://api.open-meteo.com/v1/elevation?latitude='+encodeURIComponent(p.lat)+'&longitude='+encodeURIComponent(p.lon),{signal:c.signal});if(!r.ok)throw Error();const d=await r.json();if(!c.signal.aborted&&activePoint.current===p&&typeof d.elevation?.[0]==='number')setElevation(d.elevation[0]);}catch{/* elevation remains unavailable */}}}
- function locate(){if(!navigator.geolocation){setState('Location unavailable on this device');return}setGps(true);navigator.geolocation.getCurrentPosition(v=>{setGps(false);setCurrent(true);setState('');const p={lat:v.coords.latitude,lon:v.coords.longitude,accuracy:v.coords.accuracy,altitude:v.coords.altitude};setLastFix(p);setPoint(p)},()=>{setGps(false);setState('Location permission denied or position unavailable.')},{enableHighAccuracy:true,timeout:15000,maximumAge:0})}
-function savePoint(){if(!point)return;const name=prompt('Waypoint name',place?.name||'Saved location');if(!name?.trim())return;const next=[{id:crypto.randomUUID(),name:name.trim().slice(0,100),position:point},...waypoints];if(writeLocal('waypoints',next)){setWaypoints(next);setShowSaved(true)}else setSearchError('Unable to save waypoint.')}
+ async function locate(){if(gps)return;setGps(true);try{const p=await getCurrentPosition();setCurrent(true);setState('');setLastFix(p);setPoint(p)}catch{setState('Location permission denied or position unavailable.')}finally{setGps(false)}}
+ function savePoint(){if(!point)return;const name=prompt('Waypoint name',place?.name||'Saved location');if(!name?.trim())return;const next=[{id:crypto.randomUUID(),name:name.trim().slice(0,100),position:point},...waypoints];if(writeLocal('waypoints',next)){setWaypoints(next);setShowSaved(true)}else setSearchError('Unable to save waypoint.')}
  function removeWaypoint(id:string){if(!confirm('Remove this waypoint?'))return;const next=waypoints.filter(w=>w.id!==id);if(writeLocal('waypoints',next))setWaypoints(next);else setSearchError('Unable to remove waypoint.')}
  async function search(e:React.FormEvent){e.preventDefault();if(!query.trim()||searching)return;if(Date.now()-lastGeocode.current<1100){setSearchError('Please retry in a moment.');return}lastGeocode.current=Date.now();searchRequest.current?.abort();const c=new AbortController();searchRequest.current=c;setSearching(true);setResults([]);setSearchError('');try{const u=new URL('https://nominatim.openstreetmap.org/search');u.search=new URLSearchParams({q:query.trim(),format:'jsonv2',limit:'5'}).toString();const r=await fetch(u,{signal:c.signal});if(!r.ok)throw Error();const list=await r.json();if(!Array.isArray(list))throw Error();if(!c.signal.aborted){const found=list.map(x=>({name:String(x.display_name),position:{lat:Number(x.lat),lon:Number(x.lon)}})).filter(x=>Number.isFinite(x.position.lat)&&Number.isFinite(x.position.lon));setResults(found);if(!found.length)setSearchError('No matching places.')}}catch{if(!c.signal.aborted)setSearchError('Online place search unavailable.')}finally{if(!c.signal.aborted)setSearching(false)}}
  function clearRoute(){routeRequest.current?.abort();setRouting(false);setRouteInfo('');const g=map.current;if(g?.getLayer('field-route-line'))g.removeLayer('field-route-line');if(g?.getSource('field-route'))g.removeSource('field-route')}

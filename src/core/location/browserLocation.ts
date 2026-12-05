@@ -1,0 +1,2 @@
+import type {Position} from './types';
+export function getCurrentPosition():Promise<Position>{return new Promise((resolve,reject)=>{if(!navigator.geolocation){reject(new Error('Location unavailable'));return}navigator.geolocation.getCurrentPosition(v=>resolve({lat:v.coords.latitude,lon:v.coords.longitude,accuracy:v.coords.accuracy,altitude:v.coords.altitude}),reject,{enableHighAccuracy:true,timeout:15000,maximumAge:0})});}

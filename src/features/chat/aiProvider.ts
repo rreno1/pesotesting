@@ -1,4 +1,4 @@
-import {readLocal,writeLocal} from './storage';
+import {readLocal,writeLocal} from '../../core/storage/localStorage';
 export type AIConfig={provider:'none'|'openrouter'|'local';model:string;port:string};
 export const getAIConfig=()=>readLocal<AIConfig>('ai-config',{provider:'none',model:'',port:'8080'});
 export const saveAIConfig=(c:AIConfig)=>writeLocal('ai-config',c);
