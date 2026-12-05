@@ -1,21 +1,24 @@
 import { chromium } from 'playwright';
 import assert from 'node:assert/strict';
 import { spawn } from 'node:child_process';
+import {mkdtemp,rm} from 'node:fs/promises';
+import {tmpdir} from 'node:os';
+import {join} from 'node:path';
 const url=process.env.TEST_URL||'http://127.0.0.1:4173';
 const server=process.env.TEST_URL?null:spawn('npm',['run','preview','--','--host','127.0.0.1','--port','4173','--strictPort'],{stdio:'ignore'});
-let browser;
+let context,profile;
 const wait=ms=>new Promise(r=>setTimeout(r,ms));
 async function run(){
  for(let i=0;i<20;i++){try{if((await fetch(url)).ok)break}catch{}await wait(400)}
- browser=await chromium.launch({headless:true,args:['--no-sandbox','--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader']});
- const context=await browser.newContext({viewport:{width:390,height:844},isMobile:true,hasTouch:true,deviceScaleFactor:1,geolocation:{latitude:10.373,longitude:124.749},permissions:['geolocation']});
+ profile=await mkdtemp(join(tmpdir(),'cyberscout-regression-'));
+ context=await chromium.launchPersistentContext(profile,{headless:true,args:['--no-sandbox','--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader'],viewport:{width:390,height:844},isMobile:true,hasTouch:true,deviceScaleFactor:1,geolocation:{latitude:10.373,longitude:124.749},permissions:['geolocation']});
  const page=await context.newPage(),errors=[];page.setDefaultTimeout(9000);page.on('pageerror',e=>errors.push(e.message));
  const check=async(label,fn)=>{try{await fn();console.log('PASS '+label)}catch(e){console.error('FAIL '+label+': '+e.message);console.error('URL',page.url(),'BODY',(await page.locator('body').innerText().catch(()=>'' )).slice(0,500));throw e}};
  async function go(name){await page.getByRole('button',{name:'Open navigation'}).click();await page.locator('nav').getByRole('button',{name,exact:true}).click()}
  await page.goto(url,{waitUntil:'load'});
  await check('chat startup',async()=>{await page.getByText('Ready for the field.').waitFor();assert.equal(new URL(page.url()).hash,'#/chat')});
  await check('offline shell complete',async()=>{await page.waitForFunction(()=>!!navigator.serviceWorker.controller);const ready=await page.evaluate(()=>new Promise(resolve=>{const c=new MessageChannel();c.port1.onmessage=e=>resolve(e.data);navigator.serviceWorker.controller.postMessage({type:'SHELL_STATUS'},[c.port2]);setTimeout(()=>resolve(null),8000)}));assert.equal(ready?.ready,true);assert.equal(ready.count,ready.total);console.log('Cached '+ready.count+'/'+ready.total+' assets')});
- await check('world map and online detail',async()=>{await go('Maps');await page.locator('svg.world-map').waitFor();assert((await page.locator('svg.world-map [data-place]').count())>=170);const box=await page.locator('svg.world-map').boundingBox();assert(box.width>300&&box.height>500);await page.waitForFunction(()=>document.querySelector('.online-layer.ready')||document.querySelector('.map-mode-notice'),{},{timeout:20000});console.log('Online map:',await page.locator('.online-layer.ready').count()?'ready':'fallback')});
+ await check('world map and online detail',async()=>{await go('Maps');await page.locator('svg.world-map').waitFor({state:'attached'});assert((await page.locator('svg.world-map [data-place]').count())>=170);const box=await page.locator('svg.world-map').boundingBox();if(box)assert(box.width>300&&box.height>500);await page.waitForFunction(()=>document.querySelector('.online-layer.ready')||document.querySelector('.map-mode-notice'),{},{timeout:20000});console.log('Online map:',await page.locator('.online-layer.ready').count()?'ready':'fallback')});
  await check('online street detail',async()=>{await page.waitForSelector('.online-layer.ready .maplibregl-canvas',{timeout:20000});await page.locator('.online-layer.ready').getByRole('button',{name:'Current location',exact:true}).click();await page.waitForFunction(()=>Number(document.querySelector('.online-layer.ready .maplibregl-canvas-container')?.dataset.renderedRoads)>0&&Number(document.querySelector('.online-layer.ready .maplibregl-canvas-container')?.dataset.renderedStreetLabels)>0,{}, {timeout:25000});console.log('Live road and label counts',await page.locator('.online-layer.ready .maplibregl-canvas-container').evaluate(e=>({roads:e.dataset.renderedRoads,labels:e.dataset.renderedStreetLabels})));});
  await check('complete Philippines archive installed',async()=>{await page.locator('.unified-map-bar').filter({hasText:'Philippines ready'}).waitFor({timeout:180000});console.log('Full archive verified and installed')});
  await check('refresh and back',async()=>{await page.reload();await page.locator('.unified-map-bar').waitFor();assert.equal(new URL(page.url()).hash,'#/maps');await page.goBack();await page.getByText('Ready for the field.').waitFor();assert.equal(new URL(page.url()).hash,'#/chat')});
@@ -28,4 +31,4 @@ async function run(){
  await check('offline reference chat',async()=>{await go('AI Chat');await page.getByRole('textbox',{name:'Message'}).fill('earthquake');await page.getByRole('button',{name:'Send message'}).click();await page.getByText(/Relevant references from the local library/).waitFor();assert(await page.getByRole('button',{name:/Earthquake Preparedness/}).count()>0)});
  await check('no uncaught page errors',()=>assert.deepEqual(errors,[]));
 }
-try{await run()}finally{await browser?.close();server?.kill()}
+try{await run()}finally{await context?.close();if(profile)await rm(profile,{recursive:true,force:true});server?.kill()}

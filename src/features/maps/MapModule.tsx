@@ -13,7 +13,7 @@ export function MapModule({target,openSettings}:{target?:Position;openSettings:(
  const modeRef=useRef(mode);modeRef.current=mode;
  function choose(next:'online'|'local'){if(next===modeRef.current)return;modeRef.current=next;setMode(next);setReady(false);setFallback(false);setError('')}
  useEffect(()=>{let active=true;readMap().then(x=>{if(active)setData(x)}).catch(()=>{});const offline=()=>choose('local'),online=()=>choose('online');window.addEventListener('offline',offline);window.addEventListener('online',online);return()=>{active=false;window.removeEventListener('offline',offline);window.removeEventListener('online',online)}},[]);
- useEffect(()=>{if(previous.current!==full){previous.current=full;if(mode==='local'){setReady(false);setFallback(false)}}},[full,mode]);
+ useEffect(()=>{if(previous.current!==full){previous.current=full;if(mode==='local'){setFallback(false)}}},[full,mode]);
  function unavailable(reason:string){if(mode==='online'){choose('local');setError('Live map unavailable · using packaged map.')}else{setFallback(true);setReady(false);setError(reason+' · basic world overview. Street detail needs WebGL and installed data.')}}
  useEffect(()=>{if(ready||fallback)return;const timer=window.setTimeout(()=>unavailable('Map initialization timed out'),18000);return()=>clearTimeout(timer)},[mode,ready,fallback,full]);
  const percent=pack.total?Math.round(pack.done/pack.total*100):0;
