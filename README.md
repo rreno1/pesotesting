@@ -1,8 +1,22 @@
 # RR: CyberScout Field Deck
 
-Offline-first emergency knowledge and navigation companion. Web prototype first; native macOS and dedicated minimal Linux deployment later.
+Web prototype of an offline-first emergency knowledge and navigation companion. The eventual desktop application targets macOS and dedicated minimal Linux.
 
-## Scope
-AI Chat (default), Maps, Survival Guides, Encyclopedia, Plants & Agriculture, First Aid, Engineering & Repairs, Personal Documents, Utilities, Settings.
+## Run
+```sh
+npm install
+npm run dev
+npm run build
+```
 
-The prototype is not an emergency-ready offline system. Local models, global offline data, routing and hardware GPS integration are future work.
+## Current scope
+- AI-first chat shell and modular navigation.
+- Deterministic location command using browser geolocation, not a language model.
+- MapLibre online vector map with a monochrome theme, green target, top-right selection card, zoom and location controls.
+- User-triggered online reverse geocoding using OpenStreetMap Nominatim; no background requests. Public service is suitable only for light prototype use; replace with a dedicated provider or local index before production. Coordinates are sent to the lookup provider only when requested.
+- Altitude shows browser-reported value when available; offline terrain elevation is not implemented.
+- Remaining modules are explicitly labeled placeholders.
+
+No real AI, offline map packs, offline routing, first-aid content or survival reference packs are bundled. Do not rely on the prototype in emergencies. Native adapters, permissions, offline data and testing will be added later.
+
+Map data: © OpenStreetMap contributors; online map provider: OpenFreeMap. Preserve attribution when changing providers.
