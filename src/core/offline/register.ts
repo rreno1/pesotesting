@@ -1,5 +1,3 @@
-export function registerOfflineShell(){
- if(!('serviceWorker' in navigator)||location.protocol!=='https:')return;
- const register=()=>{navigator.serviceWorker.register('/sw.js').catch(()=>console.warn('Offline shell registration failed'))};
- if(document.readyState==='complete')register();else window.addEventListener('load',register,{once:true});
-}
+export function registerOfflineShell(){if(!('serviceWorker' in navigator)||!window.isSecureContext){window.dispatchEvent(new Event('cyberscout:offline-error'));return}
+const register=()=>{navigator.serviceWorker.register('/sw.js',{updateViaCache:'none'}).then(reg=>{void reg.update().catch(()=>{});window.addEventListener('online',()=>void reg.update().catch(()=>{}));document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&navigator.onLine)void reg.update().catch(()=>{})})}).catch(()=>window.dispatchEvent(new Event('cyberscout:offline-error')))};
+if(document.readyState==='complete')register();else window.addEventListener('load',register,{once:true})}

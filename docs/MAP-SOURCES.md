@@ -1,0 +1,2 @@
+# Built-in map sources
+Natural Earth Admin 0 countries, 1:110 million, public domain. Source: https://github.com/nvkelso/natural-earth-vector/blob/master/geojson/ne_110m_admin_0_countries.geojson ; terms: https://www.naturalearthdata.com/about/terms-of-use/ . Country polygons reduced to name, code and coordinates rounded to 4 decimals; low-resolution and not suitable for street navigation or legal boundary decisions. Online street map uses OpenFreeMap / OpenStreetMap contributors.

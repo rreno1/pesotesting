@@ -1,3 +1,4 @@
+import {contentFor} from './offlineContent';
 export type Reference={title:string;publisher:string;category:string;description:string;url:string;module:string};
 const s='Survival Guides',p='Plants & Agriculture',f='First Aid',e='Engineering & Repairs';
 export const references:Reference[]=[
@@ -5,8 +6,8 @@ export const references:Reference[]=[
 {title:'Emergency Preparedness',publisher:'Scouting America',category:'Preparedness',description:'Disaster planning and emergency kits.',url:'https://www.scouting.org/merit-badges/emergency-preparedness/',module:s},
 {title:'Camping',publisher:'Scouting America',category:'Wilderness',description:'Camping skills and equipment.',url:'https://www.scouting.org/merit-badges/camping/',module:s},
 {title:'Orienteering',publisher:'Scouting America',category:'Navigation',description:'Map and compass navigation.',url:'https://www.scouting.org/merit-badges/orienteering/',module:s},
-{title:'Earthquake Preparedness',publisher:'PHIVOLCS',category:'Natural calamities',description:'Philippine earthquake preparedness resources.',url:'https://www.phivolcs.dost.gov.ph/earthquake-preparedness/',module:s},
-{title:'Tropical Cyclones',publisher:'PAGASA',category:'Natural calamities',description:'Typhoon and storm surge information.',url:'https://www.pagasa.dost.gov.ph/index.php/information/about-tropical-cyclone',module:s},
+{title:'Earthquake Preparedness',publisher:'PHIVOLCS',category:'Natural calamities',description:'Philippine earthquake preparedness resources.',url:'https://www.phivolcs.dost.gov.ph/earthquake-advisory/',module:s},
+{title:'Tropical Cyclones',publisher:'PAGASA',category:'Natural calamities',description:'Typhoon and storm surge information.',url:'https://bagong.pagasa.dost.gov.ph/information/storm-surge',module:s},
 {title:'Explosive Remnants of War',publisher:'ICRC',category:'Civilian conflict safety',description:'Civilian awareness of unexploded ordnance hazards.',url:'https://www.icrc.org/en/law-and-policy/explosive-remnants-war',module:s},
 {title:'Preparedness 101: Zombie Pandemic',publisher:'CDC · 2011',category:'Fictional scenarios',description:'Fictional graphic novel for real-world disaster preparedness.',url:'https://stacks.cdc.gov/view/cdc/6023',module:s},
 {title:'Power Outages',publisher:'Ready.gov',category:'Infrastructure',description:'Preparing for power interruptions.',url:'https://www.ready.gov/power-outages',module:s},
@@ -19,4 +20,4 @@ export const references:Reference[]=[
 {title:'Practical Action',publisher:'Practical Action',category:'Appropriate technology',description:'Engineering and sustainable development resources.',url:'https://practicalaction.org/',module:e},
 {title:'Engineering Merit Badge',publisher:'Scouting America',category:'Engineering',description:'Engineering fundamentals and educational resources.',url:'https://www.scouting.org/merit-badges/engineering/',module:e}
 ];
-export function searchReferences(q:string,module?:string){const words=q.toLowerCase().trim().split(/\s+/).filter(Boolean);return references.filter(r=>(!module||r.module===module)&&words.every(w=>(r.title+' '+r.publisher+' '+r.category+' '+r.description).toLowerCase().includes(w)));}
+export function searchReferences(q:string,module?:string){const words=q.toLowerCase().trim().split(/\s+/).filter(Boolean);return references.filter(r=>(!module||r.module===module)&&words.every(w=>(r.title+' '+r.publisher+' '+r.category+' '+r.description+' '+contentFor(r.title).join(' ')).toLowerCase().includes(w)));}

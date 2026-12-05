@@ -1,6 +1,9 @@
 import {lazy,Suspense,useEffect,useState} from 'react';
-import {Menu,X} from 'lucide-react';
+import {Menu,X,ArrowLeft} from 'lucide-react';
 import {modules} from './modules';
+import {useNavigation} from './navigation';
+import {ErrorBoundary} from '../shared/ui/ErrorBoundary';
+import {OfflineStatus} from '../core/offline/OfflineStatus';
 import {APP_VERSION} from './version';
 import type {Position} from '../core/location/types';
 import {Spinner} from '../shared/ui/Spinner';
@@ -13,14 +16,16 @@ const Documents=lazy(()=>import('../features/documents/Documents').then(m=>({def
 const Utilities=lazy(()=>import('../features/utilities/Utilities').then(m=>({default:m.Utilities})));
 const SettingsModule=lazy(()=>import('../features/settings/SettingsModule').then(m=>({default:m.SettingsModule})));
 export function App(){
-const [page,setPage]=useState('AI Chat'),[open,setOpen]=useState(false),[position,setPosition]=useState<Position>();
+const {page,go:navigate}=useNavigation();
+const [open,setOpen]=useState(false),[position,setPosition]=useState<Position>();
+useEffect(()=>{const close=()=>setOpen(false);window.addEventListener('popstate',close);return()=>window.removeEventListener('popstate',close)},[]);
 const chat=useChat(setPosition);
 useEffect(()=>{document.getElementById('boot-screen')?.remove()},[]);
-function go(name:string){setPage(name);setOpen(false)}
- return <div className="app"><header><button className="icon" aria-label="Open navigation" onClick={()=>setOpen(true)}><Menu/></button><div className="brand"><span>RR:</span> CyberScout <small>Field Deck</small></div><div className="status"><span className="dot"/> WEB PROTOTYPE</div></header>
+function go(name:string){navigate(name);setOpen(false)}
+ return <div className="app"><header><button className="icon" aria-label="Open navigation" onClick={()=>setOpen(true)}><Menu/></button>{page!=='AI Chat'&&<button className="icon" aria-label="Back to chat" onClick={()=>go('AI Chat')}><ArrowLeft size={20}/></button>}<div className="brand"><span>RR:</span> CyberScout <small>Field Deck</small></div><div className="status"><span className="dot"/> WEB PROTOTYPE</div></header><OfflineStatus/>
  {open&&<div className="scrim" onClick={()=>setOpen(false)}><aside onClick={e=>e.stopPropagation()}><div className="drawer-head"><strong>RR: CyberScout</strong><button className="icon" aria-label="Close navigation" onClick={()=>setOpen(false)}><X/></button></div><nav>{modules.map(({name,icon:Icon})=><button key={name} className={page===name?'selected':''} onClick={()=>go(name)}><Icon size={19}/>{name}</button>)}</nav><footer>Field Deck · v{APP_VERSION}</footer></aside></div>}
 
-<Suspense fallback={<main className="module-loading"><Spinner label="Loading module"/></main>}>
+<ErrorBoundary key={page} onBack={()=>go('AI Chat')}><Suspense fallback={<main className="module-loading"><Spinner label="Loading module"/></main>}>
 {page==='AI Chat'?<ChatView chat={chat} go={go} openLocation={p=>{setPosition(p);go('Maps')}}/>:page==='Maps'?<MapModule target={position} openSettings={()=>go('Settings')}/>:page==='Encyclopedia'?<Encyclopedia/>:page==='Personal Documents'?<Documents/>:page==='Utilities'?<Utilities/>:page==='Settings'?<SettingsModule/>:<LibraryModule key={page} name={page}/>}
-</Suspense></div>;
+</Suspense></ErrorBoundary></div>;
 }
