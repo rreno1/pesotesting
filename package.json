@@ -8,7 +8,7 @@
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview",
     "test:browser": "node tests/regression.mjs",
-    "prepare:maps": "node scripts/prepare-maps.mjs",
+    "prepare:maps": "node scripts/prepare-maps.mjs && node scripts/prepare-full-map.mjs",
     "prebuild": "npm run prepare:maps",
     "predev": "npm run prepare:maps"
   },

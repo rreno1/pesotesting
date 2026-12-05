@@ -41,3 +41,6 @@ Offline data manager: three built-in source-attributed preparedness notes, impor
 
 ## Packaged maps (v0.4.0)
 The build automatically extracts four PMTiles datasets from a pinned official OpenFreeMap downloadable archive. All maps use the same MapLibre style and controls. The service worker pre-caches the local archives, glyphs and offline name index; no user imports. World/Philippines overview and Hilongos–Bato/Tacloban–Palo street detail are bundled. The browser prototype is not a full-world offline street map. Run `npm run prepare:maps` on Linux or set PMTILES_CLI to an installed CLI on other platforms. See docs/PACKAGED-MAPS.md.
+
+## Philippines map package (v0.4.0)
+Maps automatically switches between online and packaged vector tiles, with nationwide Philippines zoom-14 coverage after its separate verified download. See docs/PHILIPPINES-MAPS.md.
