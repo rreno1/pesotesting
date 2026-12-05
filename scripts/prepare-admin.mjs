@@ -1,4 +1,4 @@
-import {mkdir,readFile,writeFile,stat,rename,rm} from 'node:fs/promises';
+import {mkdir,readFile,writeFile,stat,rename} from 'node:fs/promises';
 import {createHash} from 'node:crypto';
 import {join} from 'node:path';
 import {boundingBox,interiorPoint,contains} from '../src/core/location/polygon.mjs';

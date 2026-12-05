@@ -3,3 +3,5 @@ Roads, street names and maritime outlines remain OpenStreetMap / OpenFreeMap. Th
 
 The Marangog duplicate near Hilongos town proper is excluded narrowly by name and position. The inland Marangog reference point (124.82310,10.43710) matches PSGC 0803719023; Atabay reference point (124.74230,10.37350) matches 0803719002. The misplaced point (124.74911,10.37395) lies in overlapping Central/Western polygons; this is not evidence of a precise legal boundary. No other OSM names or maritime outlines are removed. Do not infer house-level location from a street midpoint or polygon. 
 Cleanup: remove unused legacy OfflineMap and localMapStyle; retain WorldMap emergency fallback, previous regional datasets, local storage migration compatibility, and all other features. 
+
+Additional cleanup: validate and centralize map session state; share offline-place resolution; limit administrative geometry cache to 12 cells; bound local fetches with a timeout; remove unused manifest accessor. Existing storage keys remain unchanged.

@@ -9,7 +9,6 @@ let state:InstallState={phase:'checking',done:0,total:0,message:'Checking Philip
 const listeners=new Set<(s:InstallState)=>void>();let job:Promise<void>|undefined;let controller:AbortController|undefined;let stopped=false;let manifest:FullManifest|undefined;
 function publish(s:InstallState){state=s;for(const listener of listeners)listener(s)}
 export const fullMapReady=()=>state.phase==='ready';
-export const fullMapManifest=()=>manifest;
 const url=(name:string)=>FULL_ROOT+name;
 async function getManifest(cache:Cache){const saved=await cache.match(url('manifest.json'),{ignoreVary:true});let r=saved;if(!r){r=await fetch(url('manifest.json'),{cache:'no-store'});if(!r.ok)throw Error('Map manifest unavailable.');await cache.put(url('manifest.json'),r.clone())}const m=await r.json() as FullManifest;if(m.snapshot!==SNAPSHOT||m.maxzoom!==14||!m.files?.length||m.chunkSize!==8388608||m.totalBytes>900000000||m.files.some(f=>!(/^(part-\d{3}\.bin|index\.json)$/.test(f.name))||!Number.isInteger(f.bytes)||f.bytes<1||!(/^[a-f0-9]{64}$/.test(f.sha256))))throw Error('Invalid map package manifest.');return m}
 async function install(force=false){if(job)return job;stopped=false;controller=new AbortController();const signal=controller.signal;job=(async()=>{let done=0,total=0;try{
