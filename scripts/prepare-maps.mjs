@@ -25,7 +25,7 @@ try{
   for(const p of packs){const dest=join(out,p.id+'.pmtiles');if(await ok(dest))continue;const args=['extract',archive,dest+'.tmp','--maxzoom='+p.maxzoom,'--download-threads=4'];if(p.bounds)args.push('--bbox='+p.bounds.join(','));console.log('Packaging '+p.name);execFileSync(cli,args,{stdio:'inherit',timeout:150000});await rename(dest+'.tmp',dest)}
  }
  const fonts=join(out,'fonts','Noto Sans Regular');await mkdir(fonts,{recursive:true});
- for(const range of ['0-255','256-511','8192-8447']){const dest=join(fonts,range+'.pbf');if(await ok(dest))continue;const r=await fetch('https://tiles.openfreemap.org/fonts/Noto%20Sans%20Regular/'+range+'.pbf',{signal:AbortSignal.timeout(20000)});if(!r.ok)throw Error('Missing map font '+range+': '+r.status);await writeFile(dest,Buffer.from(await r.arrayBuffer()))}
+ for(const range of ['0-255','256-511','8192-8447','8448-8703']){const dest=join(fonts,range+'.pbf');if(await ok(dest))continue;const r=await fetch('https://tiles.openfreemap.org/fonts/Noto%20Sans%20Regular/'+range+'.pbf',{signal:AbortSignal.timeout(20000)});if(!r.ok)throw Error('Missing map font '+range+': '+r.status);await writeFile(dest,Buffer.from(await r.arrayBuffer()))}
  const points=[];const seen=new Set();
  const xy=(lon,lat,z)=>[Math.floor((lon+180)/360*2**z),Math.floor((1-Math.asinh(Math.tan(lat*Math.PI/180))/Math.PI)/2*2**z)];
  for(const p of packs.filter(x=>x.bounds)){

@@ -23,7 +23,7 @@ try{if(!el.current)throw Error();const p=activePoint.current;let view:{center:[n
 if(offline){registerPackProtocol();packRef.current=choosePack(view.center[0],view.center[1],view.zoom);setActivePack(packRef.current)}
 instance=new maplibregl.Map({container:el.current,style:loadStyle(offline?packRef.current:undefined),maxZoom:19,center:view.center,zoom:view.zoom,attributionControl:false,pitchWithRotate:false,dragRotate:false,maxPitch:0});map.current=instance;instance.addControl(new maplibregl.AttributionControl({compact:true}));instance.touchZoomRotate.disableRotation();const g=instance;
 resize=new ResizeObserver(()=>g.resize());resize.observe(el.current);
-timer=window.setTimeout(()=>fail('Street map timed out'),12000);
+timer=window.setTimeout(()=>fail(offline?'Packaged map timed out':'Street map timed out'),12000);
 g.on('idle',()=>{if(!live||!g.getSource('osm')||!g.isSourceLoaded('osm'))return;try{const canvas=g.getCanvasContainer();canvas.dataset.renderedRoads=String(g.queryRenderedFeatures({layers:['roads-minor','roads-major']}).length);canvas.dataset.renderedStreetLabels=String(g.queryRenderedFeatures({layers:['street-label']}).length)}catch{}if(loaded)return;const hasData=['water','boundary','transportation','place'].some(layer=>{try{return g.querySourceFeatures('osm',{sourceLayer:layer}).length>0}catch{return false}});if(!hasData)return;loaded=true;if(timer)clearTimeout(timer);setState('');onReady();g.resize()});
 g.on('error',()=>{if(loaded&&!offline)setState('Some online map data may be unavailable.')});
 g.on('click',e=>{setCurrent(false);preferredZoom.current=Math.max(g.getZoom(),13);setPoint({lat:e.lngLat.lat,lon:e.lngLat.lng})});

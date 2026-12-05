@@ -8,7 +8,7 @@ import './map-tools.css';
 const VectorMap=lazy(()=>import('./FieldMap').then(m=>({default:m.FieldMap})));
 export function MapModule({target,openSettings}:{target?:Position;openSettings:()=>void}){
  const [data,setData]=useState<LocalMap>(),[mode,setMode]=useState<'online'|'local'>(()=>navigator.onLine?'online':'local'),[ready,setReady]=useState(false),[error,setError]=useState(''),[fallback,setFallback]=useState(false);
- useEffect(()=>{let active=true;readMap().then(x=>{if(active)setData(x)}).catch(()=>{});const offline=()=>{setMode('local');setReady(false);setFallback(false);setError('')};window.addEventListener('offline',offline);return()=>{active=false;window.removeEventListener('offline',offline)}},[]);
+ useEffect(()=>{let active=true;readMap().then(x=>{if(active)setData(x)}).catch(()=>{});const offline=()=>{setMode(previous=>{if(previous==='local')return previous;setReady(false);setFallback(false);setError('');return 'local'})};window.addEventListener('offline',offline);return()=>{active=false;window.removeEventListener('offline',offline)}},[]);
  function choose(next:'online'|'local'){if(next===mode&&!fallback)return;setMode(next);setReady(false);setFallback(false);setError('')}
  function unavailable(reason:string){if(mode==='online'){setMode('local');setReady(false);setError('Live map unavailable · using packaged vector map.')}else{setFallback(true);setReady(false);setError(reason+' · using basic world overview. Street detail requires WebGL.')}}
  useEffect(()=>{if(ready||fallback)return;const timer=window.setTimeout(()=>unavailable('Map initialization timed out'),18000);return()=>clearTimeout(timer)},[mode,ready,fallback]);
