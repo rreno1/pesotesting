@@ -6,7 +6,7 @@ export default defineConfig({plugins:[{name:'cyberscout-offline-shell',apply:'bu
  'const CACHE='+JSON.stringify(version)+';const ASSETS='+JSON.stringify([...new Set(paths)])+';',
  "self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(ASSETS))));",
  "self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith('cyberscout-shell-')&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));",
- "self.addEventListener('fetch',e=>{const r=e.request,u=new URL(r.url);if(r.method!=='GET'||u.origin!==self.location.origin)return;if(r.mode==='navigate'&&u.pathname==='/'){e.respondWith(caches.open(CACHE).then(c=>c.match('/index.html')).then(x=>x||fetch(r)));return}if(ASSETS.includes(u.pathname)){e.respondWith(caches.open(CACHE).then(c=>c.match(r)).then(x=>x||fetch(r)));}});"
+ "self.addEventListener('fetch',e=>{const r=e.request,u=new URL(r.url);if(r.method!=='GET'||u.origin!==self.location.origin)return;if(r.mode==='navigate'&&u.pathname==='/'){e.respondWith(fetch(r).catch(()=>caches.open(CACHE).then(c=>c.match('/index.html')).then(x=>x||Response.error())));return}if(ASSETS.includes(u.pathname)){e.respondWith(caches.open(CACHE).then(c=>c.match(r)).then(x=>x||fetch(r)));}});"
  ].join(String.fromCharCode(10));
  this.emitFile({type:'asset',fileName:'sw.js',source});
 }}]});

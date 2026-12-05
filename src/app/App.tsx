@@ -6,7 +6,7 @@ import type {Position} from '../core/location/types';
 import {Spinner} from '../shared/ui/Spinner';
 import {ChatView} from '../features/chat/ChatView';
 import {useChat} from '../features/chat/useChat';
-const FieldMap=lazy(()=>import('../features/maps/FieldMap').then(m=>({default:m.FieldMap})));
+const MapModule=lazy(()=>import('../features/maps/MapModule').then(m=>({default:m.MapModule})));
 const LibraryModule=lazy(()=>import('../features/library/LibraryModule').then(m=>({default:m.LibraryModule})));
 const Encyclopedia=lazy(()=>import('../features/encyclopedia/Encyclopedia').then(m=>({default:m.Encyclopedia})));
 const Documents=lazy(()=>import('../features/documents/Documents').then(m=>({default:m.Documents})));
@@ -21,6 +21,6 @@ function go(name:string){setPage(name);setOpen(false)}
  {open&&<div className="scrim" onClick={()=>setOpen(false)}><aside onClick={e=>e.stopPropagation()}><div className="drawer-head"><strong>RR: CyberScout</strong><button className="icon" aria-label="Close navigation" onClick={()=>setOpen(false)}><X/></button></div><nav>{modules.map(({name,icon:Icon})=><button key={name} className={page===name?'selected':''} onClick={()=>go(name)}><Icon size={19}/>{name}</button>)}</nav><footer>Field Deck · v{APP_VERSION}</footer></aside></div>}
 
 <Suspense fallback={<main className="module-loading"><Spinner label="Loading module"/></main>}>
-{page==='AI Chat'?<ChatView chat={chat} go={go} openLocation={p=>{setPosition(p);go('Maps')}}/>:page==='Maps'?<FieldMap target={position}/>:page==='Encyclopedia'?<Encyclopedia/>:page==='Personal Documents'?<Documents/>:page==='Utilities'?<Utilities/>:page==='Settings'?<SettingsModule/>:<LibraryModule key={page} name={page}/>}
+{page==='AI Chat'?<ChatView chat={chat} go={go} openLocation={p=>{setPosition(p);go('Maps')}}/>:page==='Maps'?<MapModule target={position} openSettings={()=>go('Settings')}/>:page==='Encyclopedia'?<Encyclopedia/>:page==='Personal Documents'?<Documents/>:page==='Utilities'?<Utilities/>:page==='Settings'?<SettingsModule/>:<LibraryModule key={page} name={page}/>}
 </Suspense></div>;
 }

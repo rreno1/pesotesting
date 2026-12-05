@@ -35,3 +35,6 @@ Local chat history, user-configured OpenAI-compatible connections (OpenRouter se
 - styles/: separate base, chat, map, module, reader and responsive styles
 
 Feature screens are lazy-loaded except chat. Data keys, service worker path, provider settings and map functionality are preserved. See docs/ARCHITECTURE.md for maintenance notes.
+
+## v0.4.0
+Offline data manager: three built-in source-attributed preparedness notes, imported plain-text knowledge packs, local regional GeoJSON rendering, storage estimates and persistence request. No full worldwide vector tile pack, offline routing or address index is included. Imported sources are unverified, and map data must be supplied by the user under appropriate license. See docs/OFFLINE-DATA.md.
