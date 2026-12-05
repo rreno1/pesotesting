@@ -20,3 +20,6 @@ npm run build
 No real AI, offline map packs, offline routing, first-aid content or survival reference packs are bundled. Do not rely on the prototype in emergencies. Native adapters, permissions, offline data and testing will be added later.
 
 Map data: © OpenStreetMap contributors; online map provider: OpenFreeMap. Preserve attribution when changing providers.
+
+## v0.2.0
+Searchable curated reference index, online Wikipedia search with locally saved introductions, local document import/export/delete (IndexedDB), emergency checklist, unit conversion and settings. Chat can surface references by keyword, not generative AI. Explicit online map lookup can retrieve approximate terrain elevation (Copernicus/Open-Meteo). Browser storage is not an encrypted vault. Full offline assets and emergency-grade verification remain future work.
