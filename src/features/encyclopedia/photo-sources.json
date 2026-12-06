@@ -957,5 +957,230 @@
     "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
     "description": "The twin spires and front entrance of San Sebastian Basilica in Quiapo, Manila. Sized for offline use.",
     "pinnedSha256": "3dedb14641580c36bb3759c1fc43626edf72df49f5d74508a160d2bab7cd103f"
+  },
+  {
+    "id": "brick-efflorescence",
+    "file": "Efflorescence.JPG",
+    "credit": "Jeffrey Beall",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "description": "White efflorescence across a brick wall in Denver, Colorado.",
+    "pinnedSha256": "b657fee14c61fe14e62e1534f3bf408c73c942edf1bd1b05dad614f39b926620"
+  },
+  {
+    "id": "why-iron-rusts",
+    "file": "RustChain.JPG",
+    "credit": "Marlith",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "description": "Close-up of rusted iron chain links, showing the rough corrosion crust.",
+    "pinnedSha256": "4739f1127c70c1c8a928c3bfbeb4ca2e3b9c5307a2ab05359bc7d1328f350b35"
+  },
+  {
+    "id": "copper-patina",
+    "file": "Patina an Kupfer.jpg",
+    "credit": "Adrian Michael",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "description": "Green-blue patina on exposed copper near the base of an object.",
+    "pinnedSha256": "7b16e932134869699f9c1d02510c2511c76bf3fa3671e63ac41e078c8f04041f"
+  },
+  {
+    "id": "pumice-and-vesicles",
+    "file": "Pumice (Pleistocene, Diliman Tuff).jpg",
+    "credit": "ScoriaPumice",
+    "license": "CC0 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "description": "Pumice attributed to the Philippine Diliman Tuff, with small visible pores.",
+    "pinnedSha256": "b34f7e39dc76397d0c2add4b5b7b7ef89a90d5417f4d553474e39f5ededec116"
+  },
+  {
+    "id": "rills-and-gullies",
+    "file": "Rill and gulley erosion along earthen road. Millerton State Recreation Area, California.jpg",
+    "credit": "Shopstone",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "description": "Small channels cut along an unpaved road at Millerton State Recreation Area.",
+    "pinnedSha256": "a30242a1134167d23b2e7b9b4f1952e8a559310a1a49e9ebd84f367624ffaa7a"
+  },
+  {
+    "id": "sundogs-and-ice-crystals",
+    "file": "Parhelion -NOAA.jpg",
+    "credit": "Grant W. Goodge / NOAA",
+    "license": "Public domain",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "description": "A bright parhelion near the low Sun, recorded by a NOAA photographer.",
+    "pinnedSha256": "0efb67d37d26956476ee3a053b60afda8bb590e8d2904ddf8c4b5c12b6bdc413"
+  },
+  {
+    "id": "mammatus-cloud-pouches",
+    "file": "Mammatus Cumulonimbus.jpg",
+    "credit": "ImUnicke",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+    "description": "Rounded mammatus pouches hanging from the underside of a cloud.",
+    "pinnedSha256": "1af97b7f6619ef61125deb8be30ef3a860fddd0749cc03c5f2ce0edee14bc245"
+  },
+  {
+    "id": "pendulum-wave-apparatus",
+    "file": "Pendulum wave experimental device.jpg",
+    "credit": "Souka Kinmei",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "description": "A real array of suspended pendulums with different string lengths.",
+    "pinnedSha256": "b63837ce1d266195c2629beb3a7acb5469a16ef0415bd7586e5b01e11528cbb8"
+  },
+  {
+    "id": "newtons-cradle-collisions",
+    "file": "Newtons Cradle.jpg",
+    "credit": "The Dean of Physics",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "description": "A suspended steel ball moving toward the other balls of a Newton’s cradle.",
+    "pinnedSha256": "805b14ff7266aa84000a7de39d50f3a8eff1549b93b66d86a52070ae0c4a99cf"
+  },
+  {
+    "id": "disc-diffraction",
+    "file": "Diffraction CD.jpg",
+    "credit": "Zykov S",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "description": "Colored bands formed by flashlight light diffracted from a compact disc.",
+    "pinnedSha256": "4ce42a8648afdf64f236c28e7febc0b7299a5ecf1c35a9f71d1d2f21ffc2bfd1"
+  },
+  {
+    "id": "bubble-chamber-tracks",
+    "file": "2 m Bubble Chamber.jpg",
+    "credit": "CERN",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "description": "The hardware of CERN’s two-metre bubble chamber, not a particle-track photograph.",
+    "pinnedSha256": "6b560d6ed60f3a2e914e02a4c3d220219c2cf0ac6e5cd4318f587e66356226cc"
+  },
+  {
+    "id": "digital-multimeter-display",
+    "file": "Digital Multimeter.jpg",
+    "credit": "oomlout",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+    "description": "A digital multimeter with an LCD, selector dial and two probes.",
+    "pinnedSha256": "5ba97982b54d8d494569dd5597851778a160742cf595b5d0ae63233164f31e43"
+  },
+  {
+    "id": "surveying-transit-angles",
+    "file": "Surveying transit.jpg",
+    "credit": "Salam012",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "description": "An old optical surveying transit with a telescope and rotating assembly.",
+    "pinnedSha256": "58f98aa559e9e465907e85f9cd1ec1e9d8d2bd0dbef657537e882baf71ef05ae"
+  },
+  {
+    "id": "plane-table-surveying",
+    "file": "Plane table cgs00426.jpg",
+    "credit": "NOAA Historic Coast and Geodetic Survey Collection",
+    "license": "Public domain",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "description": "Historic photograph of an alidade set on a surveyor’s plane table.",
+    "pinnedSha256": "460b767bb334e2a294e4237a49a3015040934a32683f2252db80c41cef0d9d77"
+  },
+  {
+    "id": "clinometer-slope-angle",
+    "file": "Soil Survey55 (38191335285).jpg",
+    "credit": "B. Anseth / USDA NRCS Montana",
+    "license": "Public domain",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "description": "A soil survey worker looking through a handheld clinometer to measure slope.",
+    "pinnedSha256": "366837984dc820d8b2b94deafab26e14faa0ec75bf481d2e8cf4eb405f390e18"
+  },
+  {
+    "id": "rack-and-pinion-motion",
+    "file": "Rack and Pinion.jpg",
+    "credit": "Aliva Sahoo",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "description": "A red circular pinion engaging a straight yellow rack in a museum exhibit. Cropped to show the mechanism.",
+    "pinnedSha256": "7d42ea0ad8c4814e48765e42c3d4d009bfe16a6274e895d3e56123f9ebe6e99b"
+  },
+  {
+    "id": "differential-gear-turns",
+    "file": "Differential Gear Box Model.jpg",
+    "credit": "Felixaraj",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "description": "A real display model of a differential and its two wheel outputs.",
+    "pinnedSha256": "ab5d91853ba55c44f9590392d8187912ec236158dbc7092284b279e4b4ef5e2c"
+  },
+  {
+    "id": "hydraulic-ram-concept",
+    "file": "Disassembled Water Ram.jpg",
+    "credit": "Gvsqz",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "description": "A disassembled water ram showing its chamber and valve parts.",
+    "pinnedSha256": "ff9abb549a719ca7607ef905aaad671e095616e84ecd380fd0bca72a872bc439"
+  },
+  {
+    "id": "hexagonal-tessellation",
+    "file": "Hexagonal floor tiles.jpg",
+    "credit": "Epolk",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "description": "Hexagonal floor tiles arranged in an edge-to-edge pattern.",
+    "pinnedSha256": "7c682837d3287d0f3b23694e531b13f22743487b1a6812a04a9efc34b52cc977"
+  },
+  {
+    "id": "regular-dodecahedron",
+    "file": "D12 regular dodecahedron.JPG",
+    "credit": "Saharasav",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "description": "A twelve-sided die with regular pentagonal faces.",
+    "pinnedSha256": "ccbc393c179beea1c3cc8287a5546217278bda9170078e90d5abf4de977daec2"
+  },
+  {
+    "id": "galton-board-distribution",
+    "file": "Galton box.jpg",
+    "credit": "Rodrigo.Argenton; exhibit by Estes Objethos Atelier",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "description": "The Matemateca Galton board with staggered pegs and bins collecting beads.",
+    "pinnedSha256": "78cf8de7156fe6d7ac95f9592b42f6865177836d34bacb864bb975966a58b830"
+  },
+  {
+    "id": "round-turn-two-hitches",
+    "file": "Hitch-round turn two half-ABoK 1720-USCG.jpg",
+    "credit": "USCG PTC Developer",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "description": "A blue rope with a round turn around a clamp and two adjacent half hitches.",
+    "pinnedSha256": "cf9467a2f939045ef9cf40c2b2c58cd5f05e50e483e3d28abfb21986b0941bc4"
+  },
+  {
+    "id": "sheet-bend-identification",
+    "file": "Sheet Bend - ABoK 1431 - USCG.jpg",
+    "credit": "USCG PTC Developer",
+    "license": "CC0 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "description": "Red and blue rope ends meeting in a sheet bend.",
+    "pinnedSha256": "f35294355e3384291cf1d634f290fc631c89cea8018e2798106baffc01cf3c35"
+  },
+  {
+    "id": "saturns-rings",
+    "file": "PIA06536 Rings of Saturn (Sweeping Beauty).jpg",
+    "credit": "NASA/JPL/Space Science Institute",
+    "license": "Public domain",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "description": "Cassini image PIA06536 showing bands of Saturn’s rings in visible light.",
+    "pinnedSha256": "911e620fc661da9788ecd9b0267dbb49abc3a4e742cc45422b8d2eb9eadc0e58"
+  },
+  {
+    "id": "wet-and-dry-bulb-humidity",
+    "file": "Sling psychrometer.JPG",
+    "credit": "CambridgeBayWeather",
+    "license": "Public domain",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "description": "A sling psychrometer with side-by-side wet- and dry-bulb thermometers.",
+    "pinnedSha256": "7d5ae7064e24f1d7211cbafe35deb714f916ff8417c7efb6a4eb228e9461295b"
   }
 ]
