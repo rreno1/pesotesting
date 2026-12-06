@@ -669,5 +669,41 @@
     "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
     "description": "The Library of Congress copy of the Gutenberg Bible open on display, with two columns of printed text on each page.",
     "pinnedSha256": "9ad1e8ddb97503d176c33d2ae21a0483267c6f484c8fad0d4712ef2ff3d1ff8c"
+  },
+  {
+    "id": "latitude-and-longitude",
+    "file": "Prime Meridian marker, The Chantry, Park Vista - geograph.org.uk - 7216422.jpg",
+    "credit": "Mark Anderson",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+    "description": "Plaque and pavement strip at The Chantry, Greenwich, marking the historic Greenwich meridian, not the WGS84 zero-longitude line.",
+    "pinnedSha256": "488df198f73b9a7ba8ba64e160d88889c769e0e2191d2625b44e19e06ee62e7a"
+  },
+  {
+    "id": "true-and-magnetic-north",
+    "file": "Brunton.JPG",
+    "credit": "Matt Affolter (QFL247)",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "description": "Open Brunton Pocket Transit with compass needle, degree ring and magnetic declination adjustment. The pictured setting is not a local declination reading.",
+    "pinnedSha256": "e67fc82ec0a9adc93d59c6712be681c745260f75508e88057c651cdac8ec73a7"
+  },
+  {
+    "id": "whitetip-reef-shark",
+    "file": "Reef0606 - Flickr - NOAA Photo Library.jpg",
+    "credit": "Dr. Dwayne Meadows, NOAA/NMFS/OPR",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "description": "Whitetip reef shark swimming above coral in the Northwestern Hawaiian Islands, with a white tip visible on its first dorsal fin.",
+    "pinnedSha256": "e05dea91780e8dfa73e6f3368a4885c565b26fce34e8abc074421e779e1ee707"
+  },
+  {
+    "id": "killer-whale",
+    "file": "Anim1083 - Flickr - NOAA Photo Library.jpg",
+    "credit": "Shannon Rankin, NOAA/NMFS/SWFSC",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "description": "Killer whale surfacing in the tropical Pacific with a tall dark dorsal fin and pale saddle patch; the NOAA vessel is visible in the distance.",
+    "pinnedSha256": "80a75ffa326b25ef2c8ce0cd57bce3890cbac48c0982c5449dcc661d728cc012"
   }
 ]
