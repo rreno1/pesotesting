@@ -30,3 +30,33 @@
 .offline-map-credit{display:flex;align-items:center;flex-wrap:wrap;gap:5px 10px;color:var(--muted);font-size:.72rem}
 .offline-map-credit a{color:#a6d8ba}
 .offline-map-credit button{min-height:30px;font-size:.72rem}
+
+/* Dark offline field display. The grid is background styling, not a coordinate source. */
+.offline-map-stage{
+ background-color:#050c0a;
+ background-image:linear-gradient(#519e6820 1px,transparent 1px),linear-gradient(90deg,#519e6820 1px,transparent 1px),radial-gradient(ellipse at 65% 44%,#14271b 0%,#080e0c 55%,#050908 100%);
+ background-size:32px 32px,32px 32px,100% 100%;
+ border-color:#294b36;
+}
+.offline-map-world{fill:#14261c;stroke:#79bd94;stroke-width:.75;stroke-linejoin:round}
+.offline-map-world-ph{fill:#23643c;stroke:#94ffc0;stroke-width:.8;stroke-linejoin:round}
+.offline-map-land{fill:#14291d;stroke:#83d6a0;stroke-width:1.1}
+.offline-map-coverage{fill:#10231a;stroke:#6ba680}
+.offline-map-reticle{stroke:#8cff9f;stroke-width:1.35;fill:none;pointer-events:none}
+.offline-map-reticle .reticle-outer{opacity:.44;stroke-dasharray:2 3}
+.offline-map-reticle .reticle-inner{fill:#3aff7520}
+.offline-map-reticle .reticle-dot{fill:#b6ffbd;stroke:none}
+.offline-map-target{
+ position:absolute;top:12px;right:12px;width:min(245px,calc(100% - 24px));padding:12px 14px;
+ background:#0b1511f5;border:1px solid #50795b;border-radius:10px;box-shadow:0 8px 22px #0008;pointer-events:none;
+}
+.offline-map-target-label{display:flex;align-items:center;gap:6px;color:#9ceeb0;letter-spacing:.08em;font:650 .62rem ui-monospace,monospace;text-transform:uppercase}
+.offline-map-target h2{overflow-wrap:anywhere;margin:7px 0 4px;color:var(--text);font-size:1.05rem;line-height:1.2}
+.offline-map-target p{margin:0;color:var(--muted);font-size:.75rem}
+.offline-map-target .offline-map-coordinates{margin-top:8px;color:#a7ecc0;font:500 .72rem ui-monospace,monospace}
+.offline-map-coordinates span{opacity:.55}
+@media(max-width:650px){
+ .offline-map-target{top:auto;right:auto;left:8px;bottom:8px;width:min(234px,calc(100% - 68px));padding:9px 10px;}
+ .offline-map-target h2{font-size:.97rem;margin:5px 0 3px}
+ .offline-map-target .offline-map-coordinates{margin-top:6px}
+}
