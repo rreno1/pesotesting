@@ -491,8 +491,322 @@ export const guides:Guide[]=[
       "Call for help and cool suspected heat stroke.",
       "Avoid fluids by mouth if consciousness is impaired."
     ]
+  },
+  {
+    "id": "flood",
+    "title": "Floods and safe evacuation",
+    "category": "Natural disasters",
+    "description": "Recognise rising-water hazards, leave early and protect yourself during recovery.",
+    "art": "flood",
+    "sources": [
+      {
+        "label": "Ready.gov · Floods",
+        "url": "https://www.ready.gov/floods"
+      }
+    ],
+    "sections": [
+      {
+        "title": "Plan before rainfall",
+        "body": "Know whether the home or access roads are in a low-lying area, beside a river, below a dam or near a drainage channel. Learn the local warning system and a route to higher ground that does not require crossing flood-prone bridges. Keep an evacuation bag ready and identify who needs help leaving."
+      },
+      {
+        "title": "Early evacuation",
+        "body": "Follow local evacuation directions as soon as they are issued. Rapidly rising water may isolate streets long before it reaches a house. If your usual route is blocked, do not improvise a crossing. Contact local responders and use an approved alternative. Take documents and medicines only if doing so does not delay departure."
+      },
+      {
+        "title": "During a flood",
+        "body": "Never walk, swim or drive through floodwater. Its depth, current and road condition cannot be reliably judged by sight. If trapped in a building, move to a higher level and call for rescue; avoid a closed attic where you could become trapped. Go onto the roof only if necessary and signal for help."
+      },
+      {
+        "title": "Hidden hazards",
+        "body": "Treat fallen cables, submerged outlets and damaged electrical installations as dangerous. Floodwater may contain sewage, chemicals, sharp debris or animals. Cover existing wounds and avoid unnecessary contact. Do not enter unstable buildings or move debris that may conceal energized equipment."
+      },
+      {
+        "title": "Clean-up and illness",
+        "body": "Use safe drinking water and discard contaminated food. Wear protective equipment when cleaning, keep children away from contaminated materials and follow local public health guidance. If a wound was exposed to floodwater, clean it with safe water and obtain medical advice. Fever or serious illness after exposure needs prompt medical care."
+      },
+      {
+        "title": "After water recedes",
+        "body": "Wait until authorities declare access safe. Check for foundation damage, displaced utilities and further rainfall risk from a safe position. Arrange professional inspection of flooded electrical systems. Keep receipts and photographs if safe, and update the household plan based on what happened."
+      }
+    ],
+    "checklist": [
+      "Know higher-ground routes.",
+      "Leave before access is cut.",
+      "Never cross floodwater.",
+      "Keep clear of damaged electrical systems.",
+      "Return only when cleared."
+    ]
+  },
+  {
+    "id": "hygiene",
+    "title": "Sanitation and hygiene after disasters",
+    "category": "Water & hygiene",
+    "description": "Prevent disease when toilets, water supplies and waste collection are disrupted.",
+    "art": "hygiene",
+    "sources": [
+      {
+        "label": "CDC · Emergency hygiene",
+        "url": "https://www.cdc.gov/water-emergency/safety/guidelines-for-personal-hygiene-during-an-emergency.html"
+      }
+    ],
+    "sections": [
+      {
+        "title": "Establish clean and dirty areas",
+        "body": "Separate food preparation, clean water and personal supplies from toilets, waste, contaminated clothing and cleaning chemicals. Mark containers clearly. In a crowded shelter, follow designated sanitation arrangements rather than creating an uncontrolled waste site."
+      },
+      {
+        "title": "Hand hygiene",
+        "body": "Wash hands with soap and safe water, rubbing all surfaces for at least 20 seconds before rinsing. Prioritize after toilet use, diaper changes, handling waste and before food preparation or eating. If soap and clean water are unavailable, use an alcohol-based sanitizer containing at least 60% alcohol when hands are not visibly dirty."
+      },
+      {
+        "title": "Toilet disruptions",
+        "body": "Use functioning designated toilets or emergency facilities provided by authorities. If sewer service is compromised, follow municipal instructions before flushing. Keep human waste away from drinking water, kitchens and play areas. Provide hand-cleaning supplies at the toilet and arrange disposal through approved local systems."
+      },
+      {
+        "title": "Personal care and wounds",
+        "body": "Use water declared safe for the intended purpose. Avoid exposing open wounds to floodwater or contaminated coastal water. Keep wounds covered, change dirty dressings and seek advice for worsening redness, swelling, pain or fever. Provide privacy and safe disposal for menstrual and diaper supplies."
+      },
+      {
+        "title": "Cleaning and chemicals",
+        "body": "Remove visible dirt with soap and suitable water before disinfecting surfaces according to the product label. Keep chemicals in their original labelled containers. Never mix bleach with ammonia, acids or other cleaners. Ventilate the space and keep children away from chemicals and contaminated materials."
+      },
+      {
+        "title": "Prevent spread in shared shelters",
+        "body": "Report clusters of diarrhoea, vomiting or fever to shelter personnel. Separate sick individuals when advised and clean shared high-touch surfaces appropriately. Avoid preparing food for others while ill. Support access for people who cannot independently reach toilets or wash facilities."
+      }
+    ],
+    "checklist": [
+      "Separate clean supplies from waste.",
+      "Wash hands at critical times.",
+      "Use approved toilets and disposal.",
+      "Protect wounds from dirty water.",
+      "Never mix cleaning chemicals."
+    ]
+  },
+  {
+    "id": "communication",
+    "title": "Emergency communication and signaling",
+    "category": "Preparedness",
+    "description": "Keep household contacts reachable and deliver usable distress information during network failures.",
+    "art": "radio",
+    "sources": [
+      {
+        "label": "Ready.gov · Emergency communication plan",
+        "url": "https://www.ready.gov/plan"
+      }
+    ],
+    "sections": [
+      {
+        "title": "Create a contact plan",
+        "body": "Keep local emergency numbers, barangay and municipal disaster contacts, household contacts and an out-of-area contact on paper as well as on the phone. Agree on a meeting place outside the home and another outside the neighbourhood. Confirm the plan with schools, workplaces and caregivers."
+      },
+      {
+        "title": "Send useful distress information",
+        "body": "Report the nature of the emergency, exact location or last known landmark, number of people, injuries, immediate dangers and callback details. Provide coordinates with their accuracy when available. State whether you are staying put or evacuating and update responders if the plan changes."
+      },
+      {
+        "title": "Network congestion",
+        "body": "Use brief text messages for nonurgent updates if voice calls fail. Try the local emergency contact by available channels when life is at risk. Keep a written log of attempts, times and replies so the household does not duplicate requests or rely on an unconfirmed message."
+      },
+      {
+        "title": "Battery conservation",
+        "body": "Use low-power mode, reduce screen brightness and close unnecessary background activities. Preserve power for scheduled check-ins and emergency calls. A charged power bank, spare cable and battery radio can extend access. Do not sacrifice essential medical-device power for routine communication."
+      },
+      {
+        "title": "Radio and visual signals",
+        "body": "Listen to official broadcasts on an available battery radio. Use radio transmitters only according to local regulations, licensing and assigned emergency procedures. A whistle, light or high-visibility cloth may help rescuers find a safe stationary group. Avoid signaling from unstable roofs, cliffs or floodwater."
+      },
+      {
+        "title": "Information reliability",
+        "body": "Distinguish an official alert from a forwarded message. Record the issuing agency, location and time. Do not circulate unverified rescue requests as confirmed facts or post private information unnecessarily. When connectivity returns, notify contacts that you are safe and close outstanding rescue requests."
+      }
+    ],
+    "checklist": [
+      "Keep contacts on paper.",
+      "Agree on meeting points.",
+      "Report location and hazards clearly.",
+      "Preserve phone power.",
+      "Verify alerts before sharing."
+    ]
+  },
+  {
+    "id": "fire",
+    "title": "Campfire, cooking and warmth safety",
+    "category": "Wilderness",
+    "description": "Choose safe heat sources, prevent wildfires and extinguish campfires completely.",
+    "art": "fire",
+    "sources": [
+      {
+        "label": "National Park Service · Campfires",
+        "url": "https://www.nps.gov/articles/campfires.htm"
+      }
+    ],
+    "sections": [
+      {
+        "title": "Decide whether fire is appropriate",
+        "body": "Check local restrictions, wind, vegetation and access to water for extinguishing. A campfire may be unnecessary or prohibited, especially during dry conditions. Prefer appropriate clothing, insulation and a safe cooking appliance where permitted. If an open flame cannot be controlled, do not light one."
+      },
+      {
+        "title": "Select a safe cooking location",
+        "body": "Use established fire facilities where allowed. Stay away from dry vegetation, overhanging branches, tents and fuel stores. Place portable stoves on stable surfaces and follow manufacturer instructions. Keep children and loose clothing away. Maintain an unobstructed escape route."
+      },
+      {
+        "title": "Supervision and fuel",
+        "body": "Keep a responsible adult present whenever fire or cooking equipment is operating. Use only suitable fuel; never pour petrol or other accelerants onto a fire or hot equipment. Keep extinguishing water or suitable equipment ready and stop if wind or surrounding conditions change."
+      },
+      {
+        "title": "Carbon monoxide prevention",
+        "body": "Fuel-burning stoves, grills and charcoal produce dangerous gases. Never use them inside tents, enclosed rooms or other poorly ventilated spaces. Carbon monoxide cannot be reliably detected by smell. Headache, dizziness or confusion near fuel-burning equipment requires fresh air and emergency assessment."
+      },
+      {
+        "title": "Extinguish before departure",
+        "body": "Douse campfire embers thoroughly with water, stir the remaining material and add more water until no heat remains. Check the entire fire area, not merely visible flames. Do not bury hot coals and assume they are safe. Never leave an active fire unattended or go to sleep while it is burning."
+      },
+      {
+        "title": "If fire escapes control",
+        "body": "Move people to safety, warn others and contact local emergency services. Do not attempt to fight a spreading vegetation fire or an unsafe building fire. Follow evacuation directions and avoid smoke. For a burn or suspected inhalation injury, seek appropriate medical help."
+      }
+    ],
+    "checklist": [
+      "Check fire restrictions.",
+      "Use a stable outdoor cooking site.",
+      "Never leave flame unattended.",
+      "Avoid indoor fuel combustion.",
+      "Extinguish until fully cold."
+    ]
+  },
+  {
+    "id": "radiological",
+    "title": "Radiological emergencies and sheltering",
+    "category": "Radiological safety",
+    "description": "Civilian protective actions for official radiological warnings and possible fallout.",
+    "art": "radiological",
+    "sources": [
+      {
+        "label": "Ready.gov · Nuclear explosion",
+        "url": "https://www.ready.gov/nuclear-explosion"
+      }
+    ],
+    "sections": [
+      {
+        "title": "Immediate protection",
+        "body": "If a nuclear or radiological emergency is announced, seek the nearest suitable substantial building when safe. Do not delay entry to collect possessions or travel a long distance. If there is an immediate blast, protect yourself from flying debris and enter safe shelter once movement is possible."
+      },
+      {
+        "title": "Select a sheltered location",
+        "body": "Prefer a basement or central interior area of a substantial building away from exterior walls and windows where feasible. Keep the group together. Do not enter a building that is structurally unsafe, burning or otherwise presents immediate danger. Follow local emergency advice."
+      },
+      {
+        "title": "Reduce outside contamination",
+        "body": "If you may have been exposed to fallout, remove the outer layer of clothing carefully, keep it away from other people and pets, and wash exposed skin gently when safe water is available. Avoid aggressive scrubbing. Follow official instructions for handling contaminated items and for people who need help decontaminating."
+      },
+      {
+        "title": "Stay informed",
+        "body": "Use available radio or official channels to receive instructions. Do not leave shelter solely because an online message claims the area is clear. The appropriate duration depends on local conditions and official measurements. Evacuate if instructed or when the building poses an immediate life-threatening hazard."
+      },
+      {
+        "title": "Food, water and medicines",
+        "body": "Prefer sealed supplies that were protected indoors. Do not assume boiling or household filtering removes radioactive contamination. Follow public health instructions regarding water and food. Do not take potassium iodide or other medicines unless appropriate authorities or a clinician specifically advise it."
+      },
+      {
+        "title": "Medical help and recovery",
+        "body": "Seek urgent care for serious trauma, breathing problems or other life-threatening conditions and follow emergency dispatch instructions. Record possible exposure information for responders. Follow official decontamination, shelter and return guidance; this civilian overview is not a substitute for specialist radiation assessment."
+      }
+    ],
+    "checklist": [
+      "Get inside a suitable building.",
+      "Move toward the interior.",
+      "Reduce possible contamination.",
+      "Monitor official instructions.",
+      "Do not self-medicate for radiation."
+    ]
+  },
+  {
+    "id": "ordnance",
+    "title": "Civilian safety around explosive remnants",
+    "category": "Civilian conflict safety",
+    "description": "Avoid suspicious objects and report possible unexploded hazards without approaching them.",
+    "art": "warning",
+    "sources": [
+      {
+        "label": "ICRC · Explosive remnants risk awareness",
+        "url": "https://www.icrc.org/en/article/afghanistan-mines-unexploded-ordnance-endanger-communities"
+      }
+    ],
+    "sections": [
+      {
+        "title": "Recognise uncertainty",
+        "body": "Unexploded remnants may persist long after fighting or military activity has ended. Age, rust, weather or familiarity do not establish safety. Civilians should not attempt to identify an object closely or judge whether it is harmless from a photograph."
+      },
+      {
+        "title": "If you notice a suspicious object",
+        "body": "Do not touch, move, kick, collect, open or interfere with the object. Do not approach for a closer photograph. Keep other people away without approaching the hazard. If you suspect an area is contaminated, avoid further movement into unknown ground and seek instructions from trained authorities."
+      },
+      {
+        "title": "Report from safety",
+        "body": "When in a safe location, contact police, local emergency authorities or recognised humanitarian clearance teams. Describe the general location and nearby landmarks from memory. Do not return to the hazard to obtain additional details or place a marker beside it."
+      },
+      {
+        "title": "Children and community safety",
+        "body": "Teach children not to pick up unfamiliar objects in former conflict or military areas. Adults should model avoidance rather than demonstrating how an object works. Respect barriers, warning signs and restrictions even if other people appear to cross them."
+      },
+      {
+        "title": "Injury or suspected contamination",
+        "body": "Do not rush into a suspected contaminated area to retrieve an injured person; additional casualties can result. Contact emergency and qualified clearance personnel and follow their instructions. This article provides risk awareness only, not identification, handling, clearance or disposal procedures."
+      }
+    ],
+    "checklist": [
+      "Do not approach or touch.",
+      "Keep others away from safety.",
+      "Report the location from safety.",
+      "Respect warning signs.",
+      "Leave clearance to trained specialists."
+    ]
+  },
+  {
+    "id": "scenario",
+    "title": "Fictional preparedness exercise",
+    "category": "Preparedness",
+    "description": "Use an imaginary scenario to practise real household continuity skills without confusing fiction with hazards.",
+    "art": "scenario",
+    "sources": [
+      {
+        "label": "CDC · Preparedness 101, 2011",
+        "url": "https://stacks.cdc.gov/view/cdc/6023"
+      }
+    ],
+    "sections": [
+      {
+        "title": "Purpose of the exercise",
+        "body": "This is a fictional scenario inspired by a historical CDC preparedness campaign; it does not describe a real zombie disease. The useful lesson is how to organise a household under disrupted services, uncertainty and delayed resupply."
+      },
+      {
+        "title": "Set the exercise conditions",
+        "body": "Choose a safe tabletop scenario, such as several days without electricity, a closed road and intermittent communications. Write down the people involved, essential medicines, available transport and supplies. Do not stage frightening events or use unsafe equipment to simulate emergencies."
+      },
+      {
+        "title": "Make decisions",
+        "body": "Decide how the household will obtain reliable information, communicate, conserve resources and reach a safe evacuation centre. Introduce a realistic complication such as a missing charging cable or a temporary water advisory. Discuss alternatives rather than attempting dangerous improvisation."
+      },
+      {
+        "title": "Review actual readiness",
+        "body": "Check whether each person can locate the written contact plan and go-bag. Confirm safe water and food storage, accessible exits and arrangements for vulnerable people. Record gaps and assign realistic corrective actions. Test only safe household procedures."
+      },
+      {
+        "title": "Transfer lessons to real emergencies",
+        "body": "Apply the exercise to typhoons, earthquakes, outages and public health disruptions. In a real event, follow official instructions and avoid spreading fictional claims as actual warnings. Update the plan regularly and repeat with a different realistic scenario."
+      }
+    ],
+    "checklist": [
+      "Keep fiction clearly labelled.",
+      "Practise communication and evacuation.",
+      "Identify actual supply gaps.",
+      "Avoid dangerous simulations.",
+      "Apply findings to real hazards."
+    ]
   }
 ];
 export const guideFor=(id:string)=>guides.find(g=>g.id===id);
 export const articlePath=(id:string)=>'#/survival-guides/'+encodeURIComponent(id);
-export const aliases:Record<string,string>={'Wilderness Survival':'wilderness','Emergency Preparedness':'preparedness','Camping':'shelter','Earthquake Preparedness':'earthquake','Tropical Cyclones':'typhoon','Power Outages':'power','International First Aid Guidelines 2025':'first-aid'};
+export const aliases:Record<string,string>={'Wilderness Survival':'wilderness','Emergency Preparedness':'preparedness','Camping':'shelter','Earthquake Preparedness':'earthquake','Tropical Cyclones':'typhoon','Power Outages':'power','Nuclear Explosion':'radiological','Explosive Remnants of War':'ordnance','Preparedness 101: Zombie Pandemic':'scenario','International First Aid Guidelines 2025':'first-aid'};
