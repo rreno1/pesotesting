@@ -1,5 +1,8 @@
+import { philippineFarming } from './philippine-farming';
+
 export type AgricultureArticle={id:string;category:string;title:string;description:string;scientific?:string;sections:{title:string;body:string}[];checklist:string[];source:string};
 export const agricultureArticles: AgricultureArticle[] = [
+  ...philippineFarming,
   {
     "id": "home-garden",
     "category": "Emergency agriculture",
