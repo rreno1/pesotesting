@@ -1,5 +1,6 @@
 // Optional release-bundled location data. Never use live geocoding.
 import {resolveAddress,resolveElevation} from './location-rules.mjs';
+import {lookupRecoveredElevation} from './recovered-elevation';
 export type LocationDetails={address?:string;elevation?:number};
 const assets=import.meta.glob('./data/location/*.json',{eager:true,import:'default',query:'?url'}) as Record<string,string>;
 const pending=new Map<string,Promise<unknown>>();
@@ -17,6 +18,7 @@ function load(key:string):Promise<unknown>{
 export async function lookupLocation(lon:number,lat:number):Promise<LocationDetails>{
  if(!Number.isFinite(lon)||!Number.isFinite(lat)||Math.abs(lon)>180||Math.abs(lat)>90)return {};
  const key=Math.floor(lat)+'_'+Math.floor(lon);
- const [admin,dem]=await Promise.all([load('admin_'+key),load('dem_'+key)]);
- return {address:resolveAddress(admin,lon,lat),elevation:resolveElevation(dem,lon,lat)};
+ const [admin,recovered]=await Promise.all([load('admin_'+key),lookupRecoveredElevation(lon,lat)]);
+ const elevation=recovered.covered?recovered.elevation:resolveElevation(await load('dem_'+key),lon,lat);
+ return {address:resolveAddress(admin,lon,lat),elevation};
 }
