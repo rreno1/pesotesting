@@ -100,7 +100,7 @@ async function run(){
    assert.equal(await page.locator('.offline-map-stage').evaluate(el=>getComputedStyle(el).backgroundColor),'rgb(0, 0, 0)');
    await input.fill('Tokyo');
    await page.getByRole('option',{name:'Tokyo Japan',exact:true}).first().click();
-   await zoomTo(1.5);
+   await page.waitForFunction(()=>Math.abs(parseFloat(document.querySelector('.offline-map-canvas').getAttribute('viewBox').split(' ')[2])-.32)<1e-8);
    await card.getByText('Tokyo',{exact:true}).waitFor();
    assert.equal(await page.locator('[data-layer=philippine-streets]').count(),0);
    const tokyo=await map.getAttribute('viewBox');

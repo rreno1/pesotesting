@@ -33,13 +33,12 @@ function useLayer(layer:string,bounds:Bounds,enabled:boolean){
   if(!tiles?.length)return;
   const paths=new Map<string,Path>();
   for(const [,tile] of tiles)for(const row of tile.paths)paths.set(row.id,row);
-  const present=new Set(tiles.map(([k])=>k));
-  return {paths:[...paths.values()],source:tiles[0][1].source+' · '+tiles[0][1].retrieved,covers:(b:number[])=>{const k=tileKeys([b[0],-b[3],b[2],-b[1]]);return k.length>0&&k.every(x=>present.has(x))}};
+  return {paths:[...paths.values()],source:tiles[0][1].source+' · '+tiles[0][1].retrieved};
  },[tiles]);
  if(!enabled||!key||!result)return;
  const [l,t,r,b]=bounds;
  // Presence of a tile is not proof of completeness. Preserve local extracts unless verified full coverage is available.
- return {source:result.source,covers:(_b:number[])=>false,paths:result.paths.filter(p=>p.bounds[0]<=r&&p.bounds[2]>=l&&p.bounds[1]<=b&&p.bounds[3]>=t)};
+ return {source:result.source,paths:result.paths.filter(p=>p.bounds[0]<=r&&p.bounds[2]>=l&&p.bounds[1]<=b&&p.bounds[3]>=t)};
 }
 export const useDetailedCoastline=(bounds:Bounds,enabled:boolean)=>useLayer('coastline',bounds,enabled);
 export const useDetailedRoads=(bounds:Bounds,enabled:boolean)=>useLayer('roads',bounds,enabled);

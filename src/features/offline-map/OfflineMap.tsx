@@ -303,10 +303,10 @@ export function OfflineMap(){
       </g>)}
      </g>
      <MaritimeLayer/>
-     {streetScale&&<g data-layer="local-coastline">{coastDetail.filter(([,p])=>!fullCoast?.covers(p.bounds)).map(([key,,r])=><StaticLine key={key} d={r.layers[3]} className="offline-map-coast-detail"/>)}{fullCoast?.paths.map(row=><StaticLine key={row.id} d={row.path} className="offline-map-coast-detail"/>)}</g>}
-     {streetScale&&fullRoads&&<g data-layer="imported-roads" aria-label="Imported road reference lines">{fullRoads.paths.map(row=><StaticLine key={row.id} d={row.path} className={'offline-map-road road-'+(row.kind??1)}/>)}</g>}
+     {streetScale&&<g data-layer="local-coastline">{coastDetail.map(([key,,r])=><StaticLine key={key} d={r.layers[3]} className="offline-map-coast-detail"/>)}{fullCoast?.paths.map(row=><StaticLine key={row.id} d={row.path} className="offline-map-coast-detail"/>)}</g>}
+     {streetScale&&fullRoads&&<g data-layer="imported-roads" aria-label="Imported road reference lines">{fullRoads.paths.filter(row=>!pilot||!row.sourceId||!(pilot.lines as Road[]).some(([, ,id])=>String(id)===row.sourceId?.replace(/^way\//,''))||row.bounds[0]<pilot.bounds[0]||row.bounds[2]>pilot.bounds[2]||row.bounds[1]<-pilot.bounds[3]||row.bounds[3]>-pilot.bounds[1]).map(row=><StaticLine key={row.id} d={row.path} className={'offline-map-road road-'+(row.kind??1)}/>)}</g>}
      {pilot&&<g data-layer="philippine-streets">
-      {(!fullRoads?.covers(pilot.bounds)?[2,1,0]:[]).map(k=><StaticLine key={k} d={roads.layers[k]} className={'offline-map-road road-'+k}/>)}
+      {[2,1,0].map(k=><StaticLine key={k} d={roads.layers[k]} className={'offline-map-road road-'+k}/>)}
       {details&&<path d={details.d} className="offline-map-highlight" vectorEffect="non-scaling-stroke"/>}
       {showNames.map(r=><text key={r.index} x={r.at[0]} y={r.at[1]-pixel*5} fontSize={pixel*11} className="offline-map-street-label">{r.name}</text>)}
      </g>}

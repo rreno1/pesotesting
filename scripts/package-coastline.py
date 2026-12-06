@@ -1,4 +1,4 @@
-"""Bundle reviewed full-resolution worldwide coastline LineString GeoJSON without simplification.
+"""Bundle reviewed full-resolution worldwide coastline or road LineString GeoJSON without simplification.
 
 Input should be an RFC 7946 WGS84 extract of the full-resolution OSMCoastline lines
 or a licensed surveyed shoreline, NOT land polygon boundaries or a simplified layer.
@@ -55,7 +55,7 @@ def package(raw, sha256, source, retrieved, license, layer='coastline'):
                 for x in range(min(179,math.floor(west)),min(179,math.floor(east))+1):
                     for y in range(min(89,math.floor(south)),min(89,math.floor(north))+1):
                         tiles[y,x].append(row)
-    if not tiles: raise ValueError("No coastline lines")
+    if not tiles: raise ValueError("No accepted geographic lines")
     return {f"{y}_{x}":dict(source=source,retrieved=retrieved,license=license,sourceSha256=sha256.lower(),paths=paths) for (y,x),paths in tiles.items()}
 
 def main():
