@@ -5,3 +5,6 @@
 
 /* Keep the raised feather tips within the cropped discovery tile. */
 .ency-card[href="#/encyclopedia/philippine-eagle"] .ency-thumb{object-position:center top}
+/* Keep each narrow hornbill portrait legible in the wide card thumbnail. */
+.ency-card[href="#/encyclopedia/philippine-hornbill"] .ency-thumb,
+.ency-card[href="#/encyclopedia/visayan-hornbill"] .ency-thumb{object-fit:contain}

@@ -146,7 +146,12 @@
   },
   {
     "id": "narra",
-    "file": "Narra tree (Pterocarpus indicus).jpg"
+    "file": "Pterocarpus indicus in the Philippines.jpg",
+    "credit": "Zarate123",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "description": "Flowering narra (Pterocarpus indicus) in the Philippines.",
+    "pinnedSha256": "0aba0bcb42e44d27f5063f5ea39b32c671ce8084516dcf2fa1fd1e14b640a04f"
   },
   {
     "id": "mango",
@@ -173,5 +178,50 @@
     "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
     "description": "Hawksbill sea turtle at the National Aquarium of New Zealand.",
     "pinnedSha256": "add2f472ac46b0b9713ca6577c98d983a775ac2785643ecb2303db3a94fb3250"
+  },
+  {
+    "id": "philippine-hornbill",
+    "file": "Luzon Hornbill (Penelopides manillae) 02.jpg",
+    "credit": "Micluna",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "description": "Luzon hornbill (Penelopides manillae) among branches.",
+    "pinnedSha256": "37d45adf18c6f79b8ae4f56f2ace7c05527abc22bfc113fa431f0c7989800cd5"
+  },
+  {
+    "id": "visayan-hornbill",
+    "file": "Visayan Hornbill.jpg",
+    "credit": "Raymond Miñoso",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "description": "Visayan hornbill (Penelopides panini) perched among branches.",
+    "pinnedSha256": "9734d0928f60bda58ddf2a7e7617fb91325c990b8137545d94dbb7896b17e9e5"
+  },
+  {
+    "id": "atlas-moth",
+    "file": "Atlas moth (Attacus atlas).jpg",
+    "credit": "Doc jayr",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "description": "Atlas moth (Attacus atlas) photographed in Malolos, Bulacan.",
+    "pinnedSha256": "baa841dcc0e38d35d1f5a6071885c884d5759b8969bba6adbfa5c2d48be23070"
+  },
+  {
+    "id": "leatherback-turtle",
+    "file": "Leatherback sea turtle benson swfsc.jpg",
+    "credit": "Scott R. Benson, NOAA Fisheries Southwest Fisheries Science Center",
+    "license": "Public domain",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "description": "Leatherback sea turtle (Dermochelys coriacea) surfacing.",
+    "pinnedSha256": "ae525a4ac83028824f34141c45c1b7e5c7190135471ecc2c0031ada592b93888"
+  },
+  {
+    "id": "olive-ridley-turtle",
+    "file": "Coral is an endangered olive ridley sea turtle.jpg",
+    "credit": "Joanna Gilkeson / U.S. Fish and Wildlife Service",
+    "license": "Public domain",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "description": "Coral, an olive ridley sea turtle (Lepidochelys olivacea), handled by a professional wildlife team.",
+    "pinnedSha256": "5a43af126eb6d4a90aef433ef1621bd1e190c287399cf36b30e394f0c6288dde"
   }
 ]
