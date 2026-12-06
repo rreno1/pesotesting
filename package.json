@@ -9,7 +9,8 @@
     "preview": "vite preview",
     "test:browser": "node tests/regression.mjs",
     "photos:prepare": "node scripts/prepare-guide-photos.mjs",
-    "encyclopedia:photos": "node scripts/prepare-encyclopedia-photos.mjs"
+    "encyclopedia:photos": "node scripts/prepare-encyclopedia-photos.mjs",
+    "test:map-location": "node tests/map-location.mjs"
   },
   "dependencies": {
     "react": "^18.3.1",
