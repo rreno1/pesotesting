@@ -3,33 +3,33 @@
 <head>
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"/>
-<meta name="theme-color" content="#090b0c"/>
+<meta name="theme-color" content="#000"/>
 <title>RR: CyberScout Field Deck</title>
 <link rel="manifest" href="/manifest.webmanifest"/><link rel="icon" href="/icon.svg" type="image/svg+xml"/>
 <style>
-html,body{margin:0;background:#090b0c;color:#f2f4f5;font-family:system-ui,sans-serif}
-#boot-screen{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;background:#080a0b;text-align:center}
+html,body{margin:0;background:#000;color:#fff;font-family:system-ui,sans-serif}
+#boot-screen{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;background:#000;text-align:center}
 .boot-content{display:flex;flex-direction:column;align-items:center;padding:24px}
 .boot-mark{width:88px;height:88px;margin-bottom:20px}
 .boot-title{font-size:clamp(24px,6vw,36px);font-weight:650;letter-spacing:-.045em;margin:0}
-.boot-subtitle{font-size:12px;letter-spacing:.45em;color:#9da7ad;margin-top:6px;padding-left:.45em}
-.boot-track{width:130px;height:3px;background:#26332b;border-radius:3px;overflow:hidden;margin-top:34px}
+.boot-subtitle{font-size:12px;letter-spacing:.45em;color:#b3b3b3;margin-top:6px;padding-left:.45em}
+.boot-track{width:130px;height:3px;background:#303030;border-radius:3px;overflow:hidden;margin-top:34px}
 .boot-track span{display:block;width:42%;height:100%;background:#71f59c;animation:boot-progress 1.15s ease-in-out infinite alternate}
-.boot-status{font-size:10px;letter-spacing:.12em;color:#71f59c;margin-top:13px}
-.boot-tagline{font-size:10px;letter-spacing:.14em;color:#899399;margin-top:24px}
-#boot-error{max-width:300px;font-size:12px;color:#e5e9eb;margin-top:16px}#boot-error button{margin-top:10px;color:#71f59c;background:none;border:1px solid #34413c;border-radius:7px;padding:8px 14px}
+.boot-status{font-size:10px;letter-spacing:.12em;color:#fff;margin-top:13px}
+.boot-tagline{font-size:10px;letter-spacing:.14em;color:#999999;margin-top:24px}
+#boot-error{max-width:300px;font-size:12px;color:#f4a5a5;margin-top:16px}#boot-error button{margin-top:10px;color:#fff;background:none;border:1px solid #303030;border-radius:7px;padding:8px 14px}
 @keyframes boot-progress{from{transform:translateX(-100%)}to{transform:translateX(235%)}}
 @media(prefers-reduced-motion:reduce){.boot-track span{animation:none;width:100%}}
 </style>
 </head>
 <body>
 <div id="boot-screen" role="status" aria-live="polite"><div class="boot-content">
-<svg class="boot-mark" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="39" stroke="#34413c" fill="none"/><circle cx="50" cy="50" r="31" stroke="#71f59c" stroke-width="1.5" fill="none"/><path d="M50 3 V22 M50 78 V97 M3 50 H22 M78 50 H97" stroke="#71f59c" stroke-width="2"/><path d="M50 27 L64 64 L50 56 L36 64 Z" fill="#71f59c"/><circle cx="50" cy="50" r="3" fill="#080a0b"/></svg>
+<svg class="boot-mark" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="39" stroke="#303030" fill="none"/><circle cx="50" cy="50" r="31" stroke="#71f59c" stroke-width="1.5" fill="none"/><path d="M50 3 V22 M50 78 V97 M3 50 H22 M78 50 H97" stroke="#71f59c" stroke-width="2"/><path d="M50 27 L64 64 L50 56 L36 64 Z" fill="#71f59c"/><circle cx="50" cy="50" r="3" fill="#000"/></svg>
 <h1 class="boot-title">RR: CyberScout</h1><div class="boot-subtitle">FIELD DECK</div>
 <div class="boot-track" aria-hidden="true"><span></span></div><div class="boot-status">INITIALIZING FIELD SYSTEMS</div>
 <div class="boot-tagline">INDEPENDENT · FIELD SYSTEM</div><div id="boot-error" hidden>Unable to start the application. Check your connection and reload.<br/><button onclick="location.reload()">Reload</button></div>
 <noscript>JavaScript is required to start CyberScout.</noscript>
 </div></div><div id="root"></div>
-<script>window.addEventListener('error',function(e){if(document.getElementById('boot-screen')){document.getElementById('boot-error').hidden=false;document.querySelector('.boot-track').hidden=true;document.querySelector('.boot-status').textContent='STARTUP FAILED'}},true);window.addEventListener('unhandledrejection',function(){if(document.getElementById('boot-screen'))document.getElementById('boot-error').hidden=false;});</script>
+<script>window.addEventListener('error',function(e){if(document.getElementById('boot-screen')){document.getElementById('boot-error').hidden=false;document.querySelector('.boot-track').hidden=true;document.querySelector('.boot-status').textContent='STARTUP FAILED';document.querySelector('.boot-status').style.color='#f4a5a5'}},true);window.addEventListener('unhandledrejection',function(){if(document.getElementById('boot-screen'))document.getElementById('boot-error').hidden=false;});</script>
 <script type="module" src="/src/main.tsx"></script>
 </body></html>
