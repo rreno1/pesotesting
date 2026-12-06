@@ -17,6 +17,7 @@ import {maritimeLines, maritimeLegend} from './maritime';
 import {parseCoordinate} from './coordinates';
 import {SpatialIndex,type Bounds} from './spatial-index';
 import {useDetailedCoastline,useDetailedRoads} from './coastline';
+import {useRegionalRoads} from './regional-roads';
 import './offline-map.css';
 
 type Point=[number,number];
@@ -162,6 +163,7 @@ export function OfflineMap(){
  const streetScale=pixel<.0002;
  const fullCoast=useDetailedCoastline(bounds,streetScale);
  const fullRoads=useDetailedRoads(bounds,streetScale);
+ const regional=useRegionalRoads(bounds,streetScale);
  const coastDetail=streetScale?roadCatalog.filter(([,p,r])=>{const [w,s,e,n]=p.bounds;return !!r.layers[3]&&w<=bounds[2]&&e>=bounds[0]&&-n<=bounds[3]&&-s>=bounds[1]}):[];
  const land=useMemo(()=>streetScale?[]:(view.w>48||!mediumIndex?worldIndex:mediumIndex).query([view.x,view.y,view.x+view.w,view.y+view.h]),[view,mediumIndex,streetScale]);
  const cities=useMemo(()=>{
@@ -300,12 +302,14 @@ export function OfflineMap(){
  }
  function download(){
   const localities=target.detail==='Locality reference point'&&cityList.length>0;
-  const data=localities?{...localitySource,places:cityList}:pilot??(view.w>48||!medium?world:medium);
+  const useRegion=!localities&&regional&&regional.paths.length>0;
+  const data=localities?{...localitySource,places:cityList}:useRegion
+   ?{regional:regional.data,localPreview:pilot??null}:pilot??(view.w>48||!medium?world:medium);
   const url=URL.createObjectURL(new Blob([JSON.stringify(data)],{type:'application/json'}));
-  const a=document.createElement('a');a.href=url;a.download=(localities?'overture-localities':pilot?pilotKey+'-streets':'osm-land')+'-odbl.json';a.click();window.setTimeout(()=>URL.revokeObjectURL(url),500);
+  const a=document.createElement('a');a.href=url;a.download=(localities?'overture-localities':useRegion?regional.meta.key+'-regional-roads':pilot?pilotKey+'-streets':'osm-land')+'-odbl.json';a.click();window.setTimeout(()=>URL.revokeObjectURL(url),500);
  }
  const radius=pixel*12;
- const coverage=streetScale?(fullRoads?'Imported roads · partial coverage':pilot?'Local street extract · partial coverage':'Detailed road coverage unavailable'):isPhilippines([cx,cy])?'Philippine overview · limited detail':'World overview · limited detail';
+ const coverage=streetScale?(regional?.paths.length?'Expanded regional road extract · partial coverage':fullRoads?'Imported roads · partial coverage':pilot?'Local street extract · partial coverage':'Detailed road coverage unavailable'):isPhilippines([cx,cy])?'Philippine overview · limited detail':'World overview · limited detail';
  const [tx,ty]=target.at;
  const locationKey=tx+','+ty;
  useEffect(()=>{let active=true;void lookupLocation(tx,-ty).then(details=>{if(active)setLocation({key:locationKey,details})});return()=>{active=false}},[tx,ty,locationKey]);
@@ -316,7 +320,7 @@ export function OfflineMap(){
  const coordinates=Math.abs(ty).toFixed(5)+'°'+(ty>0?'S':'N')+'  '+Math.abs(tx).toFixed(5)+'°'+(tx<0?'W':'E');
  return <main className="offline-map" aria-label="Offline map">
   <div className="offline-map-stage">
-    <svg ref={svg} className="offline-map-canvas" viewBox={[view.x,view.y,view.w,view.h].join(' ')} aria-label={pilot?pilot.area+' offline streets':area==='world'?'World offline overview':'Philippines offline overview'} role="img" tabIndex={0}
+    <svg ref={svg} className="offline-map-canvas" viewBox={[view.x,view.y,view.w,view.h].join(' ')} aria-label={pilot?pilot.area+' offline streets':regional?.paths.length?regional.meta.label+' offline streets':area==='world'?'World offline overview':'Philippines offline overview'} role="img" tabIndex={0}
      onPointerDown={pointerDown} onPointerMove={pointerMove} onPointerUp={pointerEnd} onPointerCancel={pointerEnd} onLostPointerCapture={pointerEnd}
      onDoubleClick={e=>{if(!('pointerType' in e.nativeEvent)||e.nativeEvent.pointerType==='mouse')commitView(zoomed(viewRef.current,home,.65,coord(e.clientX,e.clientY)))}} onKeyDown={onKey}>
      <g data-layer={area==='world'?'world-overview':'philippines-overview'} aria-hidden="true">
@@ -329,6 +333,13 @@ export function OfflineMap(){
      <MaritimeLayer/>
      {streetScale&&<g data-layer="local-coastline">{coastDetail.map(([key,,r])=><StaticLine key={key} d={r.layers[3]} className="offline-map-coast-detail"/>)}{fullCoast?.paths.map(row=><StaticLine key={row.id} d={row.path} className="offline-map-coast-detail"/>)}</g>}
      {streetScale&&fullRoads&&<g data-layer="imported-roads" aria-label="Imported road reference lines">{fullRoads.paths.filter(row=>!pilot||!row.sourceId||!(pilot.lines as Road[]).some(([, ,id])=>String(id)===row.sourceId?.replace(/^way\//,''))||row.bounds[0]<pilot.bounds[0]||row.bounds[2]>pilot.bounds[2]||row.bounds[1]<-pilot.bounds[3]||row.bounds[3]>-pilot.bounds[1]).map(row=><StaticLine key={row.id} d={row.path} className={'offline-map-road road-'+(row.kind??1)}/>)}</g>}
+     {!!regional?.paths.length&&<g data-layer="regional-roads" data-pack={regional.meta.key} aria-label={regional.meta.label+' · OpenStreetMap road reference'}>
+      <title>{regional.meta.label+' · dated OpenStreetMap extract, not routing or access guidance'}</title>
+      {pilot&&<defs><clipPath id="regional-road-preview-cutout"><path clipRule="evenodd" d={`M${bounds[0]-1} ${bounds[1]-1}H${bounds[2]+1}V${bounds[3]+1}H${bounds[0]-1}ZM${pilot.bounds[0]} ${-pilot.bounds[3]}H${pilot.bounds[2]}V${-pilot.bounds[1]}H${pilot.bounds[0]}Z`}/></clipPath></defs>}
+      <g clipPath={pilot?'url(#regional-road-preview-cutout)':undefined}>
+       {[2,1,0].map(k=><StaticLine key={k} d={regional.paths.filter(r=>r.kind===k).map(r=>r.path).join('')} className={'offline-map-road road-'+k}/>)}
+      </g>
+     </g>}
      {pilot&&<g data-layer="philippine-streets">
       {[2,1,0].map(k=><StaticLine key={k} d={roads.layers[k]} className={'offline-map-road road-'+k}/>)}
       {details&&<path d={details.d} className="offline-map-highlight" vectorEffect="non-scaling-stroke"/>}
