@@ -223,5 +223,59 @@
     "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
     "description": "Coral, an olive ridley sea turtle (Lepidochelys olivacea), handled by a professional wildlife team.",
     "pinnedSha256": "5a43af126eb6d4a90aef433ef1621bd1e190c287399cf36b30e394f0c6288dde"
+  },
+  {
+    "id": "bowline",
+    "file": "Bowline Knot.jpg",
+    "credit": "Anup Sadi",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "description": "A fixed-loop bowline in blue-and-orange cord at the International Mountain Museum. Cropped to isolate the knot.",
+    "pinnedSha256": "8e25283f3babd9e9672ca2d4ef3adbc2243413ec8ad57e6534575a5a49411ea1"
+  },
+  {
+    "id": "clove-hitch",
+    "file": "Clove Hitch - ABoK 11 - USCG.jpg",
+    "credit": "USCG PTC Developer",
+    "license": "CC0 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "description": "Blue rope forms a clove hitch around a wooden post, with its crossing wrap visible.",
+    "pinnedSha256": "eaf1390993c9aaa2d0c86fe6a0450e0f71a07239db581af0e3df0dbb4ee28b9b"
+  },
+  {
+    "id": "square-knot",
+    "file": "Reef Knot.jpg",
+    "credit": "Anup Sadi",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "description": "A square (reef) knot in blue-and-orange cord at the International Mountain Museum. Cropped to isolate the knot.",
+    "pinnedSha256": "b37dcca8e484934992f70957ee3468d11f55d2e2e637154615180557041daee5"
+  },
+  {
+    "id": "historic-city-vigan",
+    "file": "Calle Crisologo Vigan City.jpg",
+    "credit": "Roniel Soriano",
+    "description": "Calle Crisologo at dusk, a cobblestone street lined by historic houses in Vigan, Ilocos Sur.",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "pinnedSha256": "5846a53bc54f0d6f36f527c019f5d9a12b4ada5732524cb4801de680c3d16b6f"
+  },
+  {
+    "id": "ifugao-terrace-landscape",
+    "file": "The Batad Rice Terraces of Ifugao.jpg",
+    "credit": "Tyrel Fang-asan Faniswa",
+    "description": "A panoramic view of Batad’s terraced rice fields in Ifugao, one of the five UNESCO-listed clusters.",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "pinnedSha256": "cbc6675f926bd2fdb4923d0a7d9cf544a25a9ac9047ba24e1ccd57f1954e7774"
+  },
+  {
+    "id": "philippine-baroque-churches",
+    "file": "San Agustin Church - Paoay.jpg",
+    "credit": "Herbertkikoy",
+    "description": "The bell tower and facade of San Agustin Church in Paoay, Ilocos Norte, one component of the four-church UNESCO property.",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "pinnedSha256": "79fe032e3e616773144304d836ffe519308e79ad67721650da03405670cdfb57"
   }
 ]
