@@ -930,5 +930,32 @@
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/de/",
     "description": "Two genuine photographs of the same water surface: above without a polarizer, below with a polarizer reducing glare.",
     "pinnedSha256": "e56623a46887a1e9a711a28743dbf092f86aa46019642d44c70b4871d142bc45"
+  },
+  {
+    "id": "rosetta-stone",
+    "file": "Rosetta Stone.JPG",
+    "credit": "© Hans Hillewaert",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "description": "The original Rosetta Stone in the British Museum, photographed from the inscribed face. Sized for offline use.",
+    "pinnedSha256": "9a4e2a626c74dff2f60ab807d862dd57ddf35e0f84e22a460e113ede66fa0c7b"
+  },
+  {
+    "id": "angkor-wat",
+    "file": "Angkor Wat, Siem Reap.JPG",
+    "credit": "Nonadita",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "description": "Angkor Wat’s towers and galleries reflected in water near Siem Reap, Cambodia. Sized for offline use.",
+    "pinnedSha256": "78ed62843fa814fe6e21a3f51d955c63dd5793a069387e59ca0af41971a92bdf"
+  },
+  {
+    "id": "san-sebastian-steel-church",
+    "file": "Front of the San Sebastian Basilica, Manila.jpg",
+    "credit": "Johnpaulo5860",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "description": "The twin spires and front entrance of San Sebastian Basilica in Quiapo, Manila. Sized for offline use.",
+    "pinnedSha256": "3dedb14641580c36bb3759c1fc43626edf72df49f5d74508a160d2bab7cd103f"
   }
 ]
