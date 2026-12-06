@@ -5,9 +5,10 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "tsc --noEmit && vite build",
+    "build": "npm run photos:prepare && tsc --noEmit && vite build",
     "preview": "vite preview",
-    "test:browser": "node tests/regression.mjs"
+    "test:browser": "node tests/regression.mjs",
+    "photos:prepare": "node scripts/prepare-guide-photos.mjs"
   },
   "dependencies": {
     "react": "^18.3.1",
@@ -20,6 +21,7 @@
     "@types/react-dom": "^18.3.1",
     "typescript": "^5.6.3",
     "vite": "^6.0.0",
-    "playwright": "^1.51.1"
+    "playwright": "^1.51.1",
+    "sharp": "^0.33.5"
   }
 }

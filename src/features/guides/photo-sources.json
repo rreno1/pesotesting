@@ -1,0 +1,194 @@
+[
+  {
+    "id": "water",
+    "file": "Boiling kettle over campfire in forest.jpg",
+    "credit": "Wikimedia Commons contributor",
+    "license": "CC0 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "caption": "A kettle over an outdoor campfire. Heat treatment is only appropriate for microbial contamination."
+  },
+  {
+    "id": "preparedness",
+    "file": "FEMA - 37174 - Emergency Preparedness \"ready to go\" kit..jpg",
+    "credit": "FEMA Photo Library / Red Cross photograph",
+    "license": "Public domain (US)",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "caption": "A ready-to-go emergency kit and its contents."
+  },
+  {
+    "id": "typhoon",
+    "file": "Typhoon Haiyan viewed from International Space Station.jpg",
+    "credit": "NASA",
+    "license": "Public domain (US)",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "caption": "Typhoon Haiyan (Yolanda) viewed from the International Space Station, November 2013."
+  },
+  {
+    "id": "earthquake",
+    "file": "Bohol Capitol earthquake.JPG",
+    "credit": "P199",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "caption": "Bohol Capitol in Tagbilaran after the October 2013 earthquake."
+  },
+  {
+    "id": "wilderness",
+    "file": "Forest Hiking Trail.jpg",
+    "credit": "66LordVader66",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "caption": "A trail through a forest. Stay on known routes when conditions allow."
+  },
+  {
+    "id": "shelter",
+    "file": "Camping tent on tarp.jpg",
+    "credit": "Edenaviv5",
+    "license": "CC0 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "caption": "A camping tent on a groundsheet; suitable equipment and site selection both matter."
+  },
+  {
+    "id": "power",
+    "file": "Power generator of a hospital data center.jpg",
+    "credit": "Mikael Häggström",
+    "license": "CC0 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "caption": "A hospital backup generator, illustrating emergency power infrastructure."
+  },
+  {
+    "id": "food",
+    "file": "Canned food.jpg",
+    "credit": "ProjectManhattan",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "caption": "Canned foods are one option for a shelf-stable reserve."
+  },
+  {
+    "id": "first-aid",
+    "file": "First Aid Kit for Immediate Emergency Response backed by a first responder.jpg",
+    "credit": "ABORISADEADETONA",
+    "license": "CC0 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "caption": "An example of first aid supplies. A kit does not replace training."
+  },
+  {
+    "id": "heat",
+    "file": "Blue Water Bottle.jpg",
+    "credit": "Byoung82",
+    "license": "CC0 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "caption": "A reusable water bottle; plan safe water access during heat exposure."
+  },
+  {
+    "id": "flood",
+    "file": "Philippine typhoon.jpg",
+    "credit": "Marconarajos",
+    "license": "Public domain",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "caption": "Flooded villages in the Philippines, August 2009."
+  },
+  {
+    "id": "hygiene",
+    "file": "Person washing hands.jpg",
+    "credit": "CDC / Kimberly Smith and Christine Ford",
+    "license": "Public domain (US)",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "caption": "Handwashing with water and soap."
+  },
+  {
+    "id": "communication",
+    "file": "Eton FR300 emergency crank radio.jpg",
+    "credit": "Morn",
+    "license": "verify",
+    "licenseUrl": "",
+    "caption": "A hand-crank emergency radio."
+  },
+  {
+    "id": "fire",
+    "file": "Campfire in forest.jpg",
+    "credit": "Crusier",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "caption": "Smoke from a campfire in a forest; fire restrictions and site safety matter."
+  },
+  {
+    "id": "radiological",
+    "file": "Fallout Shelter Sign.jpg",
+    "credit": "MarkBuckawicki",
+    "license": "CC0 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "caption": "A historical fallout shelter sign; follow current local instructions, not historical signs alone."
+  },
+  {
+    "id": "ordnance",
+    "file": "Minefield warning.JPG",
+    "credit": "David Shay",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "caption": "A documented minefield warning sign. Do not approach suspected explosive hazards."
+  },
+  {
+    "id": "scenario",
+    "file": "FEMA - 40042 - Student smiles with her student \"starter\" emergency kit.jpg",
+    "credit": "FEMA Photo Library",
+    "license": "Public domain (US)",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "caption": "An emergency preparedness kit used in education."
+  },
+  {
+    "id": "boiling",
+    "file": "Water at Boil.jpg",
+    "credit": "Angelsharum",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "caption": "Water boiling in a pot."
+  },
+  {
+    "id": "bottle",
+    "file": "Tap water filling water bottle.jpg",
+    "credit": "Doggo19292",
+    "license": "CC0 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "caption": "Filling a bottle from a tap; use a supply confirmed safe for drinking."
+  },
+  {
+    "id": "trail",
+    "file": "Two hikers ascending a stone-stepped forest path.jpg",
+    "credit": "Wikimedia Commons contributor",
+    "license": "CC0 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "caption": "Hikers using a defined forest trail."
+  },
+  {
+    "id": "battery",
+    "file": "EmergencyBattery.jpg",
+    "credit": "Skylisan",
+    "license": "CC0 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "caption": "A portable emergency battery."
+  },
+  {
+    "id": "aid-supplies",
+    "file": "First Aid Kit for Immediate Emergency Response 01.jpg",
+    "credit": "ABORISADEADETONA",
+    "license": "CC0 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "caption": "First-aid kit contents."
+  },
+  {
+    "id": "wash-station",
+    "file": "Handwashingstation.jpg",
+    "credit": "CDC",
+    "license": "Public domain (US)",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "caption": "A handwashing station."
+  },
+  {
+    "id": "haiyan",
+    "file": "Haiyan 2013 Philippine Landfall.jpg",
+    "credit": "NASA",
+    "license": "Public domain (US)",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "caption": "Satellite imagery of Haiyan at Philippine landfall in 2013."
+  }
+]
