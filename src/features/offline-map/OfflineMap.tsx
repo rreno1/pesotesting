@@ -20,6 +20,7 @@ import {useDetailedCoastline,useDetailedRoads} from './coastline';
 import {useRegionalRoads} from './regional-roads';
 import {walkingPack,walkingCoverage} from './pedestrian-pack';
 import {walkingRoute,type RoutePoint,type WalkingResult} from './pedestrian-routing.mjs';
+import {useCoastlinePilots} from './coast-pilots';
 import './offline-map.css';
 
 type Point=[number,number];
@@ -169,6 +170,7 @@ export function OfflineMap(){
  // Never magnify kilometre-generalized coastline into a street-level shoreline.
  const streetScale=pixel<.0002;
  const fullCoast=useDetailedCoastline(bounds,streetScale);
+ const coastPilot=useCoastlinePilots(bounds,streetScale);
  const fullRoads=useDetailedRoads(bounds,streetScale);
  const regional=useRegionalRoads(bounds,streetScale);
  const coastDetail=streetScale?roadCatalog.filter(([,p,r])=>{const [w,s,e,n]=p.bounds;return !!r.layers[3]&&w<=bounds[2]&&e>=bounds[0]&&-n<=bounds[3]&&-s>=bounds[1]}):[];
@@ -307,6 +309,11 @@ export function OfflineMap(){
   const dirs:Record<string,Point>={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]};
   const d=dirs[e.key];if(d){e.preventDefault();{const v=viewRef.current;commitView(limit({...v,x:v.x+v.w*d[0]*.12,y:v.y+v.h*d[1]*.12}))}}
  }
+ function downloadCoast(){
+  if(!coastPilot)return;
+  const blob=new Blob([JSON.stringify(coastPilot.data)],{type:'application/json'});
+  const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download=coastPilot.receipt.id+'-shoreline-odbl.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),500);
+ }
  function download(){
   const localities=target.detail==='Locality reference point'&&cityList.length>0;
   const useRegion=!localities&&regional&&regional.paths.length>0;
@@ -364,7 +371,14 @@ export function OfflineMap(){
       </g>)}
      </g>
      <MaritimeLayer/>
-     {streetScale&&<g data-layer="local-coastline">{coastDetail.map(([key,,r])=><StaticLine key={key} d={r.layers[3]} className="offline-map-coast-detail"/>)}{fullCoast?.paths.map(row=><StaticLine key={row.id} d={row.path} className="offline-map-coast-detail"/>)}</g>}
+     {streetScale&&<g data-layer="local-coastline">
+      {coastPilot&&<defs><clipPath id="coast-pilot-mask"><path clipRule="evenodd" d={`M${bounds[0]-1} ${bounds[1]-1}H${bounds[2]+1}V${bounds[3]+1}H${bounds[0]-1}Z M${coastPilot.frame[0]} ${coastPilot.frame[1]}H${coastPilot.frame[2]}V${coastPilot.frame[3]}H${coastPilot.frame[0]}Z`}/></clipPath></defs>}
+      <g clipPath={coastPilot?'url(#coast-pilot-mask)':undefined}>{coastDetail.map(([key,,r])=><StaticLine key={key} d={r.layers[3]} className="offline-map-coast-detail"/>)}{fullCoast?.paths.map(row=><StaticLine key={row.id} d={row.path} className="offline-map-coast-detail"/>)}</g>
+      {coastPilot&&<g data-layer="coastline-pilot" data-pack={coastPilot.receipt.id} aria-label={coastPilot.receipt.label+' mapped shoreline'}>
+       <title>{coastPilot.receipt.label+' · physical shoreline, not a legal boundary'}</title>
+       {coastPilot.paths.map(row=><StaticLine key={row.id} d={row.path} className="offline-map-coast-detail"/>)}
+      </g>}
+     </g>}
      {streetScale&&fullRoads&&<g data-layer="imported-roads" aria-label="Imported road reference lines">{fullRoads.paths.filter(row=>!pilot||!row.sourceId||!(pilot.lines as Road[]).some(([, ,id])=>String(id)===row.sourceId?.replace(/^way\//,''))||row.bounds[0]<pilot.bounds[0]||row.bounds[2]>pilot.bounds[2]||row.bounds[1]<-pilot.bounds[3]||row.bounds[3]>-pilot.bounds[1]).map(row=><StaticLine key={row.id} d={row.path} className={'offline-map-road road-'+(row.kind??1)}/>)}</g>}
      {!!regional?.paths.length&&<g data-layer="regional-roads" data-pack={regional.meta.key} aria-label={regional.meta.label+' · OpenStreetMap road reference'}>
       <title>{regional.meta.label+' · dated OpenStreetMap extract, not routing or access guidance'}</title>
@@ -420,7 +434,7 @@ export function OfflineMap(){
     </aside>
     <div className="offline-map-credit">
      <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap</a><a href="https://docs.overturemaps.org/attribution/#divisions" title="Locality reference points, not political, surveyed or address data">Overture Maps Foundation</a>
-     <button type="button" onClick={download}>Source data</button><a href={barangays.registrySource} title="PSA registry; map anchors derived from indicative NAMRIA/HDX polygons">PSA · NAMRIA/HDX</a><span className="offline-map-maritime-credit">{maritimeLegend}</span><span className="offline-map-coast-status">{streetScale?(fullCoast?'Imported shoreline · partial coverage':coastDetail.length?'Local OSM shoreline · partial':'Detailed shoreline unavailable'):'Generalized coastline · overview only'}</span><span className="offline-map-safety">{walkingCoverage(walkPoint)?'Not for marine navigation · partial routing coverage':'Reference map · not for navigation'}</span>
+     <button type="button" onClick={download}>Source data</button><a href={barangays.registrySource} title="PSA registry; map anchors derived from indicative NAMRIA/HDX polygons">PSA · NAMRIA/HDX</a><span className="offline-map-maritime-credit">{maritimeLegend}</span>{coastPilot&&<button type="button" onClick={downloadCoast}>Shoreline data</button>}<span className="offline-map-coast-status">{streetScale?(coastPilot?'Detailed OSM shoreline · '+coastPilot.receipt.label:fullCoast?'Imported shoreline · partial coverage':coastDetail.length?'Local OSM shoreline · partial':'Detailed shoreline unavailable'):'Generalized coastline · overview only'}</span><span className="offline-map-safety">{walkingCoverage(walkPoint)?'Not for marine navigation · partial routing coverage':'Reference map · not for navigation'}</span>
     </div>
   </div>
  </main>;

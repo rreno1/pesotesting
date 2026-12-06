@@ -104,3 +104,39 @@ The existing DPWH comparisons are only for national roads, **not** a positional
 or walking-access validation of these local route segments. All directions on
 this preview remain advisory community map data, with no verified path
 continuity beyond the included graph.
+
+### Detailed physical shoreline pilots
+
+At street scale, two new bounded packages carry **1,870 shoreline vertices
+across 47 line parts** (15,173 compressed bytes total), preserving OSM source
+way IDs and every internal vertex. Only intersections with each window edge
+introduce clipped endpoints. The full raw vertices are available offline with
+**Shoreline data**. Loader checks SHA-256, exact decompressed lengths, extent and
+feature counts, and renders only intersecting features. Legacy detail remains
+outside the active pilot. This does not alter any maritime limit.
+
+Source: [Geofabrik's 2026-12-05 Philippine OpenStreetMap extract](https://download.geofabrik.de/asia/philippines/philippines-261205.osm.pbf),
+pinned in coast-pilots/manifest.json; WGS84; ODbL 1.0. Run
+`python scripts/package-ph-coast-pilots.py PHILIPPINES_PBF src/features/offline-map/data/coast-pilots`
+with PyOsmium and Shapely. The exact source is tagged physical `natural=coastline`,
+not an official high-water or territorial limit.
+
+Independent comparison: [USGS/Esri Global Islands](https://www.usgs.gov/publications/global-islands)
+(30 m, 2014 Landsat composites), clipped to the same windows, without
+redistributing the reference files. Sample points at 80 m along each clipped
+line in UTM 51N and measure to the nearest line from the other dataset. These
+are inter-source differences, not surveyed errors. Date, tide, ports and
+classification can cause mismatches and are not resolved by nearest-line tests.
+
+| Window | USGS → OSM samples / median / p95 | OSM → USGS samples / median / p95 |
+| --- | ---: | ---: |
+| Corregidor | 210 / 16.4 m / 40.1 m | 244 / 18.9 m / 65.3 m |
+| Camiguin | 791 / 14.0 m / 44.1 m | 821 / 14.2 m / 43.8 m |
+| Mactan, not published | 1,142 / 33.3 m / 646.1 m | 1,342 / 29.6 m / 342.8 m |
+
+Camiguin has a localized mismatch of up to 515.1 m near 124.79209 E, 9.13119 N
+in the older USGS boundary; Corregidor source-to-reference maximum is 188.3 m
+near 120.56078 E, 14.38566 N. Mactan, including nearby reclaimed/coastal areas,
+needs newer independent imagery before publishing a shoreline package. No
+claim is made about what caused individual outliers. It is not safe to route
+boats or infer present tide, boundaries, or access from this layer.
