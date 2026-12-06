@@ -12,7 +12,7 @@ import {lookupLocation, type LocationDetails} from './location-details';
 import {maritimeLines, maritimeLegend} from './maritime';
 import {parseCoordinate} from './coordinates';
 import {SpatialIndex,type Bounds} from './spatial-index';
-import {useDetailedCoastline} from './coastline';
+import {useDetailedCoastline,useDetailedRoads} from './coastline';
 import './offline-map.css';
 
 type Point=[number,number];
@@ -50,11 +50,11 @@ function center(v:View):Point{return [v.x+v.w/2,v.y+v.h/2]}
 const clamp=(n:number,lo:number,hi:number)=>Math.max(lo,Math.min(hi,n));
 function limit(v:View):View{
  const [x,y]=center(v);
- const w=!isPhilippines([x,y])?Math.max(.8,v.w):v.w;const h=v.h*w/v.w;
- return {w,h,x:clamp(x,-180,180)-w/2,y:clamp(y,-85,85)-h/2};
+ const w=v.w,h=v.h;
+ return {w,h,x:clamp(x,-180,180)-w/2,y:clamp(y,-90,90)-h/2};
 }
 function zoomed(v:View,home:View,ratio:number,p:Point=center(v)):View{
- const min=isPhilippines(p)?.009:.8;
+ const min=.009;
  const newWidth=clamp(v.w*ratio,min,home.w*1.15), scale=newWidth/v.w;
  return limit({x:p[0]+(v.x-p[0])*scale,y:p[1]+(v.y-p[1])*scale,w:newWidth,h:v.h*scale});
 }
@@ -148,7 +148,8 @@ export function OfflineMap(){
  // Never magnify kilometre-generalized coastline into a street-level shoreline.
  const streetScale=pixel<.0002;
  const fullCoast=useDetailedCoastline(bounds,streetScale);
- const coastDetail=streetScale&&!fullCoast?roadCatalog.filter(([,p,r])=>{const [w,s,e,n]=p.bounds;return !!r.layers[3]&&w<=bounds[2]&&e>=bounds[0]&&-n<=bounds[3]&&-s>=bounds[1]}):[];
+ const fullRoads=useDetailedRoads(bounds,streetScale);
+ const coastDetail=streetScale?roadCatalog.filter(([,p,r])=>{const [w,s,e,n]=p.bounds;return !!r.layers[3]&&w<=bounds[2]&&e>=bounds[0]&&-n<=bounds[3]&&-s>=bounds[1]}):[];
  const land=useMemo(()=>streetScale?[]:(view.w>48||!mediumIndex?worldIndex:mediumIndex).query([view.x,view.y,view.x+view.w,view.y+view.h]),[view,mediumIndex,streetScale]);
  const cities=useMemo(()=>{
   if(pilot||view.w>115)return [] as City[];
@@ -208,11 +209,11 @@ export function OfflineMap(){
  }
  function chooseCity(c:City){
   const [name,country,x,lat]=c;
-  finish(country==='PH'?'philippines':'world',{at:[x,-lat],name,detail:'City-level location',address:name+', '+placeCountry(country)},country==='PH'?.32:1.35);
+  finish(country==='PH'?'philippines':'world',{at:[x,-lat],name,detail:'City-level location',address:name+', '+placeCountry(country)}, .32);
  }
  const coordinate=parseCoordinate(query);
  const matches=[
-  ...(coordinate?[{id:'coordinate',title:coordinate[0].toFixed(6)+', '+coordinate[1].toFixed(6),detail:'WGS84 · latitude, longitude',pick:()=>finish(isPhilippines([coordinate[1],-coordinate[0]])?'philippines':'world',{at:[coordinate[1],-coordinate[0]],name:'Selected point',detail:'Exact map selection'},isPhilippines([coordinate[1],-coordinate[0]])?.035:1.35)}]:[]),
+  ...(coordinate?[{id:'coordinate',title:coordinate[0].toFixed(6)+', '+coordinate[1].toFixed(6),detail:'WGS84 · latitude, longitude',pick:()=>finish(isPhilippines([coordinate[1],-coordinate[0]])?'philippines':'world',{at:[coordinate[1],-coordinate[0]],name:'Selected point',detail:'Exact map selection'}, .035)}]:[]),
   ...('philippines'.includes(term)&&term.length>=2?[{id:'PH',title:'Philippines',detail:'Country',pick:()=>choose('philippines')}]:[]),
   ...areaResults.map(([k,p])=>({id:k,title:p.area,detail:'Offline street area',pick:()=>choose(k)})),
   ...results.map(({key,p,row})=>({id:key+':'+row.index,title:row.name,detail:p.area+' · Street',pick:()=>finish(key,{at:row.at,name:row.name,detail:'Mapped street',address:row.name+', '+p.area+', Philippines'},.019,row.index)})),
@@ -280,7 +281,7 @@ export function OfflineMap(){
   const a=document.createElement('a');a.href=url;a.download=(pilot?pilotKey+'-streets':'osm-land')+'-odbl.json';a.click();window.setTimeout(()=>URL.revokeObjectURL(url),500);
  }
  const radius=pixel*12;
- const coverage=pilot?'Street extract · limited coverage':isPhilippines([cx,cy])?'Philippine overview · limited detail':'City-level overview';
+ const coverage=streetScale?(fullRoads?'Imported roads · partial coverage':pilot?'Local street extract · partial coverage':'Detailed road coverage unavailable'):isPhilippines([cx,cy])?'Philippine overview · limited detail':'World overview · limited detail';
  const [tx,ty]=target.at;
  const locationKey=tx+','+ty;
  useEffect(()=>{let active=true;void lookupLocation(tx,-ty).then(details=>{if(active)setLocation({key:locationKey,details})});return()=>{active=false}},[tx,ty,locationKey]);
@@ -302,9 +303,10 @@ export function OfflineMap(){
       </g>)}
      </g>
      <MaritimeLayer/>
-     {streetScale&&<g data-layer="local-coastline">{fullCoast?fullCoast.paths.map(row=><StaticLine key={row.id} d={row.path} className="offline-map-coast-detail"/>):coastDetail.map(([key,,r])=><StaticLine key={key} d={r.layers[3]} className="offline-map-coast-detail"/>)}</g>}
+     {streetScale&&<g data-layer="local-coastline">{coastDetail.filter(([,p])=>!fullCoast?.covers(p.bounds)).map(([key,,r])=><StaticLine key={key} d={r.layers[3]} className="offline-map-coast-detail"/>)}{fullCoast?.paths.map(row=><StaticLine key={row.id} d={row.path} className="offline-map-coast-detail"/>)}</g>}
+     {streetScale&&fullRoads&&<g data-layer="imported-roads" aria-label="Imported road reference lines">{fullRoads.paths.map(row=><StaticLine key={row.id} d={row.path} className={'offline-map-road road-'+(row.kind??1)}/>)}</g>}
      {pilot&&<g data-layer="philippine-streets">
-      {[2,1,0].map(k=><StaticLine key={k} d={roads.layers[k]} className={'offline-map-road road-'+k}/>)}
+      {(!fullRoads?.covers(pilot.bounds)?[2,1,0]:[]).map(k=><StaticLine key={k} d={roads.layers[k]} className={'offline-map-road road-'+k}/>)}
       {details&&<path d={details.d} className="offline-map-highlight" vectorEffect="non-scaling-stroke"/>}
       {showNames.map(r=><text key={r.index} x={r.at[0]} y={r.at[1]-pixel*5} fontSize={pixel*11} className="offline-map-street-label">{r.name}</text>)}
      </g>}
@@ -328,7 +330,7 @@ export function OfflineMap(){
     </aside>
     <div className="offline-map-credit">
      <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap</a><a href="https://www.geonames.org/about.html">GeoNames</a>
-     <button type="button" onClick={download}>Source data</button><span className="offline-map-maritime-credit">{maritimeLegend}</span><span className="offline-map-coast-status">{streetScale?(fullCoast?'Full source resolution · '+fullCoast.source:coastDetail.length?'Local OSM shoreline · partial':'Detailed shoreline unavailable'):'Generalized coastline · overview only'}</span><span className="offline-map-safety">Reference map · not for navigation</span>
+     <button type="button" onClick={download}>Source data</button><span className="offline-map-maritime-credit">{maritimeLegend}</span><span className="offline-map-coast-status">{streetScale?(fullCoast?'Imported shoreline · partial coverage':coastDetail.length?'Local OSM shoreline · partial':'Detailed shoreline unavailable'):'Generalized coastline · overview only'}</span><span className="offline-map-safety">Reference map · not for navigation</span>
     </div>
   </div>
  </main>;
