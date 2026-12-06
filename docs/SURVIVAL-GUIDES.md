@@ -11,3 +11,7 @@ Photo source catalogue contains Wikimedia Commons files, with author and license
 ## Expanded field-manual edition
 
 All 17 articles now contain practical decision examples, analogies, preparation sequences, pitfalls, tips and recovery guidance, for 12760 words in 169 sections. First-line indentation is applied to narrative prose. All 17 primary cover photos are now mandatory build assets: a failed download blocks release instead of silently accepting an illustrated fallback. Optional inline imagery may still be unavailable. Content links are included, but independent clinical, rescue and editorial review is pending. Existing v0.4.0 scope retained.
+
+## Practical field-guide refinement
+
+Added 37 sections to all 17 articles with equipment requirements, concrete procedures, success checks, decision thresholds, alternatives, field examples and recovery actions. Total prose is approximately 18111 words in 206 sections. A short immediate-actions card precedes the table of contents. Adult CPR and thermal burn content links to Red Cross guidance; Philippine tsunami and storm guidance links to PHIVOLCS/PAGASA, and water, food, heat, hygiene and radiation references link to public-health sources. No claim of independent expert validation is made. Civilian ordnance content remains strictly avoidance/reporting, not handling. Existing typography, photography, offline caching and v0.4.0 retained.

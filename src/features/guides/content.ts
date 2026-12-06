@@ -1,4 +1,4 @@
-export type Guide={id:string;title:string;category:string;description:string;art:string;sources:{label:string;url:string}[];sections:{title:string;body:string}[];checklist:string[]};
+export type Guide={id:string;title:string;category:string;description:string;art:string;sources:{label:string;url:string}[];sections:{title:string;body:string}[];checklist:string[];quick:string[]};
 export const guides:Guide[]=[
   {
     "id": "water",
@@ -22,6 +22,10 @@ export const guides:Guide[]=[
       {
         "label": "CDC · Drinking water advisories",
         "url": "https://www.cdc.gov/water-emergency/about/drinking-water-advisories-an-overview.html"
+      },
+      {
+        "label": "CDC · Household water treatment",
+        "url": "https://www.cdc.gov/global-water-sanitation-hygiene/about/about-household-water-treatment.html"
       }
     ],
     "sections": [
@@ -68,6 +72,18 @@ export const guides:Guide[]=[
       {
         "title": "Field tips, mistakes and troubleshooting",
         "body": "A filter's stated pore size or organism claims are more useful than advertising terms such as pure or natural. A cloth prefilter is not a replacement for disinfection. Keep treated water away from raw produce and dirty utensils. If the water tastes flat after boiling, cooling it in a protected container is safer than adding untreated water or ice. If a filter freezes, cracks or stops operating as intended, consult its instructions; do not assume it remains effective.\n\nExample: after a typhoon, the tap runs brown and smells of fuel. A neighbour offers chlorine tablets. Do not use tablets as the answer to possible fuel contamination. Find confirmed safe bottled or distributed water and inform the water provider. When the provider later issues a **boil-water notice** specifically for microbial risk, follow that notice. If anyone develops severe illness, arrange medical evaluation rather than relying on a home water-treatment experiment."
+      },
+      {
+        "title": "Method A: boil a batch safely",
+        "body": "**You need:** a stable permitted heat source, a clean pot and lid, timer, and a clean receiving vessel. Keep the raw-water container physically separate. Use this procedure only when microbial contamination is the concern, not when fuel, industrial chemicals, seawater or radioactive material may be present.\n\n1. Let visibly cloudy water settle; transfer the clearer portion through a clean cloth if needed. This removes some particles but does not disinfect.\n2. Heat the water until bubbles continually break across the surface, not just around the edge of the pot.\n3. Maintain a rolling boil for **one minute**, or **three minutes above 1,980 m (6,500 ft)**.\n4. Switch off the heat safely. Keep the pot covered and allow it to cool; do not add untreated water or ice.\n5. Pour into a clean covered container without dipping used cups into it. Record the treatment and date.\n\n**Check:** if the water never reached a rolling boil, restart the timed treatment. If it is contaminated again by a dirty container, repeat appropriate treatment or replace the batch. A burnt fuel smell, oily film or known chemical advisory means reject the supply rather than boiling it longer."
+      },
+      {
+        "title": "Method B: when fuel or heat is unavailable",
+        "body": "An emergency treatment tablet is only useful if it is a product approved for drinking water and the instructions remain legible. The dose and waiting time depend on the specific product; do not use the directions for a different brand. Portable filters vary substantially in what organisms they remove. A filter rated only for protozoa or bacteria may need a separate virus-control step.\n\n1. Confirm that the source is not suspected of chemical contamination.\n2. Read the label for the volume, organism claims and water conditions. Check expiration and equipment integrity.\n3. Measure the batch using a marked container. Clarify it if necessary and follow the product instructions exactly.\n4. Wait the entire required contact time before drinking; do not top up the treated batch with raw water.\n5. If the required dose, concentration or filter performance cannot be established, obtain a confirmed safe supply rather than guessing.\n\n**Tip:** pack the original instructions with the device in a waterproof bag. An unmarked bottle of bleach is not a reliable emergency water-treatment tool. Household chemical disinfection should follow the exact official concentration-specific directions, not a universal drops-per-bottle rule."
+      },
+      {
+        "title": "Water station: daily operating log",
+        "body": "A household water station can be run with two labelled zones, one for untreated containers and one for treated water. Record each batch's source, volume, method, completion time and any unusual conditions. Assign one person to prepare water and another to check that the receiving vessel is clean. Keep lids closed between uses.\n\nFor planning, use the CDC emergency-stock guideline of at least **about 3.8 litres per person per day** for drinking and basic household needs, with more when conditions require. Four people for three days therefore need roughly 45 litres at that baseline, not counting extra needs. This is supply planning, not a mandatory drinking amount for each person. If a distribution point is announced, replenish before reaching zero. Do not carry an unmanageable load over unsafe terrain."
       }
     ],
     "checklist": [
@@ -76,6 +92,12 @@ export const guides:Guide[]=[
       "Clarify cloudy water before microbial treatment.",
       "Use an alternate supply if chemicals are suspected.",
       "Protect treated water from recontamination."
+    ],
+    "quick": [
+      "Use a confirmed safe supply first.",
+      "Reject suspected chemical, fuel or radioactive contamination.",
+      "Treat microbial contamination using a validated method.",
+      "Keep treated water in a clean closed container."
     ]
   },
   {
@@ -130,6 +152,14 @@ export const guides:Guide[]=[
       {
         "title": "Budget, rotation and review",
         "body": "You do not need to purchase every emergency item at once. Begin with existing safe drinking water containers, known foods, working lights, a paper plan and **essential medication** arrangements. Add items that solve the most likely failures first. Keep a simple inventory with expiration dates, quantities and a responsible person. Store the list inside the kit and a copy on the phone.\n\nUse food and other consumables before their expiry, replacing them with new stock. Test batteries and charging cables under safe conditions. Review the plan whenever household members, medicines, addresses or routes change. After an actual incident, record what was unavailable, what proved unnecessary and which actions took too long. Avoid treating gear ownership as proof of preparedness."
+      },
+      {
+        "title": "Build and test the go-bag",
+        "body": "**Equipment:** a manageable bag, waterproof inner pouch, labels, paper contact sheet and a written inventory. Lay supplies out on a table before packing. Put dense items close to the back and distribute weight so the intended carrier can walk comfortably. Keep medication, lights and contact information accessible without unloading everything.\n\n1. Write down the intended carrier and the people they are responsible for.\n2. Pack essential medical supplies and documents in a separate waterproof pouch.\n3. Add ready-to-eat food, safe water, light, communications, hygiene and suitable weather protection.\n4. Test every powered item and check that its charging cable or batteries match.\n5. Take a short trial walk in normal conditions. Reduce unnecessary weight and arrange help for people who cannot carry supplies.\n\n**Check:** each household member should know where the bag is, which supplies belong to them and where they are going. The bag must not delay evacuation; if the building is dangerous, leave without it."
+      },
+      {
+        "title": "A household readiness worksheet",
+        "body": "Make a one-page plan with columns for task, responsible person, backup person and completion date. Include the verified evacuation site, alternate route, meeting point, transport arrangement, critical medication plan, backup contact, pet arrangement and home supply location. Do not publish the private sheet online.\n\nRun a no-power practice exercise without disconnecting medical or emergency devices. Ask participants to locate a flashlight in darkness, read the paper contact sheet, identify the correct exit and describe what they would do if a road closed. Record actual failures: an inaccessible cabinet, a missing charger, a heavy bag or an outdated contact. Give each failure an owner and a practical corrective action.\n\n**Maintenance:** check supplies monthly as a household routine and after every use, and review the plan after changing residence, school, work or medication. A useful plan is a living document rather than a one-time purchase."
       }
     ],
     "checklist": [
@@ -138,6 +168,12 @@ export const guides:Guide[]=[
       "Keep a ready-to-carry bag.",
       "Maintain a medicine and contact list.",
       "Rehearse and refresh supplies."
+    ],
+    "quick": [
+      "Follow evacuation orders immediately.",
+      "Account for household members and accessibility needs.",
+      "Take essential medicines and a ready bag only if safe.",
+      "Notify the agreed contact after reaching safety."
     ]
   },
   {
@@ -158,6 +194,10 @@ export const guides:Guide[]=[
       {
         "label": "PAGASA · Storm surge",
         "url": "https://pagasa.dost.gov.ph/information/storm-surge"
+      },
+      {
+        "label": "PAGASA · Tropical cyclone wind signals",
+        "url": "https://pagasa.dost.gov.ph/learning-tools/tropical-cyclone-wind-signal"
       }
     ],
     "sections": [
@@ -200,6 +240,14 @@ export const guides:Guide[]=[
       {
         "title": "Recovery, electricity and practical records",
         "body": "After the storm, check official announcements for renewed rainfall, flash floods and access restrictions. Do not approach damaged cables, leaning poles or roofs. If the home is flooded, do not operate wet switches or panels; have the electrical system assessed by a qualified person. Stay out of structures showing signs of instability. Keep children and pets away from debris.\n\nRecord the time, location and description of damage only from safe positions. Retain receipts and copies of relevant documents for assistance or insurance. Use confirmed safe water, discard contaminated food and seek health advice for flood-exposed wounds or illness. The calm after a storm is the beginning of recovery, not permission to ignore continuing hazards."
+      },
+      {
+        "title": "Use the warning to decide when to leave",
+        "body": "The PAGASA wind signal, rainfall warnings and surge information answer different questions. A wind signal describes expected winds and their lead time; it does not establish whether a particular road or home will flood. Obtain the barangay's actual evacuation instructions and use the most protective applicable warning rather than averaging them.\n\n1. Identify the bulletin's issue time, affected locality and specific hazard.\n2. Check whether the home or its departure route is in a known coastal, flood or landslide hazard area.\n3. Confirm the designated destination and transport arrangements while travel is safe.\n4. Follow mandatory evacuation instructions immediately; do not wait for water to appear.\n5. Send a brief status update after reaching the safe destination.\n\n**Example:** a coastal family hears that landfall will be elsewhere but receives a local surge warning. The distance from landfall does not cancel that warning. Prepare and evacuate on the local instruction. A dry road today can become impassable before the strongest winds arrive."
+      },
+      {
+        "title": "At an evacuation centre and when returning",
+        "body": "On arrival, register with shelter staff if requested, explain accessibility or medical needs and identify the toilets, safe drinking water point, exits and location for official announcements. Keep essential medicines with the person who needs them. Establish a meeting place within the centre in case family members are separated. Do not leave children unattended near damaged infrastructure.\n\nBefore returning, verify that the specific area and route have been cleared, rather than assuming a general improvement in the weather is permission. Approach the property only if access is safe. Look for unstable walls, loose roofing, electrical damage and standing contaminated water from a distance. Have damaged electrical and structural systems professionally assessed before reuse. Record displaced supplies and arrange safe replacement water and food.\n\n**Stop condition:** a new evacuation order, blocked road, unstable building or suspected energized wire overrides the desire to return home."
       }
     ],
     "checklist": [
@@ -208,6 +256,12 @@ export const guides:Guide[]=[
       "Stay away from windows and floodwater.",
       "Treat downed cables as energized.",
       "Wait for official clearance."
+    ],
+    "quick": [
+      "Check PAGASA and local evacuation instructions.",
+      "Leave coastal or flood danger zones early.",
+      "Stay away from windows, floodwater and fallen wires.",
+      "Return only after official clearance."
     ]
   },
   {
@@ -228,6 +282,10 @@ export const guides:Guide[]=[
       {
         "label": "PHIVOLCS · Tsunami warning signs",
         "url": "https://www.phivolcs.dost.gov.ph/press-release-are-you-ready-know-what-to-do-in-case-of-a-tsunami/"
+      },
+      {
+        "label": "PHIVOLCS · Introduction to tsunami",
+        "url": "https://www.phivolcs.dost.gov.ph/tsunami/"
       }
     ],
     "sections": [
@@ -270,6 +328,14 @@ export const guides:Guide[]=[
       {
         "title": "Aftershock and damage checklist",
         "body": "Expect **aftershocks** and remain ready to protect yourself again. Check for injuries, obvious fire or utility hazards, and whether exits are safe. Avoid damaged buildings and keep away from exposed wires, broken glass and unstable walls. If there is a suspected gas leak, leave the area and contact qualified responders from safety; do not operate switches or create a flame.\n\nKeep the family together at an approved safe location, send a concise status message, and follow local instructions on shelter and return. A building can hide **structural damage** even if doors still open and lights still work. Arrange competent inspection rather than judging safety by appearance alone. Review the household plan after the event and replace used emergency supplies."
+      },
+      {
+        "title": "Practice earthquake protection in different rooms",
+        "body": "Choose a sturdy desk or table close to each common occupied location. Rehearse in normal conditions without moving heavy furniture during the drill. A bed, classroom, shop and wheelchair all have different constraints, so identify safe nearby cover rather than memorizing a single room-specific instruction.\n\n1. **Drop** low when shaking starts to avoid being knocked down.\n2. **Cover** the head and neck with sturdy nearby cover if available, or protect them in a safer nearby position away from falling objects.\n3. **Hold** on to the cover and move with it if necessary. Do not rush across a hazardous room.\n4. When shaking stops, look for damaged exits and other dangers before moving. Be ready to repeat protection if aftershocks occur.\n\nIf in bed, protect the head with a pillow unless an immediate nearby hazard makes remaining unsafe. If mobility is limited, rehearse an accessible protective position before an emergency. Do not use elevators to evacuate after shaking."
+      },
+      {
+        "title": "Coastal evacuation route rehearsal",
+        "body": "PHIVOLCS describes natural tsunami warnings using strong shaking, a sudden sea-level change and an unusual ocean roar. A locally generated tsunami can arrive before an electronic alert. When natural warning signs are present, move away from the coastal danger zone as soon as shaking permits safe movement.\n\nIn normal conditions, walk the locally designated route toward high ground or farther inland. Identify difficult sections for older adults and people with limited mobility, and arrange assistance. Mark alternatives on a paper route sheet. Record the actual time the household takes during a safe drill, but never treat that rehearsal time as a prediction of tsunami arrival.\n\n**Do not** go to the shoreline to confirm the warning or return after the first wave. If official messages and natural signs differ, do not delay protective evacuation on the basis of a missing alert. Stay outside the hazard area until officials announce that it is safe to return."
       }
     ],
     "checklist": [
@@ -278,6 +344,12 @@ export const guides:Guide[]=[
       "Know a coastal evacuation route.",
       "Evacuate on natural tsunami warning signs.",
       "Wait for official clearance to return."
+    ],
+    "quick": [
+      "Drop, cover and hold during shaking.",
+      "After shaking, check immediate hazards before moving.",
+      "If coastal tsunami warning signs occur, evacuate inland or uphill.",
+      "Remain outside the tsunami zone until official all-clear."
     ]
   },
   {
@@ -340,6 +412,18 @@ export const guides:Guide[]=[
       {
         "title": "Example: a delayed day hike in tropical rain",
         "body": "A group misses a trail junction, daylight is fading, and rain is increasing. Instead of splitting up to search multiple paths, the group stops away from the streambed, checks injuries and available water, and attempts to contact local rescue. It prepares rain protection and communicates the last reliable landmark and intended stationary location. It avoids guessing a route down a river.\n\nTips: carry dry clothing in waterproof packaging, keep navigation and lights accessible, check the weather before the return leg, and stop when one person becomes unusually weak or confused. Do not consume unknown plants or untreated water just because the intended trip was short. The goal is a safe return, not reaching a destination at any cost."
+      },
+      {
+        "title": "Pack a practical ten-essentials kit",
+        "body": "For an ordinary day hike, organize supplies by function: navigation, sun protection, insulation or rain protection, lighting, first aid, permitted emergency fire equipment, repair tools, extra food, water and emergency shelter. Add appropriate local communication equipment and a whistle. For tropical forest or coastal routes, consider rain, heat, slippery ground and rapid stream rises. A short planned outing can still become an overnight delay.\n\nBefore departure, load offline maps where supported and confirm they open without data service. Test the flashlight, check footwear and place rain protection where it is reachable. Verify that the water-treatment method and containers are appropriate for the trip. Tell the outside contact the last expected check-in and what to do if it is missed. Do not leave critical equipment behind because a companion is expected to carry it unless the group has deliberately planned that redundancy."
+      },
+      {
+        "title": "If lost: a field decision protocol",
+        "body": "**First secure immediate safety.** Stop on stable ground away from rising streams, steep edges and falling branches. Gather the group, check injuries, and note time, battery and last verified landmark. Do not send individuals to search unknown paths.\n\n1. Attempt contact from a safe location. Report location, route, group size, injuries and the planned action.\n2. If your last known route is clearly identifiable and safe, consider retracing it only while conditions allow. Do not guess at shortcuts.\n3. If rescue is expected or navigation is uncertain, remain in a safe visible position and prepare shelter. Preserve phone power for contact.\n4. If imminent danger forces relocation, communicate the change where possible and record your new position.\n5. Reassess weather, exposure, injury and water needs regularly. Seek assistance promptly when conditions deteriorate.\n\n**Check:** compare your actual surroundings with the map; a GPS point is not evidence that a path through a ravine is passable. If a companion is confused, collapses or has severe injury, treat this as a medical emergency."
+      },
+      {
+        "title": "Cold rain, lightning and water crossings",
+        "body": "Rain and wind can produce dangerous cooling even in tropical settings. Put on rain protection before clothing becomes saturated, protect spare layers and insulate from the ground when stopping. If someone becomes unusually clumsy, confused or drowsy, seek medical help and protect them from further exposure. Avoid rough handling of a severely cold person.\n\nDo not enter a rising or uncertain-depth stream to complete an itinerary. Turn back or remain in a safe location and communicate the obstruction. During thunderstorms, a substantial building or enclosed hard-topped vehicle is preferred to exposed ridges, isolated trees or tents. No outdoor location is reliably safe from lightning. Plan weather-related turnarounds before the trip rather than attempting an improvised crossing or summit during a warning."
       }
     ],
     "checklist": [
@@ -348,6 +432,12 @@ export const guides:Guide[]=[
       "Move away from immediate danger only.",
       "Report location and injuries.",
       "Conserve battery and stay visible."
+    ],
+    "quick": [
+      "Stop unnecessary movement in a safe place.",
+      "Check injuries, weather and last verified location.",
+      "Contact rescue and communicate your intended action.",
+      "Stay visible if rescue is expected; move only when safety requires."
     ]
   },
   {
@@ -406,6 +496,14 @@ export const guides:Guide[]=[
       {
         "title": "Practical mistakes and packing tips",
         "body": "Test the shelter at home or a suitable campsite before relying on it in an emergency. Pack the matching poles, lines and stakes, and learn how to repair minor fabric damage using manufacturer-recommended materials. Store the sleeping equipment separately from wet tarps. Avoid closing every **ventilation** opening because condensation can wet the interior even without a leak.\n\nInspect the site whenever conditions change. Lightning, rising water, landslide risk and severe winds require relocation to an appropriate safe place, not a stronger knot. If a person is becoming confused, unusually drowsy or unable to coordinate movement, seek urgent medical help. Never leave a dependent person alone in a hot enclosed tent."
+      },
+      {
+        "title": "Tarp shelter practice: from kit to usable shelter",
+        "body": "**Equipment:** intact tarp, compatible poles and lines, suitable stakes or permitted stable anchors, groundsheet and insulation. Practise in fair weather with the manufacturer's instructions. This procedure is for ordinary camping exposure, not cyclone, lightning or flood protection.\n\n1. Choose firm ground outside drainage channels and beneath a safe overhead area.\n2. Lay the tarp out and identify the intended supports and entrance before raising it.\n3. Assemble or secure the supplied supports and anchors as designed; avoid attaching to damaged trees.\n4. Tension the tarp evenly so it sheds rain rather than forming a water pocket. Leave ventilation and a clear exit.\n5. Lay the groundsheet completely within the covered footprint and place dry insulation above it.\n6. Inspect the perimeter for trip hazards, loose stakes and signs of water flow. Keep bags and bedding away from wet edges.\n\n**Check:** the shelter must not sag onto bedding, trap people inside or collect runoff. If the site becomes hazardous, move to an appropriate safe location; do not try to hold a failing shelter in dangerous winds."
+      },
+      {
+        "title": "Maintain a dry sleeping system",
+        "body": "Separate wet outer equipment from dry clothing and sleeping materials. Use waterproof inner storage for the spare layers; a wet backpack exterior does not necessarily mean its protected contents are wet. Keep footwear near the exit but sheltered, and maintain access to a flashlight.\n\nIf condensation forms inside, improve ventilation within the limits of the shelter design, rather than sealing every opening. If bedding becomes wet, replace it with dry insulation when available and seek a more suitable shelter if people cannot stay warm. Never bring a stove, charcoal grill or other combustion device inside to dry equipment.\n\nFor hot conditions, prioritize shade, airflow and safe water. An enclosed shelter in direct sun can become dangerously hot. Check dependent people regularly and relocate early if the environment cannot be kept safe."
       }
     ],
     "checklist": [
@@ -414,6 +512,12 @@ export const guides:Guide[]=[
       "Anchor and ventilate the shelter.",
       "Never burn fuel inside.",
       "Relocate before extreme conditions."
+    ],
+    "quick": [
+      "Choose stable ground outside drainage and overhead hazards.",
+      "Protect people from rain, wind and ground exposure.",
+      "Keep ventilation and a clear exit.",
+      "Relocate before severe weather makes a campsite unsafe."
     ]
   },
   {
@@ -476,6 +580,14 @@ export const guides:Guide[]=[
       {
         "title": "Food, heat and restoration example",
         "body": "A refrigerator loses power during an evening storm. The household records the time, avoids unnecessary opening and plans a safe alternative if the outage extends beyond the recommended window. It uses a suitable thermometer if available and discards unsafe perishables rather than tasting them. It contacts the pharmacist separately about medicine stored outside its required temperature range; food rules do not determine medication safety.\n\nWhen service returns, inspect equipment from a safe position and do not energize **flood-damaged systems**. Recharge backup batteries, replace consumed supplies and review which equipment had insufficient runtime. A second outage or voltage interruption may follow. Maintain a reserve and follow local utility instructions."
+      },
+      {
+        "title": "Battery inventory and runtime planning",
+        "body": "Start with the equipment's rated power in watts and its compatible battery's usable energy in watt-hours. Estimate runtime as energy divided by power, then allow a margin for conversion losses, battery age and temperature. This estimate is for ordinary equipment; it cannot certify backup adequacy for medical devices.\n\nExample: a 100 Wh battery and a 10 W light have a theoretical ten-hour runtime. If only 70 Wh are actually usable, the estimate becomes seven hours. Two devices drawing 10 W each would consume that reserve twice as quickly. Check real runtime during normal conditions and record the result. Follow approved device charging and storage instructions; do not combine incompatible batteries or wiring.\n\nKeep a paper list of essential loads and their backup duration. Recharge before warnings. Identify an alternative safe destination if powered medical care, cooling or medication storage cannot be maintained."
+      },
+      {
+        "title": "Practical blackout decision card",
+        "body": "1. Check for injuries, smoke, sparks, flooded equipment or damaged lines. Keep away from hazards and report them.\n2. Record the outage start time and obtain battery-operated lights.\n3. Keep refrigerator and freezer doors closed. Track time and temperature if available.\n4. Check medical devices and arrange backup or relocation early if necessary.\n5. Preserve communications and follow utility announcements.\n6. On restoration, use appliances only if safe and undamaged; flooded systems need qualified inspection.\n\n**Generator warning:** use fuel-powered generators outdoors, roughly six metres from openings, with exhaust facing away from occupied areas. Never run one inside a garage or use an improvised connection to building wiring. Keep a carbon monoxide alarm available in occupied buildings according to its instructions. If symptoms suggest carbon monoxide poisoning, get to fresh air safely and contact emergency services."
       }
     ],
     "checklist": [
@@ -484,6 +596,12 @@ export const guides:Guide[]=[
       "Run generators safely outdoors.",
       "Protect essential medical equipment.",
       "Do not touch damaged wiring."
+    ],
+    "quick": [
+      "Keep away from damaged electrical equipment.",
+      "Check medical device backup immediately.",
+      "Keep refrigerator doors closed and record outage time.",
+      "Never operate fuel-burning equipment indoors."
     ]
   },
   {
@@ -542,6 +660,14 @@ export const guides:Guide[]=[
       {
         "title": "Practical hygiene and mistakes to avoid",
         "body": "Prepare food on a clean surface with safe water, washed hands and separate utensils for raw and ready-to-eat items. Protect opened items from flies and contaminated surfaces. Never use containers that held chemicals for food storage. If a commercial package is bulging, leaking, damaged or has been in **floodwater**, follow the appropriate disposal guidance rather than trying to salvage its contents.\n\nDo not experiment with unfamiliar mushrooms, plants, shellfish or homemade preservation methods during a disaster. A person who becomes seriously ill will need water, transport and medical attention when those may already be scarce. Seek medical care for severe symptoms and document which food was eaten and when. Food safety is a prevention strategy, not a challenge to consume every remaining item."
+      },
+      {
+        "title": "Build a three-day menu without refrigeration",
+        "body": "Choose three familiar breakfasts, three lunches and three dinners per person, then calculate the required packages and water. Mark whether each meal is ready to eat, needs safe hot water, or requires normal cooking. Include a manual opener and suitable utensils. Use smaller portions where possible to avoid leaving opened perishable food without cooling.\n\nAs an example for planning, one breakfast could be a shelf-stable packaged cereal and a safe drink; a lunch could be a sealed ready-to-eat meal with crackers; dinner could be another suitable shelf-stable option. Choose products that fit allergies, dietary prescriptions and cultural preferences. This is an inventory exercise, not a nutritionally complete menu. Check the label for storage and preparation requirements.\n\nRotate packages using the earliest expiry date first. Do not stock unfamiliar foods solely because they have a long shelf life. Keep the reserve protected from heat, pests and flooding."
+      },
+      {
+        "title": "Temperature-based discard decisions",
+        "body": "Use a clean appliance thermometer where possible. A refrigerator should remain at or below approximately **4°C (40°F)**. An unopened refrigerator typically maintains safe temperatures for about four hours without electricity; a full freezer about 48 hours, half full about 24. Actual conditions vary.\n\n1. Record the outage and keep doors closed.\n2. Check measured temperature when necessary; do not repeatedly open the door.\n3. Discard refrigerated perishables when safe storage cannot be demonstrated, especially if they have been above 4°C for two hours or more; use the official food-specific guidance.\n4. Frozen items that still have ice crystals or remain at refrigerator temperature may be refrozen where appropriate.\n5. When in doubt, discard questionable food without tasting it.\n\nFood that has touched floodwater requires separate contamination assessment and generally should be discarded. Reheating is not a guarantee that improperly stored food becomes safe."
       }
     ],
     "checklist": [
@@ -550,6 +676,12 @@ export const guides:Guide[]=[
       "Track cold-storage temperatures.",
       "Discard flood-contaminated food.",
       "Avoid unverified wild foods."
+    ],
+    "quick": [
+      "Use known safe food and drinking water.",
+      "Track refrigeration time and temperature.",
+      "Discard questionable perishables and flood-contaminated food.",
+      "Never taste food to test its safety."
     ]
   },
   {
@@ -566,6 +698,18 @@ export const guides:Guide[]=[
       {
         "label": "Red Cross · Initial first aid steps",
         "url": "https://www.redcross.org/take-a-class/first-aid/performing-first-aid/first-aid-steps"
+      },
+      {
+        "label": "Red Cross · Adult CPR",
+        "url": "https://www.redcross.org/take-a-class/cpr/performing-cpr/cpr-steps"
+      },
+      {
+        "label": "Red Cross · Hands-only CPR",
+        "url": "https://www.redcross.org/take-a-class/cpr/performing-cpr/hands-only-cpr"
+      },
+      {
+        "label": "Red Cross · Thermal burns",
+        "url": "https://www.redcross.org/take-a-class/resources/learn-first-aid/burns"
       }
     ],
     "sections": [
@@ -608,6 +752,18 @@ export const guides:Guide[]=[
       {
         "title": "Monitoring and communication",
         "body": "Reassess breathing, responsiveness and signs of bleeding while waiting for help. Keep the casualty protected from weather without unnecessarily moving a suspected spinal injury. Do not give food or drink to an unconscious or confused person. Record changes and the time of care, and tell responders which interventions were performed. If you used a tourniquet under training or dispatcher direction, communicate the application time and leave further management to medical professionals.\n\nPractical tip: keep a paper notepad or use a phone note for the incident timeline when another person can safely record it. Give a concise handover including mechanism of injury, observed symptoms, care provided and changes. Do not share patient photographs or sensitive information publicly. This guide is limited to initial response and does not substitute for certified skills training."
+      },
+      {
+        "title": "Adult sudden collapse: CPR and AED",
+        "body": "This procedure is for an **unresponsive adult who is not breathing normally or is only gasping**. It is not a complete infant, child or drowning protocol. Follow emergency-dispatch instructions and obtain practical CPR/AED training before an emergency.\n\n1. Check that the scene is safe. Check responsiveness and normal breathing promptly.\n2. Call emergency services or direct a specific person to call; ask someone to bring an AED. Put the phone on speaker if appropriate.\n3. Place the adult on a firm flat surface if safely possible. Put the heel of one hand in the centre of the chest and the other hand above it.\n4. With straight arms and shoulders above your hands, compress the chest about 5 cm, avoiding excessive depth, at **100–120 compressions per minute**. Let the chest recoil fully between compressions and minimize interruptions.\n5. If not trained in rescue breaths, continue hands-only CPR for a sudden adult collapse. If trained, use your training and dispatcher guidance. Breaths are particularly important in drowning and pediatric emergencies.\n6. When an AED arrives, switch it on and follow its spoken or displayed prompts. Keep everyone clear during analysis and any shock. Resume CPR promptly when directed.\n\nContinue until responders take over, normal breathing returns, the scene becomes unsafe or you cannot continue. Do not delay lifesaving action to locate this guide."
+      },
+      {
+        "title": "Burn care: what to do and what to avoid",
+        "body": "For a thermal burn, first remove the person from the heat source only if this is safe. Cool the burn with clean, cool running water as soon as possible. The Red Cross advises cooling for 5–20 minutes; avoid chilling the whole person, especially children and people with extensive burns.\n\n1. Cool the injured area, not the entire body.\n2. Remove nearby jewelry or loose clothing before swelling if it is not stuck to the skin.\n3. Do not peel away stuck material or break blisters. Avoid ice, toothpaste, butter and other household remedies.\n4. Cover loosely with a clean appropriate non-adherent dressing and arrange medical help as indicated.\n\nSeek urgent professional assessment for deep or extensive burns, burns affecting the face, hands, feet or genitals, electrical or chemical burns, suspected inhalation injury, or breathing difficulty. Electrical and chemical hazards require specific emergency precautions; avoid exposing yourself."
+      },
+      {
+        "title": "Patient observation record and evacuation",
+        "body": "Create a simple record with the incident time, mechanism, initial responsiveness, breathing, visible bleeding, care performed, allergies or medicines if known, and later changes. One bystander can keep this record while another assists. Do not interrupt urgent care to complete paperwork.\n\nGive responders a brief handover: who the person is if known, what happened, what you observed, what you did and whether their condition changed. If a tourniquet was used under training or dispatcher instructions, report its application time. Keep records private. For severe injury, arrange professional transport and avoid unnecessary movement unless a hazard or lifesaving care requires it.\n\nThe kit should be replenished after use, but no purchase replaces hands-on training. Practise emergency calling, locating AEDs and using dressings in a safe training environment."
       }
     ],
     "checklist": [
@@ -616,6 +772,12 @@ export const guides:Guide[]=[
       "Check breathing and severe bleeding.",
       "Provide trained care and monitor.",
       "Give clear handover information."
+    ],
+    "quick": [
+      "Check scene safety and call emergency help.",
+      "Check responsiveness, breathing and life-threatening bleeding.",
+      "If an adult is unresponsive and not breathing normally, begin CPR and obtain an AED.",
+      "Follow dispatcher instructions and monitor until help arrives."
     ]
   },
   {
@@ -674,6 +836,14 @@ export const guides:Guide[]=[
       {
         "title": "Planning fluids and rest safely",
         "body": "Bring safe drinking water and arrange resupply before an outing. Regular opportunities to drink and rest are more useful than waiting until the group becomes exhausted. Do not use rigid one-size-fits-all fluid volumes, force excessive drinking or take salt tablets without appropriate advice. People with prescribed fluid or electrolyte restrictions need individualized plans from their medical team.\n\nCheck the route for shaded rest points and an accessible way to leave if someone becomes ill. Carry sun protection, lightweight suitable clothing and a communication device. After a heat-related illness, do not immediately resume strenuous activity; review the cause and follow medical advice. Avoid unventilated vehicles and sleeping spaces during heat emergencies."
+      },
+      {
+        "title": "Heat emergency response station",
+        "body": "For suspected heat stroke, **call emergency help and cool immediately**. Confusion, seizures, collapse or abnormal behavior during heat exposure are major warning signs. Do not wait for a particular measured temperature or for sweating to stop.\n\n1. Stop exertion and summon emergency help. Move the person to a cooler safe location if possible.\n2. Remove excess clothing and start rapid active cooling. Use supervised cold-water immersion when feasible and safe, protecting the airway; otherwise wet the skin and use airflow or available cooling materials.\n3. Assign someone to monitor responsiveness and breathing and another to communicate with responders.\n4. Do not give anything by mouth if the person is confused, unconscious or unable to swallow safely.\n5. Continue cooling while arranging urgent professional care and follow dispatcher instructions.\n\nFor a fully alert person with suspected heat exhaustion, rest in a cool location, cool the skin, offer appropriate safe fluids if able to swallow and obtain medical advice if symptoms persist or worsen. Heat stroke requires emergency care even if initial cooling appears to improve the person's condition."
+      },
+      {
+        "title": "Prevention plan for a hot day",
+        "body": "Before departure, check forecast conditions, shade availability, physical demands and the ability to end the trip early. Assign a buddy system and agree that a person who feels unwell may stop without pressure to continue. Plan access to safe water and a reliable exit route. People with medical fluid or electrolyte restrictions need their own clinician-approved plans.\n\nUse light suitable clothing, sun protection and regular cooling breaks. Gradually increase heat exposure for those not accustomed to it. If a person becomes unusually slow, weak, dizzy or nauseated, stop and assess rather than waiting for the next planned break. Dark urine and severe muscle pain after exertion also warrant medical attention. Do not force excessive fluid intake or use indiscriminate salt tablets."
       }
     ],
     "checklist": [
@@ -682,6 +852,12 @@ export const guides:Guide[]=[
       "Stop activity when symptoms appear.",
       "Call for help and cool suspected heat stroke.",
       "Avoid fluids by mouth if consciousness is impaired."
+    ],
+    "quick": [
+      "Stop activity and move to a cooler safe location.",
+      "Confusion or collapse in heat may mean heat stroke.",
+      "Call emergency help and start rapid cooling.",
+      "Do not give fluids to anyone unable to swallow safely."
     ]
   },
   {
@@ -698,6 +874,10 @@ export const guides:Guide[]=[
       {
         "label": "CDC · Floodwater safety",
         "url": "https://www.cdc.gov/floods/safety/floodwater-after-a-disaster-or-emergency-safety.html"
+      },
+      {
+        "label": "CDC · Preventing leptospirosis",
+        "url": "https://www.cdc.gov/leptospirosis/prevention/"
       }
     ],
     "sections": [
@@ -740,6 +920,14 @@ export const guides:Guide[]=[
       {
         "title": "Clean-up and long-term recovery",
         "body": "Floodwater may contain sewage, chemicals and hidden sharp objects. Keep children away from contaminated rooms and materials. Wear suitable protective gear for authorized clean-up, wash exposed skin with safe water and obtain health advice for contaminated wounds. Discard affected food according to official guidance. If mold or structural damage is extensive, seek **qualified assessment** rather than attempting all repairs alone.\n\nNever operate a wet electrical panel or enter an unstable structure to rescue belongings. Photograph damage from a safe position only and document expenses and contacts. Check local advice about drinking water and waste disposal. In areas exposed to leptospirosis or other flood-related infections, seek **prompt medical advice** if fever or other symptoms develop following exposure."
+      },
+      {
+        "title": "Route failure and rescue decision tree",
+        "body": "A blocked evacuation road is not a reason to enter the water. If a safe alternate route is confirmed, use it. If no safe route remains, contact local responders and communicate your location, number of people and any injuries. Move to a higher safe part of a sound building if trapped and follow rescue instructions. Avoid a sealed attic without an exit.\n\n1. Stop before reaching water-covered roads or bridges.\n2. Turn away safely and confirm an alternative using reliable local information.\n3. If stranded, call for help and report a recognizable landmark and immediate hazards.\n4. Preserve communication power and stay out of floodwater while awaiting instructions.\n\nDo not use a rope, improvised flotation device or vehicle as an excuse to attempt a dangerous crossing. Moving water can conceal road failure, energized lines and debris. Professional flood rescue requires trained personnel and suitable equipment."
+      },
+      {
+        "title": "After exposure: clean-up and health precautions",
+        "body": "If floodwater contact occurs, wash exposed skin and cuts with soap and clean water promptly. Cover clean open wounds with waterproof dressings before any unavoidable exposure, and seek advice for contaminated or deep wounds. Fever, severe headache, muscle pain, jaundice or other illness after flood exposure should prompt medical assessment; mention the exposure and timing.\n\nBefore clean-up, confirm the property is safe to enter. Wear suitable boots and gloves, keep children away from contaminated areas, and separate affected food and drinking-water containers. Do not touch flooded electrical equipment or mix cleaning chemicals. Dispose of contaminated materials through approved local arrangements. Do not self-prescribe antibiotics for possible leptospirosis; seek local clinical guidance."
       }
     ],
     "checklist": [
@@ -748,6 +936,12 @@ export const guides:Guide[]=[
       "Never cross floodwater.",
       "Keep clear of damaged electrical systems.",
       "Return only when cleared."
+    ],
+    "quick": [
+      "Evacuate early using an approved safe route.",
+      "Never walk, swim or drive through floodwater.",
+      "If trapped, call rescue and move to higher safe shelter.",
+      "Avoid damaged electrical systems and contaminated water."
     ]
   },
   {
@@ -760,6 +954,10 @@ export const guides:Guide[]=[
       {
         "label": "CDC · Emergency hygiene",
         "url": "https://www.cdc.gov/water-emergency/safety/guidelines-for-personal-hygiene-during-an-emergency.html"
+      },
+      {
+        "label": "CDC · Handwashing",
+        "url": "https://www.cdc.gov/clean-hands/about/"
       }
     ],
     "sections": [
@@ -802,6 +1000,14 @@ export const guides:Guide[]=[
       {
         "title": "Example: a crowded evacuation centre",
         "body": "A shared shelter has one handwashing station and several families. A designated helper checks its supplies, reports leaks or blocked drains and keeps the clean-water reserve separate from waste. Families know which toilets to use and where rubbish belongs. People with symptoms notify shelter staff instead of quietly preparing shared meals. These small routine actions make the space safer for everyone.\n\nDo not mix cleaning products, including bleach with acids or ammonia. Product labels matter because concentrations and intended surfaces differ. Ventilate areas where approved chemicals are used, protect children and avoid applying household disinfectants to skin. Seek medical advice for serious illness or persistent signs of wound infection."
+      },
+      {
+        "title": "Set up a functioning sanitation station",
+        "body": "**Supplies:** a clean container with controlled outlet, safe water, soap, hygienic drying materials, stable stand, and approved wastewater collection or drainage. Put it where people naturally pass after using the toilet or before food preparation. Keep the clean water supply separate from waste.\n\n1. Clean and fill the container with water appropriate for handwashing.\n2. Make soap accessible at the outlet and ensure the station is stable.\n3. Provide a way for used water to drain without pooling near drinking water or food.\n4. Post clear handwashing instructions: wet, soap, scrub for at least 20 seconds, rinse, dry.\n5. Assign a person to inspect water, soap, leaks and waste at regular intervals.\n\n**Check:** do not reuse a basin of dirty shared water as a handwashing supply. If safe water or soap runs out, arrange replacement immediately. Appropriate sanitizer can supplement handwashing when hands are not visibly dirty."
+      },
+      {
+        "title": "Manage a sick household member in shared shelter",
+        "body": "If someone has vomiting or diarrhea, inform shelter staff where applicable and arrange medical advice if severe. Keep drinking containers and food-preparation equipment clean, and avoid having the sick person prepare food for others. Ensure that anyone helping with toileting has soap and safe water available. Use appropriate waste disposal and clean frequently touched surfaces according to product instructions.\n\nMonitor for signs of dehydration, inability to retain fluids, confusion, blood in stool or serious deterioration, particularly in young children and older adults. Seek medical help promptly when these occur. Do not treat unknown illness by sharing leftover prescriptions. Keep the person comfortable and protect their dignity and privacy."
       }
     ],
     "checklist": [
@@ -809,6 +1015,12 @@ export const guides:Guide[]=[
       "Wash hands at critical times.",
       "Use approved toilets and disposal.",
       "Protect wounds from dirty water.",
+      "Never mix cleaning chemicals."
+    ],
+    "quick": [
+      "Keep clean water separate from waste.",
+      "Wash hands with soap and safe water.",
+      "Use designated sanitation facilities.",
       "Never mix cleaning chemicals."
     ]
   },
@@ -864,6 +1076,14 @@ export const guides:Guide[]=[
       {
         "title": "Verify and close the loop",
         "body": "For an evacuation notice, check the **issuing agency**, location, **timestamp** and whether the message is still current. An old screenshot may be accurate for a previous event but dangerous if applied now. Share confirmed information and label uncertainty. Do not publish a vulnerable person's private medical details or home address in a public group unless necessary and appropriately authorized.\n\nOnce safe, inform the agreed contact and relevant responders of the changed situation. If a rescue request is no longer needed, notify the relevant service directly where possible. A well-managed communication plan avoids sending people toward a location after the group has already moved. Review failed contacts, dead batteries and confusing messages after the incident."
+      },
+      {
+        "title": "Write a distress message before the phone dies",
+        "body": "Save this template as a paper note and locally on the phone: incident; current location and landmark; number of people; injuries; hazards; planned movement; callback method; time. Fill in only information you can verify.\n\n1. State the emergency and whether immediate medical or rescue assistance is needed.\n2. Give the location, including a recognized landmark and coordinates with estimated accuracy if available.\n3. Report people, injuries, access problems and hazards.\n4. Explain whether you are staying or moving, and how responders can contact you.\n5. Record the time, whether the message was acknowledged, and any instructions received.\n\nExample: a household says it is at the designated municipal shelter entrance, five people are present, one needs medication support and the group is staying there. This provides more actionable information than repeated vague requests. Do not invent coordinates if the device cannot obtain them."
+      },
+      {
+        "title": "Communications redundancy drill",
+        "body": "Prepare a primary phone, suitable backup charging cable and power bank, paper contacts and an available battery-operated radio. Test these in normal conditions. Identify the household's contact outside the affected area and two agreed meeting places. Ask every participant to explain the plan without relying on a messaging app.\n\nDuring an outage, preserve the main device for emergency contact, keep status messages short, and listen to official announcements where possible. Do not turn off essential emergency access just to save a small amount of power. Transmit radio messages only under applicable rules and emergency arrangements. Avoid unsafe travel to obtain reception. If an evacuation destination changes, inform the agreed contact and responders where appropriate."
       }
     ],
     "checklist": [
@@ -872,6 +1092,12 @@ export const guides:Guide[]=[
       "Report location and hazards clearly.",
       "Preserve phone power.",
       "Verify alerts before sharing."
+    ],
+    "quick": [
+      "Send a concise distress message with location and injuries.",
+      "Keep essential communication devices powered.",
+      "Use official announcements and verify their time and locality.",
+      "Notify contacts and responders if your location changes."
     ]
   },
   {
@@ -926,6 +1152,14 @@ export const guides:Guide[]=[
       {
         "title": "Example: cold rain and a tent",
         "body": "A group is wet after a rainy hike and wants to bring a charcoal grill into the tent. This can expose everyone to **carbon monoxide** and fire. Instead, change into protected dry clothing where available, insulate from the ground and seek suitable shelter. Cook only in a **safe outdoor location** if conditions and equipment permit. A person with serious exposure symptoms needs medical assessment, not an improvised heater.\n\nCarbon monoxide is colorless and odorless. Opening a small tent vent does not make fuel combustion inside safe. A smoke alarm alone is not a substitute for a carbon monoxide alarm in an appropriate building. If someone becomes dizzy or confused near a combustion source, get to fresh air safely and seek emergency help."
+      },
+      {
+        "title": "Outdoor cooking equipment: inspection and shutdown",
+        "body": "Use a commercially designed outdoor stove only where permitted and according to its instructions. Inspect the appliance and compatible fuel before use. Keep it on firm stable ground with adequate separation from combustible materials, tents and people. Do not use an appliance with a suspected leak, damaged fuel connection or unknown operating instructions.\n\n1. Confirm the site permits cooking and has a safe exit and supervision.\n2. Set up the appliance exactly as its manufacturer directs, away from enclosed spaces and combustible material.\n3. Keep a responsible adult present and children away from hot equipment.\n4. When finished, shut the appliance down using the prescribed controls.\n5. Allow it to cool in a safe location before packing or handling fuel as instructed.\n\nIf something behaves abnormally, stop using it and seek qualified help. Do not improvise repairs to a live fuel system or attempt to extinguish a fuel or electrical fire with water."
+      },
+      {
+        "title": "Campfire shutdown and fire emergency decisions",
+        "body": "For a small permitted ordinary campfire, keep extinguishing water ready before ignition and leave enough time to extinguish it before sleep or departure. Douse the embers, stir the material, add more water and repeat until the entire fire area has cooled. Inspect the surroundings for heat without touching potentially hot material. Follow local cold-ash disposal rules.\n\nIf fire spreads outside the permitted area or the situation cannot be safely controlled, prioritize getting people to safety and calling local emergency services. Do not attempt to fight a spreading wildfire. Smoke-filled rooms, unstable structures and fuel fires require professional emergency response. Fuel burning inside tents or poorly ventilated rooms can cause deadly carbon monoxide exposure even when no flames appear dangerous."
       }
     ],
     "checklist": [
@@ -934,6 +1168,12 @@ export const guides:Guide[]=[
       "Never leave flame unattended.",
       "Avoid indoor fuel combustion.",
       "Extinguish until fully cold."
+    ],
+    "quick": [
+      "Check restrictions and use safer alternatives if possible.",
+      "Keep all fuel burning outside occupied enclosed spaces.",
+      "Supervise permitted flame and extinguish fully.",
+      "If fire spreads, leave and call emergency services."
     ]
   },
   {
@@ -950,6 +1190,10 @@ export const guides:Guide[]=[
       {
         "label": "CDC · Radiation emergency actions",
         "url": "https://www.cdc.gov/radiation-emergencies/response/"
+      },
+      {
+        "label": "CDC · Stay inside",
+        "url": "https://www.cdc.gov/radiation-emergencies/response/stay-inside.html"
       }
     ],
     "sections": [
@@ -992,6 +1236,14 @@ export const guides:Guide[]=[
       {
         "title": "Common mistakes and recovery",
         "body": "Do not interpret a quiet street, absence of visible smoke or a neighbour's decision to leave as proof that the emergency is over. Avoid unnecessary outdoor trips, unverified evacuation routes and sharing rumors. A serious structural, fire or medical danger may require leaving or seeking **urgent care**; contact responders and follow their instructions rather than staying in an immediately dangerous place.\n\nAuthorities may issue different instructions to different areas based on measurements. Record the location, time and relevant exposure circumstances if requested, and follow authorized screening, food and water advice. Do not attempt to conduct independent cleanup of suspected radioactive material. This is a civilian protection guide, not a radiation measurement or remediation manual."
+      },
+      {
+        "title": "Shelter-in-place household procedure",
+        "body": "Follow official radiation emergency instructions. When told to shelter, use the nearest suitable substantial building rather than travelling unnecessarily to reunite with family. An interior room or basement away from exterior walls and windows is preferred where available and structurally safe.\n\n1. Go indoors as soon as safe and account for household members.\n2. Move to an interior sheltered area and close doors and windows. Follow official ventilation instructions.\n3. Prepare radio, phone, protected food, drinking water and essential medicines already inside.\n4. If potentially contaminated clothing was brought in, carefully remove the outer layer when feasible and isolate it away from others; avoid shaking it.\n5. Wash exposed skin gently with safe water and follow official decontamination instructions.\n6. Remain sheltered until instructions change, unless an immediate life-threatening hazard requires leaving.\n\nDo not use a household water-treatment method to remove radioactive material. Do not take potassium iodide unless directed by appropriate authorities or a clinician. Seek urgent care for serious trauma or medical emergencies."
+      },
+      {
+        "title": "Decision-making when family members are elsewhere",
+        "body": "Agree in advance that people will use suitable nearby shelter and communicate their location rather than travel through an affected area to meet immediately. Maintain an offline paper contact sheet and keep a radio and essential supplies available. Monitor messages from the responsible emergency authorities, including the area and time covered by each instruction.\n\nIf the shelter develops a fire, collapse risk or another immediate life threat, follow emergency instructions and seek a safer place as necessary. Do not perform civilian cleanup of suspected radioactive materials. Keep potentially contaminated items away from people and pets until authorities advise on handling. An ordinary consumer detector or the absence of visible contamination does not establish that an area is safe."
       }
     ],
     "checklist": [
@@ -1000,6 +1252,12 @@ export const guides:Guide[]=[
       "Reduce possible contamination.",
       "Monitor official instructions.",
       "Do not self-medicate for radiation."
+    ],
+    "quick": [
+      "Get inside a suitable substantial building.",
+      "Move toward interior shelter away from windows.",
+      "Reduce possible contamination and monitor official messages.",
+      "Leave only when instructed or an immediate life threat requires it."
     ]
   },
   {
@@ -1050,6 +1308,14 @@ export const guides:Guide[]=[
       {
         "title": "Community preparedness and follow-up",
         "body": "Teach a simple consistent message: avoid suspicious objects, respect restrictions and tell a trusted adult or authorities **from safety**. Use official risk education materials appropriate for the community and age group. Do not use real suspicious objects as teaching props. Discuss which authorities to contact and make that information accessible offline.\n\nAfter reporting, **do not return** to check whether the object has been removed. Wait for competent authorities to communicate that restrictions have changed. If a warning sign has been damaged, report it from safety instead of replacing it yourself. The objective is prevention and safe reporting, never civilian investigation or handling."
+      },
+      {
+        "title": "Civilian safety card for suspected hazards",
+        "body": "**Do not approach, touch or investigate** suspicious objects in areas affected by conflict or military activity. Appearance, age and apparent damage cannot establish that an object is safe. Do not return to get photographs, measurements or markings. Do not attempt to identify, move or dispose of it.\n\nFrom safety, warn others without approaching the suspected hazard, contact the relevant authorities or recognized clearance personnel, and communicate the general location and landmarks already known. Follow trained responders' instructions about restrictions and movement. If someone is injured in suspected contaminated ground, request trained rescue and clearance assistance rather than entering the area yourself.\n\nThis article is exclusively civilian risk awareness. No identification, handling, distance estimation or clearance method is provided."
+      },
+      {
+        "title": "Teach avoidance without exposing children",
+        "body": "Use approved risk-education resources and discuss what children should do if they notice an unfamiliar object. The correct response is to avoid it and report to a trusted adult from safety, not to touch it, demonstrate it or bring it home. Never use actual suspected objects as teaching aids.\n\nKeep contact information for appropriate authorities available on paper. If warning signs or access restrictions are damaged, report that fact from a safe position and let authorized teams manage it. After a report, do not return to see whether the hazard has been removed; observe current official restrictions until they change."
       }
     ],
     "checklist": [
@@ -1058,6 +1324,12 @@ export const guides:Guide[]=[
       "Report the location from safety.",
       "Respect warning signs.",
       "Leave clearance to trained specialists."
+    ],
+    "quick": [
+      "Do not approach, touch or investigate suspicious objects.",
+      "Warn others from safety.",
+      "Contact competent authorities from a safe location.",
+      "Do not enter suspected contaminated ground to rescue someone."
     ]
   },
   {
@@ -1108,6 +1380,14 @@ export const guides:Guide[]=[
       {
         "title": "Transfer the exercise to real hazards",
         "body": "Compare the fictional complications to **actual local risks**: typhoons may interrupt communications and road access, earthquakes may damage structures, and blackouts may affect refrigeration and medical equipment. In a real emergency, the relevant **official hazard guidance** overrides the **imaginary scenario**. Do not describe the fictional premise as an actual disease or public warning.\n\nKeep the final **household plan** short enough to use under pressure, with detailed backup information available separately. Review it after actual emergencies and whenever household circumstances change. The success of the exercise is a safer, more practical routine in real life, not accumulating specialized equipment or inventing dangerous challenges."
+      },
+      {
+        "title": "Sample tabletop exercise worksheet",
+        "body": "**Scenario:** a fictional 48-hour outage, one closed road, intermittent communication and a need to replenish safe drinking water. No utilities or emergency access are actually disabled. Set a beginning and end time for a short household discussion.\n\n1. List the household members, special medical needs, available equipment and existing plan.\n2. Ask participants to identify a confirmed safe destination and a backup contact.\n3. Introduce a paper-only complication: the primary phone battery is empty.\n4. Ask the group to locate the backup contact sheet and describe a safe communication plan.\n5. Introduce a second paper-only complication: the usual road is blocked. Identify a confirmed alternative without assuming unsafe crossings are possible.\n6. Record gaps and assign a person to correct each one.\n\nKeep all participants aware that the scenario is fictional. Stop the exercise if anyone is distressed or an actual emergency occurs."
+      },
+      {
+        "title": "Measure outcomes rather than collecting gear",
+        "body": "Use a simple checklist with pass, needs work or not applicable. Can everyone locate contact details? Can the intended carrier lift the go-bag safely? Are medicines, water and light accessible? Has the actual destination been verified? Is there an arrangement for people with limited mobility?\n\nWrite a corrective action for each failed item, such as testing a battery, replacing expired food or confirming accessible transport. Repeat only the relevant safe practice after fixing it. Compare the final plan against actual local hazards and official instructions. Fictional scenarios are useful only when they improve real-world preparedness; they are not evidence of unusual threats."
       }
     ],
     "checklist": [
@@ -1116,6 +1396,12 @@ export const guides:Guide[]=[
       "Identify actual supply gaps.",
       "Avoid dangerous simulations.",
       "Apply findings to real hazards."
+    ],
+    "quick": [
+      "Clearly label the exercise as fictional.",
+      "Use a realistic disruption as the scenario.",
+      "Practise decisions without disabling real emergency access.",
+      "Record and correct gaps in the actual household plan."
     ]
   }
 ];
