@@ -102,7 +102,12 @@
   },
   {
     "id": "oleander",
-    "file": "Oleander (Nerium oleander) flowers.jpg"
+    "file": "Nerium oleander flower and leaves.jpg",
+    "credit": "Poojasasikumar",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "description": "Oleander with pink flowers and long narrow leaves. Photograph for visual reference, not for deciding whether a plant is safe to handle.",
+    "pinnedSha256": "732702c35b81b30c377b15b3cf5acac98f0228d29f66633197e9b8aa7e3b4b45"
   },
   {
     "id": "brown-shrike",
@@ -304,5 +309,68 @@
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
     "description": "Round aneroid barometer with a pointer and two pressure scales, photographed in Indonesia.",
     "pinnedSha256": "af0e4e339e31f80b9d0a0a8c5620fa758bf1487bd1b6fac5074772f5e04327f7"
+  },
+  {
+    "id": "philippine-duck",
+    "file": "Philippine duck El Nido2025.jpg",
+    "credit": "Micluna",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "description": "Philippine ducks with warm cinnamon heads and darker crowns swimming at the edge of a wooded pool in Palawan.",
+    "pinnedSha256": "bb9664cb55ee330a9853a782872944338f2467a5c7d54eb1612b28a56695c7ff"
+  },
+  {
+    "id": "pied-fantail",
+    "file": "PPUR2024-22 - Philippine Pied Fantail.jpg",
+    "credit": "Alvin Casitas",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "description": "Philippine pied fantail perched on a root, with a white eyebrow and throat, a dark breast band, and a long tail.",
+    "pinnedSha256": "c734e9254ac54d275eec144045127cb6492fe108b176089c31ddc6004f3e1279"
+  },
+  {
+    "id": "visayan-warty-pig",
+    "file": "Visayan Warty Pig, Chester Zoo.jpg",
+    "credit": "Mike Peel (mikepeel.net)",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "description": "Captive Visayan warty pigs on a muddy patch at Chester Zoo.",
+    "pinnedSha256": "2741a8a5fa99d364a4e5f9df24d532e0e20165c410157a1a84d808f6a5cb7a96"
+  },
+  {
+    "id": "philippine-coucal",
+    "file": "Centropus viridis.jpg",
+    "credit": "Francesco Veronesi",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+    "description": "Adult Philippine coucal in Luzon, with dark head and chestnut-brown wing feathers, partly framed by green leaves.",
+    "pinnedSha256": "356a531b87345cd5436499970e5c901f9fc8e1d555907eab7e6a18afc40b9ac0"
+  },
+  {
+    "id": "philippine-porcupine",
+    "file": "Philippine porcupine sa Calauit Safari Park - Nakaharap.jpg",
+    "credit": "Paul Christian B. Yang-ed",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "description": "Captive Philippine porcupine crouching in an enclosure at Calauit Safari Park, with dark quills visible on its back.",
+    "pinnedSha256": "08dcf98bd9dc1d25cf0a82df4aaa27cdc49d067bb3dc9c2c987dc47abf24d626"
+  },
+  {
+    "id": "sambong",
+    "file": "Sambong (Blumea balsamifera).jpg",
+    "credit": "David E Mead",
+    "license": "CC0 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "description": "Sambong leaves on a cultivated plant in Southeast Sulawesi, Indonesia, showing serrated edges and prominent veins.",
+    "pinnedSha256": "efd8905cd4553b3bf6387c06d11aa9804d8816f59f55fd900799ebb66c392b1d"
+  },
+  {
+    "id": "palawan-pangolin",
+    "file": "Philippine Pangolins by Gregg Yan.jpg",
+    "credit": "Gregg Yan (Shukran888)",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "description": "An adult Philippine pangolin and her young in a forest in Palawan.",
+    "pinnedSha256": "a05199d5bc97b8bf3b928aa92de102fad90f09728b5dbf5a471eff0f211ae64d"
   }
 ]
