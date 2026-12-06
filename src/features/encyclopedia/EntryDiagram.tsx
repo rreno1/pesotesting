@@ -1,7 +1,9 @@
+import {scienceHistoryDiagrams} from './science-history';
 import {coastalDiagrams} from './coastal-ecology';
 import type {Entry} from './catalog';
 const diagrams:Record<string,{title:string;caption:string;nodes:string[];colors:number[];comparison?:boolean}>={
   ...coastalDiagrams,
+  ...scienceHistoryDiagrams,
   "human-heart": {
     "title": "Two connected circulation loops",
     "caption": "Simplified flow; the lungs and body are separate capillary beds. Blue and red indicate relative oxygenation, not literal blood colors.",
