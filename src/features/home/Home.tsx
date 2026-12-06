@@ -1,4 +1,4 @@
-import {ArrowUpRight, BookOpen, Cross, Library, MessageCircle, Sprout, Wrench} from 'lucide-react';
+import {ArrowUp, ArrowUpRight, BookOpen, Cross, Library, MessageCircle, Sprout, Wrench} from 'lucide-react';
 import './home.css';
 
 const references = [
@@ -10,12 +10,14 @@ const references = [
 ];
 
 export function Home() {
-  return <main className="module field-home" aria-labelledby="home-heading">
+  return <main className="field-home" aria-label="AI Chats">
+    <div className="home-chat-scroll">
+      <div className="home-chat-thread">
     <section className="home-status" aria-labelledby="home-heading">
-      <MessageCircle size={24} aria-hidden="true"/>
+      <span className="home-chat-avatar"><MessageCircle size={19} aria-hidden="true"/></span>
       <div>
         <h1 id="home-heading">AI Chat is in development</h1>
-        <p>Chat isn’t available yet. You can still browse the Field Deck’s offline library.</p>
+        <p id="chat-unavailable">Chat isn’t available yet. You can still browse the Field Deck’s offline library.</p>
       </div>
     </section>
 
@@ -29,5 +31,12 @@ export function Home() {
         </a>)}
       </div>
     </section>
+      </div>
+    </div>
+
+    <div className="home-composer" role="group" aria-label="Chat composer unavailable" aria-describedby="chat-unavailable">
+      <input aria-label="Message" placeholder="Chat is unavailable for now" disabled/>
+      <button type="button" aria-label="Send message" disabled><ArrowUp size={20} aria-hidden="true"/></button>
+    </div>
   </main>
 }

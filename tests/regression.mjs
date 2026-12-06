@@ -27,7 +27,7 @@ async function run(){
   localStorage.setItem('cyberscout:articles',JSON.stringify([{pageid:1,title:'Saved article fixture'}]));
  });
  await page.goto(url,{waitUntil:'load'});
- await check('home shows unavailable chat on startup',async()=>{await page.getByRole('heading',{name:'AI Chat is in development'}).waitFor();assert.equal(new URL(page.url()).hash,'#/home');assert.equal(await page.getByRole('textbox',{name:'Message'}).count(),0);assert.equal(await page.getByRole('button',{name:'Send message'}).count(),0)});
+ await check('home shows unavailable chat on startup',async()=>{await page.getByRole('heading',{name:'AI Chat is in development'}).waitFor();assert.equal(new URL(page.url()).hash,'#/home');assert.equal(await page.getByRole('textbox',{name:'Message'}).isDisabled(),true);assert.equal(await page.getByRole('button',{name:'Send message'}).isDisabled(),true)});
  await check('retired route returns to home without a navigation entry',async()=>{await page.goto(url+'/#/maps');await page.waitForURL('**/#/home');await page.getByRole('heading',{name:'AI Chat is in development'}).waitFor();await page.getByRole('button',{name:'Open navigation'}).click();assert.equal(await page.locator('nav').getByRole('button',{name:'Maps',exact:true}).count(),0);await page.getByRole('button',{name:'Close navigation'}).click()});
  await check('offline shell complete',async()=>{await page.waitForFunction(()=>!!navigator.serviceWorker.controller);const ready=await page.evaluate(()=>new Promise(resolve=>{const c=new MessageChannel();c.port1.onmessage=e=>resolve(e.data);navigator.serviceWorker.controller.postMessage({type:'SHELL_STATUS'},[c.port2]);setTimeout(()=>resolve(null),8000)}));assert.equal(ready?.ready,true);assert.equal(ready.count,ready.total);console.log('Cached '+ready.count+'/'+ready.total+' assets')});
  await check('official branding is available offline',async()=>{await context.setOffline(true);try{await page.reload();await page.getByRole('heading',{name:'AI Chat is in development'}).waitFor();const logos=await page.evaluate(async()=>{const files=['/icon-192.png','/icon-512.png','/brand-horizontal.png','/brand-stacked.png'];return Promise.all(files.map(async src=>{const img=new Image();img.src=src;await img.decode();return img.naturalWidth>0}))});assert(logos.every(Boolean));}finally{await context.setOffline(false)}});
@@ -83,14 +83,18 @@ async function run(){
   await page.goto(url+'/#/chat');
   await page.waitForURL('**/#/home');
   await page.getByRole('heading',{name:'AI Chat is in development'}).waitFor();
-  assert.equal(await page.getByRole('textbox',{name:'Message'}).count(),0);
+  assert.equal(await page.getByRole('textbox',{name:'Message'}).isDisabled(),true);
+  await page.getByRole('button',{name:'Open navigation'}).click();
+  assert.equal(await page.locator('nav').getByRole('button',{name:'AI Chats',exact:true}).getAttribute('aria-current'),'page');
+  await page.getByRole('button',{name:'Close navigation'}).click();
+  assert.equal(await page.getByRole('button',{name:'Send message'}).isDisabled(),true);
   assert.equal(await page.getByText('Previously saved conversation').count(),0);
   assert.equal(await page.evaluate(()=>JSON.parse(localStorage.getItem('cyberscout:chat-history'))[0].text),'Previously saved conversation');
   const references=page.getByRole('region',{name:'Offline library'});
   for(const name of ['Survival Guides','Encyclopedia','Agriculture','First Aid','Engineering & Repairs']){
    await references.getByRole('link',{name:new RegExp(name)}).click();
    await page.getByRole('heading',{name,exact:true}).waitFor();
-   await page.getByRole('button',{name:'Back to home'}).click();
+   await page.getByRole('button',{name:'Back to AI Chats'}).click();
    await page.getByRole('heading',{name:'AI Chat is in development'}).waitFor();
   }
  });
