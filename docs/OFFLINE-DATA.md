@@ -1,5 +1,0 @@
-# Offline data format (web prototype)
-- Knowledge packs: JSON with id, title, version and notes array. Each note has id, title, category, body, publisher, HTTPS source and reviewed date. Maximum 2 MB, 200 notes. Imported content is not independently verified. The original source remains linked.
-- Regional map: WGS84 GeoJSON FeatureCollection (10 MB, 25,000 features, 500,000 coordinate tuples). One active map in IndexedDB. Source/license attribution required. Coordinates are local; no external tiles or geocoder in local mode. The renderer does not provide offline street labels, routing or hazard validation.
-- App shell: service worker cache for compiled assets. Browser storage may be evicted even if previously available. Request persistent storage in Settings and retain copies of files elsewhere.
-- Future native data adapter: PMTiles/MBTiles, offline geocoder, elevation rasters, routing graph, full licensed guide documents and Kiwix archives. Do not treat this prototype as emergency-ready.

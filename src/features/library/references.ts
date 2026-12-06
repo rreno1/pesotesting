@@ -5,7 +5,6 @@ export const references:Reference[]=[
 {title:'Wilderness Survival',publisher:'Scouting America',category:'Wilderness',description:'Official merit badge resources and pamphlet.',url:'https://www.scouting.org/merit-badges/wilderness-survival/',module:s},
 {title:'Emergency Preparedness',publisher:'Scouting America',category:'Preparedness',description:'Disaster planning and emergency kits.',url:'https://www.scouting.org/merit-badges/emergency-preparedness/',module:s},
 {title:'Camping',publisher:'Scouting America',category:'Wilderness',description:'Camping skills and equipment.',url:'https://www.scouting.org/merit-badges/camping/',module:s},
-{title:'Orienteering',publisher:'Scouting America',category:'Navigation',description:'Map and compass navigation.',url:'https://www.scouting.org/merit-badges/orienteering/',module:s},
 {title:'Earthquake Preparedness',publisher:'PHIVOLCS',category:'Natural calamities',description:'Philippine earthquake preparedness resources.',url:'https://www.phivolcs.dost.gov.ph/earthquake-advisory/',module:s},
 {title:'Tropical Cyclones',publisher:'PAGASA',category:'Natural calamities',description:'Typhoon and storm surge information.',url:'https://bagong.pagasa.dost.gov.ph/information/storm-surge',module:s},
 {title:'Explosive Remnants of War',publisher:'ICRC',category:'Civilian conflict safety',description:'Civilian awareness of unexploded ordnance hazards.',url:'https://www.icrc.org/en/law-and-policy/explosive-remnants-war',module:s},

@@ -2,6 +2,3 @@ node_modules/
 dist/
 .env*
 !.env.example
-
-# Generated official map extracts (bundled automatically at build time)
-public/maps/

@@ -6,7 +6,6 @@ function reference(v:unknown){return obj(v)&&['title','publisher','category','de
 function safeUrl(v:unknown){if(!str(v))return false;try{return new URL(v).protocol==='https:'}catch{return false}}
 const validators:Record<string,(v:unknown)=>boolean>={
 'chat-history':v=>obj(v)&&(v.role==='user'||v.role==='assistant')&&str(v.text)&&(v.position===undefined||position(v.position))&&(v.references===undefined||(Array.isArray(v.references)&&v.references.every(reference))),
-'waypoints':v=>obj(v)&&str(v.id)&&str(v.name)&&position(v.position),
 'articles':v=>obj(v)&&finite(v.pageid)&&str(v.title)&&(v.extract===undefined||str(v.extract)),
 'checklist':str,
 'knowledge-packs':v=>obj(v)&&str(v.id)&&str(v.title)&&str(v.version)&&Array.isArray(v.notes)&&v.notes.every(n=>obj(n)&&['id','title','category','body','publisher','source','reviewed'].every(k=>str(n[k]))&&safeUrl(n.source))

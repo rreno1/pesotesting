@@ -2,7 +2,7 @@
 // Source URLs are retained on each reference. Use formal training for high-risk tasks.
 export const offlineContent:Record<string,string[]> = {
 'Wilderness Survival':[
-'Before travel: leave a route, expected return time and emergency contacts with a trusted person. Carry water, appropriate clothing, first aid, a light, a map and a means of signaling.',
+'Before travel: leave a route, expected return time and emergency contacts with a trusted person. Carry water, appropriate clothing, first aid, a light and a means of signaling.',
 'If lost: stop moving aimlessly; assess immediate dangers, conserve energy and decide whether staying in a safe visible location is more sensible than attempting a route. Contact rescuers if possible.',
 'Prioritize shelter from weather, safe drinking water and rescue signals. Do not consume unfamiliar plants or untreated water. Practice these skills with qualified instructors before a trip.'
 ],
@@ -16,11 +16,6 @@ export const offlineContent:Record<string,string[]> = {
 'Use appropriate shelter and clothing. Keep drinking water separate from waste, wash hands and protect food from contamination and wildlife.',
 'Keep cooking equipment outdoors and away from tents. Follow fire restrictions and leave the site clean. Carry a first-aid kit and know your route out.'
 ],
-'Orienteering':[
-'Use a map at a scale appropriate to your trip. Identify north, the map legend, terrain features and major paths. Check your starting position against recognizable landmarks.',
-'Plan a route with checkpoints and alternatives. Compare the terrain to your map regularly; do not continue blindly when observations disagree.',
-'A GPS receiver can help, but bring a paper map and compass as a backup. Practice navigation in a familiar area before relying on it in remote terrain.'
-],
 'Earthquake Preparedness':[
 'Before an earthquake: secure heavy furniture, identify sturdy cover and plan how household members will reunite.',
 'When shaking starts, lower yourself, protect your head and neck under sturdy cover if available, and hold on until shaking stops. Avoid windows and falling objects.',
@@ -29,7 +24,7 @@ export const offlineContent:Record<string,string[]> = {
 'Tropical Cyclones':[
 'Prepare before landfall: secure loose outdoor objects, charge communication devices, protect documents and prepare an emergency kit.',
 'Follow PAGASA and local disaster officials. Low coastal areas may be exposed to storm surge; evacuate early to the designated safe place when instructed.',
-'Stay away from floodwater, damaged power lines and unstable structures. Do not assume a brief calm means the cyclone has passed. Do not use a static map or elevation reading alone to decide whether a route is safe.'
+'Stay away from floodwater, damaged power lines and unstable structures. Do not assume a brief calm means the cyclone has passed. Follow official advice about safe evacuation routes.'
 ],
 'Explosive Remnants of War':[
 'Unexploded ordnance can remain dangerous long after fighting ends. Do not touch, move, collect or attempt to dismantle suspicious objects.',
@@ -49,7 +44,7 @@ export const offlineContent:Record<string,string[]> = {
 'Nuclear Explosion':[
 'If a nuclear emergency occurs, seek shelter inside a substantial building as soon as it is safe to do so. Move away from windows toward a basement or interior area when available.',
 'Stay sheltered and monitor official emergency instructions using a radio or available communication channels. Leave only when authorities advise or remaining poses an immediate danger.',
-'Do not assume that distance, an ordinary map or an app can determine fallout safety. Follow official radiation and evacuation guidance.'
+'Do not assume that distance alone determines fallout safety. Follow official radiation and evacuation guidance.'
 ],
 'International First Aid Guidelines 2025':[
 'Check that the scene is safe before approaching. Call emergency services or arrange evacuation when serious injury or illness is suspected.',
