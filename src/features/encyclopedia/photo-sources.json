@@ -277,5 +277,32 @@
     "license": "CC BY-SA 4.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
     "pinnedSha256": "79fe032e3e616773144304d836ffe519308e79ad67721650da03405670cdfb57"
+  },
+  {
+    "id": "annular-solar-eclipse",
+    "file": "Annular solar eclipse.jpg",
+    "credit": "Windchu (Feng Chu)",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "description": "An orange ring surrounds the Moon’s dark disk during the annular eclipse of October 14, 2023, photographed from Los Alamos, New Mexico.",
+    "pinnedSha256": "b92f4ab2fa36e2a7c9a31fcb2706cf6c307c598d0f05ab1129c84e01e0d670ff"
+  },
+  {
+    "id": "measurement-resolution",
+    "file": "Calipers 1.jpg",
+    "credit": "Dvortygirl",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "description": "Digital caliper with measuring jaws, a beam scale and a numerical display. The displayed digits do not establish the instrument’s accuracy.",
+    "pinnedSha256": "d5af3722ce096b3c0c5d8012d7fd4037f3798e55467ba97f7885401dad22ffb4"
+  },
+  {
+    "id": "weather-air-pressure",
+    "file": "Aneroid Barometer.jpg",
+    "credit": "Marwan Mohamad",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "description": "Round aneroid barometer with a pointer and two pressure scales, photographed in Indonesia.",
+    "pinnedSha256": "af0e4e339e31f80b9d0a0a8c5620fa758bf1487bd1b6fac5074772f5e04327f7"
   }
 ]
