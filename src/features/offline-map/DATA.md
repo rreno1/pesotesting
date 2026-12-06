@@ -1,6 +1,6 @@
 # Offline map sources
 
-The map has no online tile, live geocoding, traffic, or GPS service. During normal first-time offline provisioning the application's own service worker caches every packaged file. The overview initially shows a world frame with a Philippines reticle. A world city can be zoomed and searched, but street data is never enabled outside the Philippines.
+The map has no online tile, live geocoding, traffic, or GPS service. During normal first-time offline provisioning the application's own service worker caches every packaged file. The overview initially fits the Philippines with a green selection reticle. The world remains accessible by zooming out. A world city can be zoomed and searched, but street data is never enabled outside the Philippines.
 
 ## Global land and Philippine coast
 OpenStreetMap coastline land polygons processed by OSMCoastline (osmdata.openstreetmap.de), downloaded 2026-12-06 UTC. The release uses the provider's simplified land polygons in EPSG:3857, then two further simplification tolerances for world and city-oriented display. Results are reprojected to longitude/latitude and quantized; they are **not survey-grade at street scale**, not legal territory or maritime boundaries. Original retrieval date, SHA-256, modifications and license are in each packaged layer. © OpenStreetMap contributors; ODbL 1.0. OpenStreetMap map data is downloadable from the small credit control, as the same derived data the app uses.

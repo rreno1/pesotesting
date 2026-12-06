@@ -38,10 +38,11 @@ function center(v:View):Point{return [v.x+v.w/2,v.y+v.h/2]}
 const clamp=(n:number,lo:number,hi:number)=>Math.max(lo,Math.min(hi,n));
 function limit(v:View, _home:View):View{
  const [x,y]=center(v);
- return {...v,x:clamp(x,-180,180)-v.w/2,y:clamp(y,-85,85)-v.h/2};
+ const w=!isPhilippines([x,y])?Math.max(.8,v.w):v.w;const h=v.h*w/v.w;
+ return {w,h,x:clamp(x,-180,180)-w/2,y:clamp(y,-85,85)-h/2};
 }
 function zoomed(v:View,home:View,ratio:number,p:Point=center(v)):View{
- const min=isPhilippines(center(v))?.009:.8;
+ const min=isPhilippines(p)?.009:.8;
  const newWidth=clamp(v.w*ratio,min,home.w*1.15), scale=newWidth/v.w;
  return limit({x:p[0]+(v.x-p[0])*scale,y:p[1]+(v.y-p[1])*scale,w:newWidth,h:v.h*scale},home);
 }
@@ -64,14 +65,17 @@ function formatRoads(p?:Pilot){
 }
 
 export function OfflineMap(){
- const [area,setArea]=useState<Area>('world');
- const [view,setView]=useState<View>(initial);
+ const [area,setArea]=useState<Area>('philippines');
+ const [view,setView]=useState<View>(philippinesView);
  const [query,setQuery]=useState('');
  const [cityList,setCityList]=useState<City[]>(emptyCities);
  const [medium,setMedium]=useState<LandData>();
  const [cityLoading,setCityLoading]=useState(true);
  const [searchOpen,setSearchOpen]=useState(false);
- const [aspect,setAspect]=useState(initial.w/initial.h);
+ const [viewport,setViewport]=useState({width:800,height:600});
+ const aspect=viewport.width/viewport.height;
+ const firstSize=useRef(true);
+ const pixel=view.w/viewport.width;
  const [option,setOption]=useState(-1);
  const [target,setTarget]=useState<Target>(philippinesTarget);
  const [selected,setSelected]=useState<number>();
@@ -87,10 +91,13 @@ export function OfflineMap(){
  useEffect(()=>{if(option>=0)document.getElementById('offline-map-match-'+option)?.scrollIntoView({block:'nearest'});},[option]);
  useEffect(()=>{
   const el=svg.current;if(!el)return;
-  const ro=new ResizeObserver(([entry])=>{const {width,height}=entry.contentRect;if(width>0&&height>0)setAspect(width/height)});
+  const ro=new ResizeObserver(([entry])=>{const {width,height}=entry.contentRect;if(width>0&&height>0)setViewport(old=>old.width===width&&old.height===height?old:{width,height})});
   ro.observe(el);return()=>ro.disconnect();
  },[]);
- useEffect(()=>{setView(v=>{const [x,y]=center(v),h=v.w/aspect;return {...v,x:x-v.w/2,y:y-h/2,h}})},[aspect]);
+ useEffect(()=>{
+  stop();
+  setView(v=>{const initialFit=firstSize.current;firstSize.current=false;const [x,y]=initialFit?philippinesTarget.at:center(v);const w=initialFit?Math.max(philippinesView.w,philippinesView.h*aspect):v.w;const h=w/aspect;return {...v,w,x:x-w/2,y:y-h/2,h}});
+ },[aspect,stop]);
  useEffect(()=>{
   let active=true;
   const timer=window.setTimeout(()=>{
@@ -122,7 +129,7 @@ export function OfflineMap(){
   if(pilot||view.w>115)return [] as City[];
   const threshold=view.w>60?0:view.w>23?1:view.w>8?2:3;
   const selected:City[]=[], occupied=new Set<string>();
-  const gx=view.w*.14,gy=view.h*.075;
+  const gx=Math.max(pixel*104,view.w*.07),gy=pixel*30;
   for(const city of cityList){
    const [name,,x,lat,rank]=city,y=-lat;
    if(!name||rank>threshold||x<view.x||x>view.x+view.w||y<view.y||y>view.y+view.h)continue;
@@ -131,11 +138,11 @@ export function OfflineMap(){
    if(selected.length===38)break;
   }
   return selected;
- },[area,pilot,view,cityList]);
+ },[area,pilot,view,cityList,pixel]);
  const showNames=useMemo(()=>{
   const spaced:{left:number;right:number;top:number;bottom:number}[]=[];
   const list=[];
-  const size=view.w*.026, margin=size*.45;
+  const size=pixel*11, margin=size*.6;
   const ordered=[...roads.named].sort((a,b)=>a.kind-b.kind||b.length-a.length);
   for(const r of ordered){
    if(r.kind>0&&view.w>.062)continue;
@@ -146,7 +153,7 @@ export function OfflineMap(){
    spaced.push(bounds);list.push(r);
   }
   return list.slice(0,12);
- },[roads,view,home]);
+ },[roads,view,pixel]);
  function fly(at:Point,width:number){
   stop();const h=width/aspect;
   const dst={x:at[0]-width/2,y:at[1]-h/2,w:width,h};
@@ -216,7 +223,7 @@ export function OfflineMap(){
   const dx=((r[0][0]+b[0])/2-g.mid[0])/scale,dy=((r[0][1]+b[1])/2-g.mid[1])/scale;
   const v={...g.view,x:g.view.x-dx,y:g.view.y-dy};
   const dist=Math.hypot(r[0][0]-b[0],r[0][1]-b[1]);
-  const anchor:Point=[g.view.x+(g.mid[0]-box.left)/scale,g.view.y+(g.mid[1]-box.top)/scale];
+  const anchor:Point=[g.view.x+(g.mid[0]-box.left)/scale-dx,g.view.y+(g.mid[1]-box.top)/scale-dy];
   setView(g.distance>2&&dist>2?zoomed(v,home,g.distance/dist,anchor):limit(v,home));
  }
  function pointerEnd(e:PointerEvent<SVGSVGElement>){
@@ -224,8 +231,8 @@ export function OfflineMap(){
    const at=coord(e.clientX,e.clientY);
    if(e.pointerType!=='mouse'){const then=tapTime.current,now=performance.now();tapTime.current={at:[e.clientX,e.clientY],time:now};if(then&&now-then.time<330&&Math.hypot(then.at[0]-e.clientX,then.at[1]-e.clientY)<24){setView(v=>zoomed(v,home,.65,at));tapTime.current=undefined;}}
    if(at&&Math.abs(at[0])<=180&&Math.abs(at[1])<=90){
-    const near=cities.find(([, ,lon,lat])=>Math.hypot(lon-at[0],-lat-at[1])<view.w*.023);
-    const namedRoad=showNames.find(r=>Math.hypot(r.at[0]-at[0],r.at[1]-at[1])<view.w*.021);
+    const near=cities.find(([, ,lon,lat])=>Math.hypot(lon-at[0],-lat-at[1])<pixel*12);
+    const namedRoad=showNames.find(r=>Math.hypot(r.at[0]-at[0],r.at[1]-at[1])<pixel*14);
     setSelected(namedRoad?.index);
     setTarget(namedRoad?{at:namedRoad.at,name:namedRoad.name,detail:pilot?.area??'Philippines'}:near?{at:[near[2],-near[3]],name:near[0],detail:placeCountry(near[1])}:{at,name:'Selected point',detail:pilot?pilot.area:'Map coordinates'});
    }
@@ -244,7 +251,8 @@ export function OfflineMap(){
   const url=URL.createObjectURL(new Blob([JSON.stringify(data)],{type:'application/json'}));
   const a=document.createElement('a');a.href=url;a.download=(pilot?pilotKey+'-streets':'osm-land')+'-odbl.json';a.click();window.setTimeout(()=>URL.revokeObjectURL(url),500);
  }
- const radius=Math.min(view.w*.024,view.h*.035);
+ const radius=pixel*15;
+ const coverage=pilot?'Mapped streets':isPhilippines([cx,cy])?'Philippine overview':'City-level overview';
  const [tx,ty]=target.at;
  const coordinates=Math.abs(ty).toFixed(4)+'°'+(ty>0?'S':'N')+'  '+Math.abs(tx).toFixed(4)+'°'+(tx<0?'W':'E');
  return <main className="offline-map" aria-label="Offline map">
@@ -255,14 +263,14 @@ export function OfflineMap(){
      <g data-layer={area==='world'?'world-overview':'philippines-overview'} aria-hidden="true">
       {land.map(([l,t,r,b,d],i)=><path key={l+':'+t+':'+r+':'+b+':'+i} d={d} fillRule="evenodd" className="offline-map-world" vectorEffect="non-scaling-stroke"/>)}
       {cities.map(([name,country,lon,lat],i)=><g key={name+country+i}>
-       <circle cx={lon} cy={-lat} r={view.w*.0045} className="offline-map-city-dot"/>
-       <text x={lon+view.w*.008} y={-lat-view.w*.009} fontSize={view.w*.024} className="offline-map-city-label">{name}</text>
+       <circle cx={lon} cy={-lat} r={pixel*1.8} className="offline-map-city-dot"/>
+       <text x={lon+pixel*5} y={-lat-pixel*5} fontSize={pixel*11} className="offline-map-city-label">{name}</text>
       </g>)}
      </g>
      {pilot&&<g data-layer="philippine-streets">
       {[3,2,1,0].map(k=><path key={k} d={roads.layers[k]} className={'offline-map-road road-'+k} vectorEffect="non-scaling-stroke"/>)}
       {details&&<path d={details.d} className="offline-map-highlight" vectorEffect="non-scaling-stroke"/>}
-      {showNames.map(r=><text key={r.index} x={r.at[0]} y={r.at[1]-view.w*.008} fontSize={view.w*.026} className="offline-map-street-label">{r.name}</text>)}
+      {showNames.map(r=><text key={r.index} x={r.at[0]} y={r.at[1]-pixel*5} fontSize={pixel*11} className="offline-map-street-label">{r.name}</text>)}
      </g>}
      <g className="offline-map-reticle" transform={'translate('+tx+' '+ty+')'} aria-hidden="true">
       <circle r={radius*1.5} className="reticle-outer" vectorEffect="non-scaling-stroke"/>
@@ -282,7 +290,7 @@ export function OfflineMap(){
      </div>
     </form>
     <aside className="offline-map-target" aria-label="Selected location" aria-live="polite">
-     <Crosshair size={18} aria-hidden="true"/><div><strong>{target.name}</strong><small>{target.detail}</small><span>{coordinates}</span></div>
+     <Crosshair size={17} aria-hidden="true"/><div><strong>{target.name}</strong><small>{target.detail}</small><span>{coordinates}</span><small className="offline-map-coverage">{coverage}</small></div>
     </aside>
     <div className="offline-map-credit">
      <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap</a><a href="https://www.geonames.org/about.html">GeoNames</a>
