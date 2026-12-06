@@ -1,0 +1,7 @@
+# Offline Encyclopedia — starter edition
+
+16 original curated articles, including 13 biology entries and three utility knot entries. Each contains classification, explanatory sections, three fun facts, safety scope, related links and references. Other subject categories are intentionally empty until articles are added. Philippine-first focus, not a comprehensive biodiversity inventory. Wikipedia search and old saved introductions remain separate.
+
+Photos are resolved from explicitly selected Commons filenames; license and author are obtained at build time and unknown-license images are excluded. No live image requests in reader; Vite assets enter existing offline precache. An unavailable photo is indicated by a neutral icon, not fabricated wildlife imagery. Photo credits and source links remain with each article. No photo-only edibility determinations or wildlife capture instructions. No exact sensitive nest or roost locations.
+
+Architecture supports further entries, aliases, categories, search, paginated rendering, bookmarks, reading history, random discovery and daily facts. Full-text data currently bundles in one lazy module; larger collections will need sharded catalogues, persistent search indexes and revised offline budgets. Browser testing and independent subject-matter review remain pending. No encyclopedia-to-guide inline links or species comparison yet; these are next phases. Version stays 0.4.0.

@@ -3,9 +3,10 @@ import {modules} from './modules';
 const pages=modules.map(m=>m.name);
 const slug=(s:string)=>s==='AI Chat'?'chat':s.toLowerCase().replace(/ & /g,'-').replace(/ /g,'-');
 const routeFor=(page:string)=>'#/'+slug(page);
+const encyclopediaRoute=/^#\/encyclopedia\/([a-z0-9-]+)$/;
 const guideRoute=/^#\/survival-guides\/([a-z0-9-]+)$/;
-function pageFor(hash:string){return guideRoute.test(hash)?'Survival Guides':pages.find(p=>routeFor(p)===hash)||'AI Chat'}
-function canonical(hash:string){return guideRoute.test(hash)?hash:routeFor(pageFor(hash))}
-export function useNavigation(){const [hash,setHash]=useState(()=>canonical(location.hash));useEffect(()=>{const initial=canonical(location.hash);if(!history.state?.cyberscout){history.replaceState({cyberscout:true},'',routeFor('AI Chat'));if(initial!==routeFor('AI Chat')){if(guideRoute.test(initial))history.pushState({cyberscout:true},'',routeFor('Survival Guides'));history.pushState({cyberscout:true},'',initial)}}const change=()=>{const route=canonical(location.hash);if(location.hash!==route||!history.state?.cyberscout)history.replaceState({cyberscout:true},'',route);setHash(route)};change();window.addEventListener('popstate',change);window.addEventListener('hashchange',change);return()=>{window.removeEventListener('popstate',change);window.removeEventListener('hashchange',change)}},[]);
+function pageFor(hash:string){return encyclopediaRoute.test(hash)?'Encyclopedia':guideRoute.test(hash)?'Survival Guides':pages.find(p=>routeFor(p)===hash)||'AI Chat'}
+function canonical(hash:string){return (guideRoute.test(hash)||encyclopediaRoute.test(hash))?hash:routeFor(pageFor(hash))}
+export function useNavigation(){const [hash,setHash]=useState(()=>canonical(location.hash));useEffect(()=>{const initial=canonical(location.hash);if(!history.state?.cyberscout){history.replaceState({cyberscout:true},'',routeFor('AI Chat'));if(initial!==routeFor('AI Chat')){if(guideRoute.test(initial))history.pushState({cyberscout:true},'',routeFor('Survival Guides'));if(encyclopediaRoute.test(initial))history.pushState({cyberscout:true},'',routeFor('Encyclopedia'));history.pushState({cyberscout:true},'',initial)}}const change=()=>{const route=canonical(location.hash);if(location.hash!==route||!history.state?.cyberscout)history.replaceState({cyberscout:true},'',route);setHash(route)};change();window.addEventListener('popstate',change);window.addEventListener('hashchange',change);return()=>{window.removeEventListener('popstate',change);window.removeEventListener('hashchange',change)}},[]);
 function go(next:string){if(!pages.includes(next))return;const route=routeFor(next);if(location.hash!==route)history.pushState({cyberscout:true},'',route);setHash(route)}
-return {page:pageFor(hash),guideId:hash.match(guideRoute)?.[1],go}}
+return {page:pageFor(hash),guideId:hash.match(guideRoute)?.[1],encyclopediaId:hash.match(encyclopediaRoute)?.[1],go}}
