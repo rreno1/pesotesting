@@ -114,6 +114,15 @@ async function run(){
    await input.press('ArrowDown');await input.press('Enter');
    await card.getByText('Hilongos town center, Leyte',{exact:true}).waitFor();
    await page.getByRole('img',{name:/Hilongos town center.* offline streets/}).waitFor();
+   // A tap is a geographic selection, not a snap to a nearby street or city.
+   const point=await map.evaluate(el=>{const box=el.getBoundingClientRect(),p=el.createSVGPoint();p.x=box.left+box.width*.50;p.y=box.top+box.height*.60;const q=p.matrixTransform(el.getScreenCTM().inverse());return {screenX:p.x,screenY:p.y,lon:q.x,lat:-q.y};});
+   await page.mouse.click(point.screenX,point.screenY);
+   await card.getByText('Selected point',{exact:true}).waitFor();
+   const expected=Math.abs(point.lat).toFixed(5)+'°'+(point.lat<0?'S':'N')+'  '+Math.abs(point.lon).toFixed(5)+'°'+(point.lon<0?'W':'E');
+   const actual=await card.locator('dd').first().innerText();
+   assert(actual.replace(/\s+/g,' ').includes(expected.replace(/\s+/g,' ')));
+   assert.equal(await page.locator('[data-layer=maritime-boundaries] path').count(),1);
+   assert.equal(await page.locator('.offline-map-safety').textContent(),'Reference map · not for navigation');
    await input.fill('zz-no-such-location');
    await page.getByText('No matching place in the offline map.').waitFor();
    await input.press('Escape');assert.equal(await input.getAttribute('aria-expanded'),'false');
