@@ -5249,6 +5249,710 @@ export const entries:Entry[]=[
       "shiitake",
       "bread-mold"
     ]
+  },
+  {
+    "id": "philippine-coucal",
+    "title": "Philippine coucal",
+    "scientific": "Centropus viridis",
+    "category": "Biology",
+    "group": "Birds",
+    "aliases": [
+      "sabukot"
+    ],
+    "summary": "A Philippine endemic cuckoo with a long tail and robust body.",
+    "classification": "Aves · Cuculiformes · Cuculidae",
+    "safety": "Observe from paths without disturbing dense nesting vegetation. Local names may refer to more than one coucal.",
+    "food": "not-for-consumption",
+    "sections": [
+      {
+        "title": "Description and identification",
+        "body": "Adults often show dark plumage and contrasting chestnut wings; young birds can be barred. Compare shape, voice and geographic range rather than relying on color alone."
+      },
+      {
+        "title": "Habitat, biology and uses",
+        "body": "Often searches dense vegetation for insects and other small animals. Unlike many familiar cuckoos, coucals build nests and care for their young."
+      },
+      {
+        "title": "Safety and responsible observation",
+        "body": "Observe from paths without disturbing dense nesting vegetation. Local names may refer to more than one coucal."
+      }
+    ],
+    "facts": [
+      "Coucals are members of the cuckoo family.",
+      "They raise their own young.",
+      "Their long tails help maneuver through vegetation."
+    ],
+    "sources": [
+      {
+        "url": "https://www.gbif.org/species/search",
+        "label": "GBIF · Taxonomy and occurrence records"
+      }
+    ],
+    "photo": null,
+    "related": [
+      "pied-fantail"
+    ]
+  },
+  {
+    "id": "philippine-hornbill",
+    "title": "Philippine hornbill",
+    "scientific": "Penelopides manillae",
+    "category": "Biology",
+    "group": "Birds",
+    "aliases": [
+      "tarictic hornbill"
+    ],
+    "summary": "A forest hornbill endemic to Luzon and nearby islands.",
+    "classification": "Aves · Bucerotiformes · Bucerotidae",
+    "safety": "Never approach active cavities or collect birds. Protect mature forest trees and avoid publishing sensitive nest locations.",
+    "food": "not-for-consumption",
+    "sections": [
+      {
+        "title": "Description and identification",
+        "body": "A curved bill with a casque and contrasting plumage are useful clues. Males and females differ in coloration. Other Philippine hornbills are distinct species, including the Visayan hornbill."
+      },
+      {
+        "title": "Habitat, biology and uses",
+        "body": "Feeds on fruits and small animals in forest habitats. Fruit consumption can contribute to seed dispersal. Nesting depends on suitable tree cavities."
+      },
+      {
+        "title": "Safety and responsible observation",
+        "body": "Never approach active cavities or collect birds. Protect mature forest trees and avoid publishing sensitive nest locations."
+      }
+    ],
+    "facts": [
+      "Hornbills have a casque above the bill.",
+      "Many hornbills disperse seeds.",
+      "The female nests in a partly sealed cavity."
+    ],
+    "sources": [
+      {
+        "url": "https://www.gbif.org/species/search",
+        "label": "GBIF · Taxonomy and occurrence records"
+      }
+    ],
+    "photo": null,
+    "related": [
+      "philippine-eagle"
+    ]
+  },
+  {
+    "id": "visayan-hornbill",
+    "title": "Visayan hornbill",
+    "scientific": "Penelopides panini",
+    "category": "Biology",
+    "group": "Birds",
+    "aliases": [
+      "tarictic"
+    ],
+    "summary": "An endangered hornbill of the western Visayas.",
+    "classification": "Aves · Bucerotiformes · Bucerotidae",
+    "safety": "Observe without approaching nests. This species is not a general name for all hornbills in the Visayas; do not assume occurrence on Leyte.",
+    "food": "not-for-consumption",
+    "sections": [
+      {
+        "title": "Description and identification",
+        "body": "A relatively small hornbill with a prominent curved bill. Plumage differs between sexes. Range and multiple anatomical features distinguish it from related hornbills."
+      },
+      {
+        "title": "Habitat, biology and uses",
+        "body": "Forest fruits are important foods, and large trees provide nesting cavities. Habitat fragmentation and hunting threaten remaining populations."
+      },
+      {
+        "title": "Safety and responsible observation",
+        "body": "Observe without approaching nests. This species is not a general name for all hornbills in the Visayas; do not assume occurrence on Leyte."
+      }
+    ],
+    "facts": [
+      "Hornbills can transport seeds away from parent trees.",
+      "Nesting cavities are important habitat resources.",
+      "Several Philippine hornbill species are island endemics."
+    ],
+    "sources": [
+      {
+        "url": "https://www.bmb.gov.ph/",
+        "label": "DENR · Biodiversity Management Bureau"
+      }
+    ],
+    "photo": null,
+    "related": [
+      "philippine-hornbill"
+    ]
+  },
+  {
+    "id": "philippine-deer",
+    "title": "Philippine deer",
+    "scientific": "Rusa marianna",
+    "category": "Biology",
+    "group": "Mammals",
+    "aliases": [
+      "usa"
+    ],
+    "summary": "A native Philippine deer associated with forest and grassland mosaics.",
+    "classification": "Mammalia · Artiodactyla · Cervidae",
+    "safety": "Do not pursue, trap or feed deer. Report injured wildlife to authorities; avoid publicizing sensitive locations.",
+    "food": "not-for-consumption",
+    "sections": [
+      {
+        "title": "Description and identification",
+        "body": "A brown deer with slender legs and relatively short tail. Males develop antlers; size and coat vary. Distinguish from other deer using geography and expert identification."
+      },
+      {
+        "title": "Habitat, biology and uses",
+        "body": "Browses and grazes on plant material. Cover provides shelter and feeding opportunities. Hunting and habitat change threaten populations."
+      },
+      {
+        "title": "Safety and responsible observation",
+        "body": "Do not pursue, trap or feed deer. Report injured wildlife to authorities; avoid publicizing sensitive locations."
+      }
+    ],
+    "facts": [
+      "Antlers are shed and regrown.",
+      "Deer are ruminants.",
+      "Their hooves support movement over varied ground."
+    ],
+    "sources": [
+      {
+        "url": "https://www.bmb.gov.ph/",
+        "label": "DENR · Biodiversity Management Bureau"
+      }
+    ],
+    "photo": null,
+    "related": [
+      "visayan-warty-pig"
+    ]
+  },
+  {
+    "id": "philippine-porcupine",
+    "title": "Philippine porcupine",
+    "scientific": "Hystrix pumila",
+    "category": "Biology",
+    "group": "Mammals",
+    "aliases": [
+      "Palawan porcupine"
+    ],
+    "summary": "A spiny rodent endemic to the Palawan faunal region.",
+    "classification": "Mammalia · Rodentia · Hystricidae",
+    "safety": "Never handle or corner a porcupine. Do not collect quills from living animals or treat wildlife as a food resource.",
+    "food": "not-for-consumption",
+    "sections": [
+      {
+        "title": "Description and identification",
+        "body": "The body bears stiff quills and coarse hairs. It is a rodent, not a hedgehog. Observe from a distance because defensive quills can injure."
+      },
+      {
+        "title": "Habitat, biology and uses",
+        "body": "Feeds on plant material and is often active at night. Suitable shelter and vegetation are important. Its natural distribution is restricted geographically."
+      },
+      {
+        "title": "Safety and responsible observation",
+        "body": "Never handle or corner a porcupine. Do not collect quills from living animals or treat wildlife as a food resource."
+      }
+    ],
+    "facts": [
+      "Quills are modified hairs.",
+      "Porcupines cannot shoot their quills.",
+      "Their incisors grow continuously."
+    ],
+    "sources": [
+      {
+        "url": "https://www.gbif.org/species/search",
+        "label": "GBIF · Taxonomy and occurrence records"
+      }
+    ],
+    "photo": null,
+    "related": [
+      "palawan-pangolin"
+    ]
+  },
+  {
+    "id": "cicadas",
+    "title": "Cicadas",
+    "scientific": "Cicadoidea",
+    "category": "Biology",
+    "group": "Insects & Invertebrates",
+    "aliases": [
+      "kuliglig"
+    ],
+    "summary": "Insects known for loud calls and long immature development underground.",
+    "classification": "Insecta · Hemiptera · Cicadoidea",
+    "safety": "Observe without removing emerging insects from their supports. Not all cicadas have the famous 13- or 17-year cycles.",
+    "food": "not-applicable",
+    "sections": [
+      {
+        "title": "Description and identification",
+        "body": "Adults have broad heads, prominent eyes and membranous wings. Calls and body features vary across species. The empty shell on a tree may be a shed nymphal exoskeleton."
+      },
+      {
+        "title": "Habitat, biology and uses",
+        "body": "Nymphs feed on plant fluids underground. Adults emerge, reproduce and lay eggs. Males of many species produce calls using specialized abdominal structures."
+      },
+      {
+        "title": "Safety and responsible observation",
+        "body": "Observe without removing emerging insects from their supports. Not all cicadas have the famous 13- or 17-year cycles."
+      }
+    ],
+    "facts": [
+      "Cicadas produce sound using tymbals.",
+      "Their shed skins are called exuviae.",
+      "Most species are not periodical cicadas."
+    ],
+    "sources": [
+      {
+        "url": "https://www.gbif.org/species/search",
+        "label": "GBIF · Taxonomy and occurrence records"
+      }
+    ],
+    "photo": null,
+    "related": [
+      "dragonflies"
+    ]
+  },
+  {
+    "id": "praying-mantises",
+    "title": "Praying mantises",
+    "scientific": "Mantodea",
+    "category": "Biology",
+    "group": "Insects & Invertebrates",
+    "aliases": [
+      "mantis"
+    ],
+    "summary": "Predatory insects with specialized grasping forelegs.",
+    "classification": "Insecta · Mantodea",
+    "safety": "Observe without handling or moving animals between habitats. Do not assume a mantis will selectively remove agricultural pests.",
+    "food": "not-applicable",
+    "sections": [
+      {
+        "title": "Description and identification",
+        "body": "A triangular head, elongated thorax and folded spiny forelegs are common features. Some species resemble leaves or twigs, and body size varies widely."
+      },
+      {
+        "title": "Habitat, biology and uses",
+        "body": "Mantises capture other animals, mostly insects, using rapid foreleg movements. Females deposit eggs in protective cases called oothecae. They can eat beneficial insects as well as pests."
+      },
+      {
+        "title": "Safety and responsible observation",
+        "body": "Observe without handling or moving animals between habitats. Do not assume a mantis will selectively remove agricultural pests."
+      }
+    ],
+    "facts": [
+      "Mantises can rotate their heads extensively.",
+      "Egg cases are called oothecae.",
+      "Camouflage varies greatly among species."
+    ],
+    "sources": [
+      {
+        "url": "https://www.gbif.org/species/search",
+        "label": "GBIF · Taxonomy and occurrence records"
+      }
+    ],
+    "photo": null,
+    "related": [
+      "weaver-ants"
+    ]
+  },
+  {
+    "id": "crown-of-thorns",
+    "title": "Crown-of-thorns sea stars",
+    "scientific": "Acanthaster spp.",
+    "category": "Biology",
+    "group": "Marine life",
+    "aliases": [
+      "crown of thorns"
+    ],
+    "summary": "Spiny coral-feeding sea stars of Indo-Pacific reefs.",
+    "classification": "Echinodermata · Asteroidea · Acanthasteridae",
+    "safety": "Spines can cause painful injuries. Avoid contact and seek medical assessment after punctures. Report outbreaks to marine managers rather than attempting removal yourself.",
+    "food": "not-for-consumption",
+    "sections": [
+      {
+        "title": "Description and identification",
+        "body": "Multiple arms and dense sharp spines distinguish these sea stars from many other reef animals. Species-level taxonomy is complex; never touch to confirm identity."
+      },
+      {
+        "title": "Habitat, biology and uses",
+        "body": "They feed on coral tissue. Natural populations are part of reef ecosystems, but outbreaks can cause substantial coral loss. Reef conditions and ecological interactions influence outbreaks."
+      },
+      {
+        "title": "Safety and responsible observation",
+        "body": "Spines can cause painful injuries. Avoid contact and seek medical assessment after punctures. Report outbreaks to marine managers rather than attempting removal yourself."
+      }
+    ],
+    "facts": [
+      "Sea stars are echinoderms, not fish.",
+      "They can feed by extending stomach tissue over prey.",
+      "Outbreaks can damage living coral cover."
+    ],
+    "sources": [
+      {
+        "url": "https://www.gbif.org/species/search",
+        "label": "GBIF · Taxonomy and occurrence records"
+      }
+    ],
+    "photo": null,
+    "related": [
+      "coral-reefs"
+    ]
+  },
+  {
+    "id": "nautiluses",
+    "title": "Nautiluses",
+    "scientific": "Nautilidae",
+    "category": "Biology",
+    "group": "Marine life",
+    "aliases": [
+      "nautilus"
+    ],
+    "summary": "Marine cephalopods with external chambered shells.",
+    "classification": "Mollusca · Cephalopoda · Nautilida",
+    "safety": "Do not collect live animals or purchase shells of uncertain lawful origin. International trade is regulated.",
+    "food": "not-for-consumption",
+    "sections": [
+      {
+        "title": "Description and identification",
+        "body": "The coiled external shell contains chambers; the animal occupies the outermost living chamber. Numerous slender appendages surround the mouth. Shell markings alone may not resolve species."
+      },
+      {
+        "title": "Habitat, biology and uses",
+        "body": "Nautiluses use chambers in buoyancy regulation and inhabit suitable reef slopes. They scavenge and consume animal material. Slow reproduction makes populations vulnerable to harvesting."
+      },
+      {
+        "title": "Safety and responsible observation",
+        "body": "Do not collect live animals or purchase shells of uncertain lawful origin. International trade is regulated."
+      }
+    ],
+    "facts": [
+      "Nautiluses are relatives of octopuses.",
+      "Their shell has internal chambers.",
+      "They lack the suckers typical of many other cephalopods."
+    ],
+    "sources": [
+      {
+        "url": "https://www.gbif.org/species/search",
+        "label": "GBIF · Taxonomy and occurrence records"
+      }
+    ],
+    "photo": null,
+    "related": [
+      "octopuses"
+    ]
+  },
+  {
+    "id": "seahorses",
+    "title": "Seahorses",
+    "scientific": "Hippocampus spp.",
+    "category": "Biology",
+    "group": "Fish",
+    "aliases": [
+      "kabayo-kabayohan"
+    ],
+    "summary": "Small marine fishes with upright posture and grasping tails.",
+    "classification": "Actinopterygii · Syngnathiformes · Syngnathidae",
+    "safety": "Do not touch, collect or purchase wild seahorses. Protect seagrass and avoid disturbing animals for photography.",
+    "food": "not-for-consumption",
+    "sections": [
+      {
+        "title": "Description and identification",
+        "body": "A horse-like head, tubular snout, bony body rings and prehensile tail characterize the group. Species differ in spines, proportions and markings."
+      },
+      {
+        "title": "Habitat, biology and uses",
+        "body": "Seahorses feed on small crustaceans and other tiny prey. Many live among seagrass, algae or reef structures. Males carry developing embryos in a brood pouch."
+      },
+      {
+        "title": "Safety and responsible observation",
+        "body": "Do not touch, collect or purchase wild seahorses. Protect seagrass and avoid disturbing animals for photography."
+      }
+    ],
+    "facts": [
+      "Male seahorses carry developing embryos.",
+      "They swim using a small dorsal fin.",
+      "Their tails can grip vegetation."
+    ],
+    "sources": [
+      {
+        "url": "https://www.gbif.org/species/search",
+        "label": "GBIF · Taxonomy and occurrence records"
+      }
+    ],
+    "photo": null,
+    "related": [
+      "mangroves"
+    ]
+  },
+  {
+    "id": "breadfruit",
+    "title": "Breadfruit",
+    "scientific": "Artocarpus altilis",
+    "category": "Biology",
+    "group": "Plants",
+    "aliases": [
+      "rimas"
+    ],
+    "summary": "A tropical tree producing starchy fruits used in established cuisines.",
+    "classification": "Plantae · Rosales · Moraceae",
+    "safety": "Known food-grade breadfruit is commonly cooked before eating. Do not substitute unidentified fruits or assume every part of the tree is edible.",
+    "food": "food",
+    "sections": [
+      {
+        "title": "Description and identification",
+        "body": "Large lobed leaves and rounded textured fruits are common features. Related Artocarpus species can resemble it, so use verified cultivated produce."
+      },
+      {
+        "title": "Habitat, biology and uses",
+        "body": "The fruit is a multiple fruit formed from a flower cluster. Many cultivated varieties are propagated vegetatively. Trees provide shade and carbohydrate-rich food."
+      },
+      {
+        "title": "Safety and responsible observation",
+        "body": "Known food-grade breadfruit is commonly cooked before eating. Do not substitute unidentified fruits or assume every part of the tree is edible."
+      }
+    ],
+    "facts": [
+      "Breadfruit is related to jackfruit.",
+      "Its fruit develops from many flowers.",
+      "Many cultivated varieties are seedless."
+    ],
+    "sources": [
+      {
+        "url": "https://powo.science.kew.org/",
+        "label": "Kew · Plants of the World Online"
+      },
+      {
+        "url": "https://www.who.int/news-room/fact-sheets/detail/food-safety",
+        "label": "WHO · Food safety"
+      }
+    ],
+    "photo": null,
+    "related": [
+      "jackfruit"
+    ]
+  },
+  {
+    "id": "calamansi",
+    "title": "Calamansi",
+    "scientific": "Citrus × microcarpa",
+    "category": "Biology",
+    "group": "Plants",
+    "aliases": [
+      "kalamansi"
+    ],
+    "summary": "A cultivated citrus hybrid producing small acidic fruits.",
+    "classification": "Plantae · Sapindales · Rutaceae",
+    "safety": "Use washed food-grade fruit. Acidic juice is not a substitute for safe water, disinfection or medical treatment. Avoid unidentified ornamental citrus treated with unsuitable chemicals.",
+    "food": "food",
+    "sections": [
+      {
+        "title": "Description and identification",
+        "body": "Small glossy leaves, fragrant white flowers and round fruits are familiar features. Fruit color changes with maturity and conditions; citrus taxonomy includes complex hybrids."
+      },
+      {
+        "title": "Habitat, biology and uses",
+        "body": "The juice is used in drinks and cooking. Trees require suitable light, drainage and management of pests and diseases."
+      },
+      {
+        "title": "Safety and responsible observation",
+        "body": "Use washed food-grade fruit. Acidic juice is not a substitute for safe water, disinfection or medical treatment. Avoid unidentified ornamental citrus treated with unsuitable chemicals."
+      }
+    ],
+    "facts": [
+      "Calamansi is a citrus hybrid.",
+      "Citrus peel contains aromatic oils.",
+      "Green fruit can already be useful in cooking."
+    ],
+    "sources": [
+      {
+        "url": "https://powo.science.kew.org/",
+        "label": "Kew · Plants of the World Online"
+      },
+      {
+        "url": "https://www.who.int/news-room/fact-sheets/detail/food-safety",
+        "label": "WHO · Food safety"
+      }
+    ],
+    "photo": null,
+    "related": [
+      "mango"
+    ]
+  },
+  {
+    "id": "pandan",
+    "title": "Fragrant pandan",
+    "scientific": "Pandanus amaryllifolius",
+    "category": "Biology",
+    "group": "Plants",
+    "aliases": [
+      "pandan"
+    ],
+    "summary": "A cultivated aromatic plant used to flavor Southeast Asian foods.",
+    "classification": "Plantae · Pandanales · Pandanaceae",
+    "safety": "Use verified culinary leaves from a safe source. Do not eat unidentified screw pine leaves or use concentrated preparations as medicines.",
+    "food": "food",
+    "sections": [
+      {
+        "title": "Description and identification",
+        "body": "Long narrow leaves grow in clusters and have a characteristic fragrance when damaged. Other screw pines may have sharp leaf margins and different uses; scent alone is not reliable identification."
+      },
+      {
+        "title": "Habitat, biology and uses",
+        "body": "Known culinary pandan is propagated vegetatively and used for aroma in rice, desserts and other foods. Its leaves are commonly removed after flavoring."
+      },
+      {
+        "title": "Safety and responsible observation",
+        "body": "Use verified culinary leaves from a safe source. Do not eat unidentified screw pine leaves or use concentrated preparations as medicines."
+      }
+    ],
+    "facts": [
+      "Pandan is not a grass.",
+      "Its fragrance is important in many regional cuisines.",
+      "Screw pines belong to a distinct plant family."
+    ],
+    "sources": [
+      {
+        "url": "https://powo.science.kew.org/",
+        "label": "Kew · Plants of the World Online"
+      },
+      {
+        "url": "https://www.who.int/news-room/fact-sheets/detail/food-safety",
+        "label": "WHO · Food safety"
+      }
+    ],
+    "photo": null,
+    "related": [
+      "rice"
+    ]
+  },
+  {
+    "id": "tuba-tuba",
+    "title": "Physic nut",
+    "scientific": "Jatropha curcas",
+    "category": "Biology",
+    "group": "Plants",
+    "aliases": [
+      "tuba-tuba"
+    ],
+    "summary": "A shrub with poisonous seeds and other potentially harmful tissues.",
+    "classification": "Plantae · Malpighiales · Euphorbiaceae",
+    "safety": "Do not ingest any part or attempt home oil processing. Suspected ingestion warrants prompt poison or medical advice; do not induce vomiting.",
+    "food": "toxic",
+    "sections": [
+      {
+        "title": "Description and identification",
+        "body": "Broad lobed leaves, small flowers and capsules containing seeds are typical. Several related plants look similar; never taste seeds to identify them."
+      },
+      {
+        "title": "Habitat, biology and uses",
+        "body": "The plant has been grown as a hedge and studied for industrial oil. Industrial uses do not establish suitability for food or home remedies."
+      },
+      {
+        "title": "Safety and responsible observation",
+        "body": "Do not ingest any part or attempt home oil processing. Suspected ingestion warrants prompt poison or medical advice; do not induce vomiting."
+      }
+    ],
+    "facts": [
+      "Physic nut belongs to the spurge family.",
+      "Industrial oil use does not imply edibility.",
+      "Seeds can cause serious gastrointestinal illness."
+    ],
+    "sources": [
+      {
+        "url": "https://powo.science.kew.org/",
+        "label": "Kew · Plants of the World Online"
+      }
+    ],
+    "photo": null,
+    "related": [
+      "castor-oil-plant"
+    ]
+  },
+  {
+    "id": "golden-apple-snail",
+    "title": "Golden apple snail",
+    "scientific": "Pomacea canaliculata",
+    "category": "Biology",
+    "group": "Insects & Invertebrates",
+    "aliases": [
+      "golden kuhol"
+    ],
+    "summary": "An introduced freshwater snail that can damage rice crops.",
+    "classification": "Mollusca · Gastropoda · Ampullariidae",
+    "safety": "Do not eat raw or undercooked snails or handle egg masses unnecessarily. Unknown harvest sites and species are unsuitable for food; follow agricultural guidance for management.",
+    "food": "conditional",
+    "sections": [
+      {
+        "title": "Description and identification",
+        "body": "A rounded shell and conspicuous pink egg masses above water are useful clues, but related apple snails can look similar."
+      },
+      {
+        "title": "Habitat, biology and uses",
+        "body": "The snail consumes aquatic vegetation and can damage young rice plants. It reproduces in suitable freshwater habitats and may spread through movement of plants and water."
+      },
+      {
+        "title": "Safety and responsible observation",
+        "body": "Do not eat raw or undercooked snails or handle egg masses unnecessarily. Unknown harvest sites and species are unsuitable for food; follow agricultural guidance for management."
+      }
+    ],
+    "facts": [
+      "Apple snails are mollusks.",
+      "Egg masses are often laid above water.",
+      "Introduced populations can affect agriculture."
+    ],
+    "sources": [
+      {
+        "url": "https://www.gbif.org/species/search",
+        "label": "GBIF · Taxonomy and occurrence records"
+      },
+      {
+        "url": "https://www.who.int/news-room/fact-sheets/detail/food-safety",
+        "label": "WHO · Food safety"
+      }
+    ],
+    "photo": null,
+    "related": [
+      "rice"
+    ]
+  },
+  {
+    "id": "termite-fungi",
+    "title": "Termite-associated mushrooms",
+    "scientific": "Termitomyces spp.",
+    "category": "Biology",
+    "group": "Fungi",
+    "aliases": [
+      "termite mushroom"
+    ],
+    "summary": "A group of fungi cultivated by certain fungus-growing termites.",
+    "classification": "Fungi · Agaricales · Lyophyllaceae",
+    "safety": "Some species are consumed in established local food systems, but never eat a wild mushroom based on this entry or a photograph. Obtain expert identification and food-grade sources.",
+    "food": "unknown",
+    "sections": [
+      {
+        "title": "Description and identification",
+        "body": "Fruiting bodies vary in cap shape, color and size. Some have a long underground extension connected to termite-associated material. These features do not establish safe identification."
+      },
+      {
+        "title": "Habitat, biology and uses",
+        "body": "Certain termites maintain fungal gardens that help process plant material. The fungus and insects participate in a specialized mutualistic relationship."
+      },
+      {
+        "title": "Safety and responsible observation",
+        "body": "Some species are consumed in established local food systems, but never eat a wild mushroom based on this entry or a photograph. Obtain expert identification and food-grade sources."
+      }
+    ],
+    "facts": [
+      "Termites can cultivate fungi.",
+      "The visible mushroom is a reproductive structure.",
+      "Mutualism can benefit both interacting organisms."
+    ],
+    "sources": [
+      {
+        "url": "https://www.mycobank.org/",
+        "label": "MycoBank · Fungal taxonomy"
+      }
+    ],
+    "photo": null,
+    "related": [
+      "wood-ear"
+    ]
   }
 ];
 export const entryPath=(id:string)=>'#/encyclopedia/'+id;

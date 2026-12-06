@@ -25,3 +25,7 @@ Added 15 entries, all eleven major human organ systems now represented, plus sep
 ## Biodiversity fifth edition
 
 Added 24 entries across birds, mammals, insects, fish, marine invertebrates, native trees, cultivated fruit and vegetable crops, rice and cultivated fungi. Totals: 103 articles, 332 sections, 309 facts. 6 new selected Commons files for build-time metadata verification. Species IDs and related references validated. Educational content is original synthesis; no wild harvesting, medical dosing or food identification from photos. Historical wildlife lists are not current legal advice. No runtime external requests added. Browser tests and individual expert review remain pending.
+
+## Additional biodiversity edition
+
+Added 16 entries across birds, mammals, invertebrates, marine life, cultivated plants, toxic plants and fungi. Total 119 entries. All related IDs validated. General taxonomy references are starting points, not species-level independent verification. No new photographs are included in this batch; runtime remains offline-only.
