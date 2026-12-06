@@ -624,5 +624,50 @@
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
     "description": "Adult sperm whale and calf swimming near the surface, with the adult’s block-shaped head visible.",
     "pinnedSha256": "65b88c4189d6571851e2c8b8d320832fc7e013fb0257a470b7e56a4aa0b82e27"
+  },
+  {
+    "id": "laguna-copperplate",
+    "file": "Laguna Copperplate Inscription in the National Museum of Anthropology.jpg",
+    "credit": "Chipmunkdavis",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "description": "The original Laguna Copperplate Inscription on museum display, showing lines of incised Early Kawi characters on dark copper.",
+    "pinnedSha256": "fa7097aa13fbb65c8abba12aec26ab4df09af848df18f1c791be123fe8369060"
+  },
+  {
+    "id": "baybayin-writing",
+    "file": "Doctrina Christiana Image80.jpg",
+    "credit": "Library of Congress, Lessing J. Rosenwald Collection",
+    "license": "PDM",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "description": "Digitized final printed page of the 1593 Doctrina Christiana, with Tagalog text in Baybayin above the Latin words Laus Deo.",
+    "pinnedSha256": "5345f6cac1947506c437ea060e4efabb197d064362207d2a2c5a822e4bebe408"
+  },
+  {
+    "id": "butuan-boats",
+    "file": "Planks of a Butuan balangay in the Butuan National Museum.jpg",
+    "credit": "Lee (lee_marq)",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "description": "Preserved Butuan balangay planks on supports at the Balangay Shrine Museum, showing holes in the near timber.",
+    "pinnedSha256": "9286cf976216fd3b31fc02e1b1101885bd52a27d24b2ce9bcecfe16f350705a6"
+  },
+  {
+    "id": "jikji-metal-type",
+    "file": "Jikji.jpg",
+    "credit": "Zythème",
+    "license": "CC0 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "description": "The surviving 1377 volume of Jikji open in its display case at the Bibliothèque nationale de France, photographed in 2023.",
+    "pinnedSha256": "24952607e2b08822529d283b6d531b73cf82faad637e4ddd80bea346e1b36fe9"
+  },
+  {
+    "id": "gutenberg-bible",
+    "file": "Gutenberg Bible on display at the U.S. Library of Congress.jpg",
+    "credit": "MC BSU",
+    "license": "CC0 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "description": "The Library of Congress copy of the Gutenberg Bible open on display, with two columns of printed text on each page.",
+    "pinnedSha256": "9ad1e8ddb97503d176c33d2ae21a0483267c6f484c8fad0d4712ef2ff3d1ff8c"
   }
 ]
