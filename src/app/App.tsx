@@ -1,5 +1,5 @@
 import {lazy,Suspense,useEffect,useRef,useState} from 'react';
-import {Menu,X,ArrowLeft} from 'lucide-react';
+import {Menu,X} from 'lucide-react';
 import {modules} from './modules';
 import {useNavigation} from './navigation';
 import {ErrorBoundary} from '../shared/ui/ErrorBoundary';
@@ -39,7 +39,7 @@ const navigation=<><nav aria-label="Main navigation">{modules.map(({name,icon:Ic
   <div className="app-sidebar"><div className="drawer-head"><img className="drawer-brand" src="/brand-horizontal.png" width={600} height={114} alt="RR: CyberScout Field Deck"/><button className="icon" aria-label="Close navigation" autoFocus onClick={closeDrawer}><X/></button></div>{navigation}</div>
  </dialog>
  <div className="app-workspace">
- <header><button ref={menu} className="icon app-menu" aria-label="Open navigation" aria-haspopup="dialog" aria-controls="app-drawer" aria-expanded={open} onClick={()=>{drawer.current?.showModal();setOpen(true)}}><Menu/></button>{page!=='AI Chats'&&<button className="icon" aria-label={guideId?"Back to survival guides":encyclopediaId?"Back to encyclopedia":agricultureId?"Back to agriculture":"Back to AI Chats"} onClick={()=>go(guideId?'Survival Guides':encyclopediaId?'Encyclopedia':agricultureId?'Agriculture':'AI Chats')}><ArrowLeft size={20}/></button>}<div className="brand"><img src="/brand-horizontal.png" width={600} height={114} alt="RR: CyberScout Field Deck"/></div><div className="status"><span className="dot"/> WEB PROTOTYPE</div></header><OfflineStatus/>
+ <header><button ref={menu} className="icon app-menu" aria-label="Open navigation" aria-haspopup="dialog" aria-controls="app-drawer" aria-expanded={open} onClick={()=>{drawer.current?.showModal();setOpen(true)}}><Menu/></button><div className="brand"><img src="/brand-horizontal.png" width={600} height={114} alt="RR: CyberScout Field Deck"/></div><div className="status"><span className="dot"/> WEB PROTOTYPE</div></header><OfflineStatus/>
 
 <ErrorBoundary key={page} onBack={()=>go('AI Chats')}><Suspense fallback={<main className="module-loading"><Spinner label="Loading module"/></main>}>
 {page==='AI Chats'?<Home/>:page==='Maps'?<MapsPreview/>:page==='Survival Guides'?<SurvivalGuides id={guideId}/>:page==='Encyclopedia'?<Encyclopedia id={encyclopediaId}/>:page==='Agriculture'?<Agriculture id={agricultureId}/>:page==='Personal Documents'?<Documents/>:page==='Utilities'?<Utilities/>:page==='Settings'?<SettingsModule/>:<LibraryModule key={page} name={page}/>}

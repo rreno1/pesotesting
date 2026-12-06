@@ -29,8 +29,10 @@ async function run(){
  await page.goto(url,{waitUntil:'load'});
  await check('home shows unavailable chat on startup',async()=>{await page.getByRole('heading',{name:'AI Chat is in development'}).waitFor();assert.equal(new URL(page.url()).hash,'#/home');assert.equal(await page.getByRole('textbox',{name:'Message'}).isDisabled(),true);assert.equal(await page.getByRole('button',{name:'Send message'}).isDisabled(),true)});
  await check('Maps is a status page, immediately below AI Chats',async()=>{
-  await page.goto(url+'/#/maps');await page.getByRole('heading',{name:'Maps are in development'}).waitFor();
+  await page.goto(url+'/#/maps');await page.getByRole('heading',{name:'Maps are currently unavailable'}).waitFor();
   assert.equal(await page.locator('canvas').count(),0);
+  assert.equal(await page.locator('.maps-preview-art[aria-hidden=true]').count(),1);
+  assert.equal(await page.locator('header button').count(),1);
   await page.getByRole('button',{name:'Open navigation'}).click();
   const nav=page.locator('nav');
   assert.deepEqual((await nav.getByRole('button').allTextContents()).slice(0,2),['AI Chats','Maps']);
@@ -83,7 +85,7 @@ async function run(){
  await check('Maps status reloads offline without map resources',async()=>{
   const external=[];const observe=req=>{if(new URL(req.url()).origin!==new URL(url).origin||/\/(tiles|geography|maps)\//.test(new URL(req.url()).pathname))external.push(req.url())};
   page.on('request',observe);
-  try{await go('Maps');await page.reload();await page.getByRole('heading',{name:'Maps are in development'}).waitFor();
+  try{await go('Maps');await page.reload();await page.getByRole('heading',{name:'Maps are currently unavailable'}).waitFor();
   await page.getByRole('link',{name:'Browse Survival Guides'}).click();await page.getByRole('heading',{name:'Survival Guides',exact:true}).waitFor();assert.deepEqual(external,[])}finally{page.off('request',observe)}
  });
  await check('all modules open in airplane mode',async()=>{for(const name of ['Encyclopedia','Agriculture','First Aid','Engineering & Repairs','Personal Documents','Utilities','Settings']){await go(name);await page.getByRole('heading',{name,exact:true}).waitFor()}});
@@ -111,7 +113,8 @@ async function run(){
   for(const name of ['Survival Guides','Encyclopedia','Agriculture','First Aid','Engineering & Repairs']){
    await references.getByRole('link',{name:new RegExp(name)}).click();
    await page.getByRole('heading',{name,exact:true}).waitFor();
-   await page.getByRole('button',{name:'Back to AI Chats'}).click();
+   assert.equal(await page.locator('header button').count(),1);
+   await go('AI Chats');
    await page.getByRole('heading',{name:'AI Chat is in development'}).waitFor();
   }
  });
