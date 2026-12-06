@@ -53,3 +53,10 @@
 .offline-map-credit{max-width:calc(100% - 16px)}
 .offline-map-maritime-credit{color:var(--muted)}
 .offline-map-safety{color:var(--warning)}
+
+.offline-map-maritime.maritime-archipelagic-baseline{stroke-dasharray:none;stroke-width:1.3}
+.offline-map-maritime.maritime-territorial-sea{stroke-dasharray:2 3}
+.offline-map-maritime.maritime-contiguous-zone{stroke-dasharray:7 3 2 3}
+.offline-map-maritime.maritime-eez-limit{stroke-dasharray:12 5}
+.offline-map-maritime.maritime-continental-shelf{stroke-dasharray:3 6}
+.offline-map-maritime.maritime-claim{stroke:var(--warning);stroke-dasharray:5 5}

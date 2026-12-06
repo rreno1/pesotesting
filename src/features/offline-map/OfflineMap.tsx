@@ -9,7 +9,8 @@ import hilongos from './data/hilongos-streets.json';
 import tacloban from './data/tacloban-streets.json';
 import {unpack} from './local-data';
 import {lookupLocation, type LocationDetails} from './location-details';
-import {maritimeLines} from './maritime';
+import {maritimeLines, maritimeLegend} from './maritime';
+import {parseCoordinate} from './coordinates';
 import './offline-map.css';
 
 type Point=[number,number];
@@ -192,7 +193,9 @@ export function OfflineMap(){
   const [name,country,x,lat]=c;
   finish(country==='PH'?'philippines':'world',{at:[x,-lat],name,detail:'City-level location',address:name+', '+placeCountry(country)},country==='PH'?.32:1.35);
  }
+ const coordinate=parseCoordinate(query);
  const matches=[
+  ...(coordinate?[{id:'coordinate',title:coordinate[0].toFixed(6)+', '+coordinate[1].toFixed(6),detail:'WGS84 · latitude, longitude',pick:()=>finish(isPhilippines([coordinate[1],-coordinate[0]])?'philippines':'world',{at:[coordinate[1],-coordinate[0]],name:'Selected point',detail:'Exact map selection'},isPhilippines([coordinate[1],-coordinate[0]])?.035:1.35)}]:[]),
   ...('philippines'.includes(term)&&term.length>=2?[{id:'PH',title:'Philippines',detail:'Country',pick:()=>choose('philippines')}]:[]),
   ...areaResults.map(([k,p])=>({id:k,title:p.area,detail:'Offline street area',pick:()=>choose(k)})),
   ...results.map(({key,p,row})=>({id:key+':'+row.index,title:row.name,detail:p.area+' · Street',pick:()=>finish(key,{at:row.at,name:row.name,detail:'Mapped street',address:row.name+', '+p.area+', Philippines'},.019,row.index)})),
@@ -280,7 +283,7 @@ export function OfflineMap(){
        <text x={lon+pixel*5} y={-lat-pixel*5} fontSize={pixel*11} className="offline-map-city-label">{name}</text>
       </g>)}
      </g>
-     <g data-layer="maritime-boundaries" aria-label="Partial maritime boundaries"><title>Philippines–Indonesia EEZ treaty boundary; other limits not bundled</title>{maritimeLines.map(line=><path key={line.id} d={line.path} className="offline-map-maritime" vectorEffect="non-scaling-stroke"/>)}</g>
+     <g data-layer="maritime-boundaries" aria-label="Maritime reference boundaries"><title>Available maritime reference layers; coverage is incomplete</title>{maritimeLines.map(line=><path key={line.id} d={line.path} className={"offline-map-maritime maritime-"+line.kind} vectorEffect="non-scaling-stroke"><title>{line.name+" · "+line.source}</title></path>)}</g>
      {pilot&&<g data-layer="philippine-streets">
       {[3,2,1,0].map(k=><path key={k} d={roads.layers[k]} className={'offline-map-road road-'+k} vectorEffect="non-scaling-stroke"/>)}
       {details&&<path d={details.d} className="offline-map-highlight" vectorEffect="non-scaling-stroke"/>}
@@ -293,7 +296,7 @@ export function OfflineMap(){
     </svg>
     <form className="offline-map-find" role="search" onSubmit={e=>{e.preventDefault();matches[option<0?0:option]?.pick();}}>
      <div className="offline-map-searchbar">
-      <Search size={18} aria-hidden="true"/><input value={query} onFocus={()=>setSearchOpen(true)} onChange={e=>{setQuery(e.target.value);setOption(-1);setSearchOpen(true)}} aria-label="Find a city or mapped street" placeholder="Search map" role="combobox" aria-autocomplete="list" aria-expanded={searchOpen&&term.length>=2} aria-controls="offline-map-results" aria-activedescendant={searchOpen&&option>=0&&matches[option]?'offline-map-match-'+option:undefined} onKeyDown={e=>{if(e.key==='Escape'){setSearchOpen(false);setOption(-1)}else if((e.key==='ArrowDown'||e.key==='ArrowUp')&&matches.length){e.preventDefault();setOption(v=>v<0?(e.key==='ArrowDown'?0:matches.length-1):(v+(e.key==='ArrowDown'?1:-1)+matches.length)%matches.length)}}}/>
+      <Search size={18} aria-hidden="true"/><input value={query} onFocus={()=>setSearchOpen(true)} onChange={e=>{setQuery(e.target.value);setOption(-1);setSearchOpen(true)}} aria-label="Find a city or mapped street" placeholder="Place or coordinates" role="combobox" aria-autocomplete="list" aria-expanded={searchOpen&&term.length>=2} aria-controls="offline-map-results" aria-activedescendant={searchOpen&&option>=0&&matches[option]?'offline-map-match-'+option:undefined} onKeyDown={e=>{if(e.key==='Escape'){setSearchOpen(false);setOption(-1)}else if((e.key==='ArrowDown'||e.key==='ArrowUp')&&matches.length){e.preventDefault();setOption(v=>v<0?(e.key==='ArrowDown'?0:matches.length-1):(v+(e.key==='ArrowDown'?1:-1)+matches.length)%matches.length)}}}/>
       {query&&<button type="button" aria-label="Clear map search" onClick={e=>{setQuery('');setOption(-1);e.currentTarget.parentElement?.querySelector('input')?.focus()}}><X size={16}/></button>}
      </div>
      <div id="offline-map-results" className="offline-map-results" role="listbox" aria-label="Map search results" hidden={!searchOpen||term.length<2}>
@@ -306,7 +309,7 @@ export function OfflineMap(){
     </aside>
     <div className="offline-map-credit">
      <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap</a><a href="https://www.geonames.org/about.html">GeoNames</a>
-     <button type="button" onClick={download}>Source data</button><span className="offline-map-maritime-credit">Dashed: PH–Indonesia EEZ · partial</span><span className="offline-map-safety">Reference map · not for navigation</span>
+     <button type="button" onClick={download}>Source data</button><span className="offline-map-maritime-credit">{maritimeLegend}</span><span className="offline-map-safety">Reference map · not for navigation</span>
     </div>
   </div>
  </main>;

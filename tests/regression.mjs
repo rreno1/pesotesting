@@ -123,6 +123,10 @@ async function run(){
    assert(actual.replace(/\s+/g,' ').includes(expected.replace(/\s+/g,' ')));
    assert.equal(await page.locator('[data-layer=maritime-boundaries] path').count(),1);
    assert.equal(await page.locator('.offline-map-safety').textContent(),'Reference map · not for navigation');
+   await input.fill('10.375123, 124.748456');
+   await page.getByRole('option',{name:/10\.375123, 124\.748456/}).click();
+   await card.getByText('Selected point',{exact:true}).waitFor();
+   await card.getByText(/10\.37512°N\s+124\.74846°E/).waitFor();
    await input.fill('zz-no-such-location');
    await page.getByText('No matching place in the offline map.').waitFor();
    await input.press('Escape');assert.equal(await input.getAttribute('aria-expanded'),'false');
