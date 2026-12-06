@@ -1,7 +1,12 @@
 [
   {
     "id": "philippine-eagle",
-    "file": "Philippine eagle.jpg"
+    "file": "Pithecophaga jefferyi look.jpg",
+    "credit": "HCruz985",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+    "description": "Captive Philippine eagle with its crest raised, photographed by HCruz985.",
+    "pinnedSha256": "108985e9f769d92496ab6f6d6088eee13f92a96bdd2ac13fa18f07f54fac69e9"
   },
   {
     "id": "philippine-tarsier",
@@ -60,7 +65,12 @@
   },
   {
     "id": "whale-shark",
-    "file": "Rhincodon typus.jpg"
+    "file": "Rhincodon typus.jpg",
+    "credit": "Sauron11; color adjustment by Togabi",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "description": "Whale shark in the Maldives.",
+    "pinnedSha256": "63e7ebbbcf0ee201f10a5ef97438015e53ca444c33dc84e4427d5edda7501bab"
   },
   {
     "id": "tree-frog",
@@ -145,5 +155,23 @@
   {
     "id": "bitter-gourd",
     "file": "Momordica charantia fruit, cultivated.jpg"
+  },
+  {
+    "id": "dugong",
+    "file": "Dugong Marsa Alam.jpg",
+    "credit": "Julien Willem",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "description": "Dugong near Marsa Alam, Egypt.",
+    "pinnedSha256": "72f8be2b092a940cc5e1d7854bb999c6bdf7718de41534a1f6339a49d0cf1996"
+  },
+  {
+    "id": "hawksbill-turtle",
+    "file": "Hawksbill sea turtle swimming.jpg",
+    "credit": "Pseudopanax",
+    "license": "Public domain",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "description": "Hawksbill sea turtle at the National Aquarium of New Zealand.",
+    "pinnedSha256": "add2f472ac46b0b9713ca6577c98d983a775ac2785643ecb2303db3a94fb3250"
   }
 ]

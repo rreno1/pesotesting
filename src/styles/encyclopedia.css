@@ -2,3 +2,6 @@
 .ency-safety.toxic{border-left-color:var(--error)}.ency-safety.toxic strong{color:var(--error)}
 
 .ency-diagram{margin:0 0 18px;padding:12px;border:1px solid var(--border);background:#101412;border-radius:10px}.ency-diagram svg{display:block;width:100%;max-width:380px;margin:auto;height:auto}.ency-diagram figcaption{display:grid;gap:5px;margin-top:10px;color:var(--muted);font-size:12px;line-height:1.55}.ency-diagram figcaption strong{color:var(--text);font-size:14px}.ency-diagram.compact{margin:0;padding:10px;aspect-ratio:16/10;overflow:hidden;border:0;border-radius:0;display:flex;align-items:center;justify-content:center}.ency-diagram.compact svg{height:100%;width:100%;max-height:160px}.ency-related .ency-diagram.compact{width:110px;flex:none;align-self:stretch;aspect-ratio:1}@media(max-width:500px){.ency-grid .ency-diagram.compact{width:112px;flex:none;aspect-ratio:1;align-self:stretch;padding:4px}}
+
+/* Keep the raised feather tips within the cropped discovery tile. */
+.ency-card[href="#/encyclopedia/philippine-eagle"] .ency-thumb{object-position:center top}
