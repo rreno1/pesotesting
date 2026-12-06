@@ -31,6 +31,7 @@ async function run(){
  await check('Maps initially fits the Philippines',async()=>{
   await page.goto(url+'/#/maps');await page.getByRole('main',{name:'Offline map',exact:true}).waitFor();
   assert.equal(await page.locator('[data-layer=philippines-overview]').count(),1);
+  await page.waitForFunction(()=>{const [x,y,w,h]=document.querySelector('.offline-map-canvas').getAttribute('viewBox').split(' ').map(Number);return Math.abs(x+w/2-122.3)<.01&&Math.abs(y+h/2+12.35)<.01&&h>=17});
   const initialView=await page.locator('.offline-map-canvas').getAttribute('viewBox');
   const [x,y,w,h]=initialView.split(' ').map(Number);
   assert(Math.abs(x+w/2-122.3)<.01&&Math.abs(y+h/2+12.35)<.01);

@@ -72,7 +72,7 @@ export function OfflineMap(){
  const [medium,setMedium]=useState<LandData>();
  const [cityLoading,setCityLoading]=useState(true);
  const [searchOpen,setSearchOpen]=useState(false);
- const [viewport,setViewport]=useState({width:800,height:600});
+ const [viewport,setViewport]=useState({width:800,height:600,measured:false});
  const aspect=viewport.width/viewport.height;
  const firstSize=useRef(true);
  const pixel=view.w/viewport.width;
@@ -91,13 +91,14 @@ export function OfflineMap(){
  useEffect(()=>{if(option>=0)document.getElementById('offline-map-match-'+option)?.scrollIntoView({block:'nearest'});},[option]);
  useEffect(()=>{
   const el=svg.current;if(!el)return;
-  const ro=new ResizeObserver(([entry])=>{const {width,height}=entry.contentRect;if(width>0&&height>0)setViewport(old=>old.width===width&&old.height===height?old:{width,height})});
+  const ro=new ResizeObserver(([entry])=>{const {width,height}=entry.contentRect;if(width>0&&height>0)setViewport(old=>old.measured&&old.width===width&&old.height===height?old:{width,height,measured:true})});
   ro.observe(el);return()=>ro.disconnect();
  },[]);
  useEffect(()=>{
+  if(!viewport.measured)return;
   stop();
   setView(v=>{const initialFit=firstSize.current;firstSize.current=false;const [x,y]=initialFit?philippinesTarget.at:center(v);const w=initialFit?Math.max(philippinesView.w,philippinesView.h*aspect):v.w;const h=w/aspect;return {...v,w,x:x-w/2,y:y-h/2,h}});
- },[aspect,stop]);
+ },[aspect,viewport.measured,stop]);
  useEffect(()=>{
   let active=true;
   const timer=window.setTimeout(()=>{
