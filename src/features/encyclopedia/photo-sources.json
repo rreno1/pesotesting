@@ -21,7 +21,10 @@
   },
   {
     "id": "malunggay",
-    "file": "Kalamunggay (Moringa oleifera), Philippines.jpg"
+    "file": "Kalamunggay (Moringa oleifera), Philippines.jpg",
+    "credit": "Obsidian Soul",
+    "license": "CC0 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
   },
   {
     "id": "coconut",
