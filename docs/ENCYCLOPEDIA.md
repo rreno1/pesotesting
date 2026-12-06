@@ -13,3 +13,7 @@ The Encyclopedia has no Wikipedia API client, external navigation links, runtime
 ## Biology expansion — second edition
 
 Added 22 entries across birds, mammals, reptiles, fish, amphibians, insects, plants, fungi, microbiology and foundations. Total 38 entries, 114 facts. Added 12 selected media filenames for build-time license verification; no remote images during reading. Toxic plants use pastel red warnings; other safety labels retain existing semantic colors. All related references resolve to real bundled entry IDs. Article text is an original educational synthesis; source links remain plain attribution text and individual expert review is pending. No external runtime capability was added.
+
+## Biology expansion — third edition
+
+Added 26 original entries, bringing the library to 64 entries, 206 article sections and 192 fun facts. Includes Samar/Leyte reptiles, marine ecology, Philippine medicinal plants, cellular biology, inheritance, evolution, human organ systems and prehistoric life. Medical and wildlife content is educational, with conservative encounter precautions; no harvesting, snake handling, herbal dosing, or diagnosis instructions. 7 new Commons filenames were selected for build-time attribution and license checks. All related article IDs validated. Runtime remains offline-only; no reader API or external navigation added. Specialist validation and browser tests remain pending.

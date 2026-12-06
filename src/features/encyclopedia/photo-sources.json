@@ -93,5 +93,33 @@
   {
     "id": "oleander",
     "file": "Oleander (Nerium oleander) flowers.jpg"
+  },
+  {
+    "id": "brown-shrike",
+    "file": "Brown Shrike in the Philippines.jpg"
+  },
+  {
+    "id": "red-junglefowl",
+    "file": "Red Junglefowl.jpg"
+  },
+  {
+    "id": "long-tailed-macaque",
+    "file": "Long-tailed Macaque of the Philippines.jpg"
+  },
+  {
+    "id": "nile-tilapia",
+    "file": "Tilapia oreochromis niloticus fish.jpg"
+  },
+  {
+    "id": "giant-clam",
+    "file": "Tridacna gigas.jpg"
+  },
+  {
+    "id": "guava",
+    "file": "Psidium guajava fruits.jpg"
+  },
+  {
+    "id": "tyrannosaurus",
+    "file": "Tyrannosaurus rex from above.jpg"
   }
 ]

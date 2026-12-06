@@ -1948,6 +1948,1312 @@ export const entries:Entry[]=[
       "octopuses",
       "asian-honeybee"
     ]
+  },
+  {
+    "id": "brown-shrike",
+    "title": "Brown shrike",
+    "scientific": "Lanius cristatus",
+    "category": "Biology",
+    "group": "Birds",
+    "aliases": [
+      "shrike",
+      "brown shrike"
+    ],
+    "summary": "A small predatory songbird frequently seen on exposed perches during migration and wintering in the Philippines.",
+    "classification": "Animalia · Aves · Passeriformes · Laniidae",
+    "food": "not-for-consumption",
+    "safety": "Observe from a distance; do not capture birds.",
+    "sections": [
+      {
+        "title": "Identification",
+        "body": "A brown-backed bird with a dark eye mask, relatively long tail and slightly hooked bill. The mask and pale underside vary by age, sex and population. Young birds can show barring. A single field mark is insufficient to separate every shrike."
+      },
+      {
+        "title": "Feeding and migration",
+        "body": "Shrikes often scan the ground from exposed perches before taking insects and other small prey. Many brown shrikes breed farther north in Asia and spend the nonbreeding season in tropical regions, including the Philippines. Seasonal movements affect when they are observed."
+      },
+      {
+        "title": "Ecological role",
+        "body": "Shrikes are predators of small animals and part of open-habitat food webs. Preserve vegetation and safe perches, observe quietly and avoid disturbing nests or using playback to repeatedly attract birds."
+      }
+    ],
+    "facts": [
+      "Despite its predatory behavior, a shrike is a songbird.",
+      "Its hooked bill helps it handle prey.",
+      "Migration can bring birds from temperate Asia to tropical islands."
+    ],
+    "sources": [
+      {
+        "url": "https://www.gbif.org/species/search",
+        "label": "GBIF · Taxonomy and occurrence records"
+      },
+      {
+        "url": "https://www.birdquest-tours.com/birding-tour-reports/philippines-classic-2026/",
+        "label": "BirdQuest · Philippine field observations"
+      }
+    ],
+    "photo": "Brown Shrike in the Philippines.jpg",
+    "related": [
+      "tree-sparrow",
+      "collared-kingfisher"
+    ]
+  },
+  {
+    "id": "red-junglefowl",
+    "title": "Red junglefowl",
+    "scientific": "Gallus gallus",
+    "category": "Biology",
+    "group": "Birds",
+    "aliases": [
+      "labuyo",
+      "junglefowl"
+    ],
+    "summary": "A forest-associated bird closely related to the ancestry of domestic chickens.",
+    "classification": "Animalia · Aves · Galliformes · Phasianidae",
+    "food": "not-for-consumption",
+    "safety": "Wildlife entry; domestic poultry is a separate regulated food source.",
+    "sections": [
+      {
+        "title": "Appearance",
+        "body": "Adult males commonly have golden-red neck feathers, a red comb and curved dark tail feathers; females are more cryptically colored. Domestic and feral chickens may resemble wild junglefowl and hybridization complicates identification."
+      },
+      {
+        "title": "Ecology",
+        "body": "Junglefowl forage on the ground for plant material and invertebrates and may roost in trees. They use cover to escape predators. Habitat and behavior differ among local populations."
+      },
+      {
+        "title": "Domestication",
+        "body": "Domestic chickens descend primarily from red junglefowl, with complex domestication and genetic exchange histories. Do not infer that every free-ranging chicken is wild or that a wild bird may legally be collected. Observe without trapping or feeding."
+      }
+    ],
+    "facts": [
+      "Chickens are living birds within the dinosaur lineage.",
+      "Junglefowl can fly short distances.",
+      "Males and females often differ markedly in plumage."
+    ],
+    "sources": [
+      {
+        "url": "https://www.gbif.org/species/search",
+        "label": "GBIF · Taxonomy and occurrence records"
+      },
+      {
+        "url": "https://openstax.org/details/books/biology-2e",
+        "label": "OpenStax · Biology 2e"
+      }
+    ],
+    "photo": "Red Junglefowl.jpg",
+    "related": [
+      "brown-shrike",
+      "animal-classification"
+    ]
+  },
+  {
+    "id": "long-tailed-macaque",
+    "title": "Long-tailed macaque",
+    "scientific": "Macaca fascicularis",
+    "category": "Biology",
+    "group": "Mammals",
+    "aliases": [
+      "unggoy",
+      "crab-eating macaque"
+    ],
+    "summary": "A social primate found in parts of Southeast Asia, including the Philippines.",
+    "classification": "Animalia · Mammalia · Primates · Cercopithecidae",
+    "food": "not-for-consumption",
+    "safety": "Do not feed or touch; bites and scratches require prompt medical assessment.",
+    "sections": [
+      {
+        "title": "Identification",
+        "body": "A medium-sized monkey with a long tail, grasping hands and forward-facing eyes. Fur color varies. Age, sex and local population affect appearance. It is distinct from the much smaller tarsier."
+      },
+      {
+        "title": "Social life and feeding",
+        "body": "Macaques live in groups with complex social relationships. Their adaptable diet can include fruits, seeds, invertebrates and other foods. They occupy diverse habitats, including some coastal and human-modified areas."
+      },
+      {
+        "title": "Safe observation",
+        "body": "Keep food secured and give animals room to move away. Feeding encourages human-animal conflict. Do not handle or corner a macaque; if bitten or scratched, wash the wound promptly with soap and running water and seek urgent medical advice about infection and rabies risk."
+      }
+    ],
+    "facts": [
+      "A macaque is an Old World monkey.",
+      "Its hands can manipulate food and other objects.",
+      "The name crab-eating macaque does not mean crabs are its only food."
+    ],
+    "sources": [
+      {
+        "url": "https://www.gbif.org/species/search",
+        "label": "GBIF · Taxonomy and occurrence records"
+      },
+      {
+        "url": "https://www.who.int/news-room/fact-sheets/detail/animal-bites",
+        "label": "WHO · Animal bites"
+      }
+    ],
+    "photo": "Long-tailed Macaque of the Philippines.jpg",
+    "related": [
+      "philippine-tarsier",
+      "forest-ecosystems"
+    ]
+  },
+  {
+    "id": "palawan-pangolin",
+    "title": "Philippine pangolin",
+    "scientific": "Manis culionensis",
+    "category": "Biology",
+    "group": "Mammals",
+    "aliases": [
+      "balintong",
+      "Palawan pangolin"
+    ],
+    "summary": "An endemic scale-covered mammal associated with Palawan and nearby islands.",
+    "classification": "Animalia · Mammalia · Pholidota · Manidae",
+    "food": "not-for-consumption",
+    "safety": "Protected wildlife; never collect, trade or consume.",
+    "sections": [
+      {
+        "title": "Body and adaptations",
+        "body": "Overlapping keratin scales cover much of the body. Pangolins have strong claws, a long tongue and a specialized feeding system adapted to ants and termites. They are mammals, not reptiles."
+      },
+      {
+        "title": "Ecology and conservation",
+        "body": "This Philippine endemic is threatened by illegal wildlife trade and habitat loss. Its largely nocturnal habits make observations difficult. Do not share precise locations of animals or shelters publicly."
+      },
+      {
+        "title": "Field encounters",
+        "body": "Observe without touching and report animals in distress or suspected illegal trade to competent authorities. Never attempt to unroll a defensive pangolin. Conservation records are not instructions for finding or capturing wildlife."
+      }
+    ],
+    "facts": [
+      "Pangolin scales are made of keratin, like human nails.",
+      "Pangolins have no teeth.",
+      "A defensive pangolin can curl into a ball."
+    ],
+    "sources": [
+      {
+        "url": "https://www.gbif.org/species/search",
+        "label": "GBIF · Taxonomy and occurrence records"
+      },
+      {
+        "url": "https://www.bmb.gov.ph/",
+        "label": "DENR Biodiversity Management Bureau"
+      }
+    ],
+    "photo": null,
+    "related": [
+      "long-tailed-macaque",
+      "forest-ecosystems"
+    ]
+  },
+  {
+    "id": "samar-cobra",
+    "title": "Samar cobra",
+    "scientific": "Naja samarensis",
+    "category": "Biology",
+    "group": "Reptiles",
+    "aliases": [
+      "southern Philippine cobra",
+      "ibingan",
+      "cobra"
+    ],
+    "summary": "A medically important venomous cobra native to the southern Philippines, including Samar and Leyte.",
+    "classification": "Animalia · Reptilia · Squamata · Elapidae",
+    "food": "not-for-consumption",
+    "safety": "Venomous; never approach or handle. Suspected bite is an emergency.",
+    "sections": [
+      {
+        "title": "Recognition and distribution",
+        "body": "This cobra occurs in the southern Philippine islands, with documented records in Samar. Its hood and coloration may be noticeable, but appearance varies and many snakes are misidentified. Do not move closer to establish a species or assume a snake without an expanded hood is safe."
+      },
+      {
+        "title": "Ecology",
+        "body": "Cobras are predators and can occur in habitats where prey and shelter are available. Encounters around houses or agricultural areas call for distance and qualified assistance rather than attempts to catch or kill the animal."
+      },
+      {
+        "title": "Safety and emergency response",
+        "body": "Move away without approaching the snake and keep others clear. For any suspected venomous snakebite, seek emergency transport immediately, keep the person as still as possible and remove constricting jewelry if safe. Do not cut, suck, apply ice or use an arterial tourniquet. Do not delay care to photograph or identify the snake. Venom in the eyes requires immediate irrigation with plenty of clean water and urgent medical assessment."
+      }
+    ],
+    "facts": [
+      "Samar and northern Philippine cobras are distinct species.",
+      "A hood is not a reliable universal test of venom risk.",
+      "Snakes contribute to ecological food webs."
+    ],
+    "sources": [
+      {
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12933187/",
+        "label": "Amphibians and reptiles of Samar Island Natural Park"
+      },
+      {
+        "url": "https://www.who.int/news-room/questions-and-answers/item/snakebite-envenoming",
+        "label": "WHO · Snakebite envenoming"
+      },
+      {
+        "url": "https://www.who.int/teams/control-of-neglected-tropical-diseases/snakebite-envenoming/treatment",
+        "label": "WHO · Treatment"
+      }
+    ],
+    "photo": null,
+    "related": [
+      "reticulated-python",
+      "waray-monitor"
+    ]
+  },
+  {
+    "id": "reticulated-python",
+    "title": "Reticulated python",
+    "scientific": "Malayopython reticulatus",
+    "category": "Biology",
+    "group": "Reptiles",
+    "aliases": [
+      "sawa",
+      "reticulated python",
+      "Python reticulatus"
+    ],
+    "summary": "A large nonvenomous constricting snake distributed across Southeast Asia.",
+    "classification": "Animalia · Reptilia · Squamata · Pythonidae",
+    "food": "not-for-consumption",
+    "safety": "Large snakes can cause serious injuries; never handle wild specimens.",
+    "sections": [
+      {
+        "title": "Appearance",
+        "body": "The body commonly bears a complex net-like pattern of dark outlines and pale markings. The specific pattern varies with individual and population. Size and pattern should be observed only at a safe distance."
+      },
+      {
+        "title": "Biology",
+        "body": "Pythons capture prey using muscular constriction rather than venom delivery. They are ectothermic and depend on environmental temperatures to regulate many bodily functions. The species occupies a variety of tropical habitats."
+      },
+      {
+        "title": "Encounter safety",
+        "body": "Nonvenomous does not mean harmless. Large snakes can bite and constrict; keep children and pets away. Arrange trained wildlife assistance for a snake in a building. Any bite needs appropriate medical assessment, and uncertain identification should be treated conservatively."
+      }
+    ],
+    "facts": [
+      "Reticulated refers to a net-like pattern.",
+      "Pythons lay eggs.",
+      "A snake can swallow prey wider than its head through specialized skull mobility."
+    ],
+    "sources": [
+      {
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12933187/",
+        "label": "Amphibians and reptiles of Samar Island Natural Park"
+      },
+      {
+        "url": "https://www.gbif.org/species/search",
+        "label": "GBIF · Taxonomy and occurrence records"
+      },
+      {
+        "url": "https://www.who.int/news-room/questions-and-answers/item/snakebite-envenoming",
+        "label": "WHO · Snakebite envenoming"
+      }
+    ],
+    "photo": null,
+    "related": [
+      "samar-cobra",
+      "waray-monitor"
+    ]
+  },
+  {
+    "id": "waray-monitor",
+    "title": "Waray water monitor",
+    "scientific": "Varanus samarensis",
+    "category": "Biology",
+    "group": "Reptiles",
+    "aliases": [
+      "bayawak",
+      "halo",
+      "Samar monitor lizard"
+    ],
+    "summary": "A Philippine water monitor documented in Samar and Leyte.",
+    "classification": "Animalia · Reptilia · Squamata · Varanidae",
+    "food": "not-for-consumption",
+    "safety": "Wildlife; do not corner, capture or handle.",
+    "sections": [
+      {
+        "title": "Recognition",
+        "body": "A large elongated lizard with a long muscular tail, strong limbs, claws and forked tongue. Closely related monitor species can be difficult to distinguish visually. Local names may refer to multiple species."
+      },
+      {
+        "title": "Habitat and feeding",
+        "body": "Water monitors use suitable terrestrial and aquatic habitats and may eat a wide range of animal material. Their swimming ability and scavenging behavior link land and water food webs. Samar field surveys record this species in several habitat types."
+      },
+      {
+        "title": "Observation and safety",
+        "body": "Maintain distance and secure household food and waste. If an animal enters a residence, isolate people and pets from it and contact qualified wildlife assistance. Bites and scratches can cause serious injury."
+      }
+    ],
+    "facts": [
+      "Monitor lizards use their forked tongues in chemical sensing.",
+      "The long tail assists swimming.",
+      "Waray water monitors are distinct from several other Philippine monitor species."
+    ],
+    "sources": [
+      {
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12933187/",
+        "label": "Amphibians and reptiles of Samar Island Natural Park"
+      },
+      {
+        "url": "https://www.gbif.org/species/search",
+        "label": "GBIF · Taxonomy and occurrence records"
+      }
+    ],
+    "photo": null,
+    "related": [
+      "sailfin-lizard",
+      "reticulated-python"
+    ]
+  },
+  {
+    "id": "nile-tilapia",
+    "title": "Nile tilapia",
+    "scientific": "Oreochromis niloticus",
+    "category": "Biology",
+    "group": "Fish",
+    "aliases": [
+      "tilapia",
+      "Nile tilapia"
+    ],
+    "summary": "A widely farmed freshwater cichlid originally native to parts of Africa and the Middle East.",
+    "classification": "Animalia · Actinopterygii · Cichliformes · Cichlidae",
+    "food": "food",
+    "safety": "Known food-grade fish; keep chilled and cook thoroughly.",
+    "sections": [
+      {
+        "title": "Identification",
+        "body": "A laterally compressed fish with a long dorsal fin and often patterned tail. Color, stripes and body shape vary by life stage and aquaculture strain. Farmed hybrids can be difficult to distinguish visually."
+      },
+      {
+        "title": "Reproduction and farming",
+        "body": "Nile tilapia are maternal mouthbrooders: females carry fertilized eggs and young in the mouth during early development. They tolerate a range of conditions but require suitable water quality for healthy growth. Introductions can affect native aquatic communities."
+      },
+      {
+        "title": "Food safety",
+        "body": "Purchase from reliable suppliers rather than harvesting from polluted waterways. Keep raw fish separate from cooked foods, maintain refrigeration and cook appropriately. Do not release live farmed fish into natural waters without authorization."
+      }
+    ],
+    "facts": [
+      "Mouthbrooding protects early offspring.",
+      "Tilapia is a common name for several related fish.",
+      "Aquaculture strains may differ in coloration."
+    ],
+    "sources": [
+      {
+        "url": "https://www.seafdec.org/fisheries-country-profile-philippines/",
+        "label": "SEAFDEC · Philippine fisheries profile"
+      },
+      {
+        "url": "https://www.who.int/news-room/fact-sheets/detail/food-safety",
+        "label": "WHO · Food safety"
+      },
+      {
+        "url": "https://www.gbif.org/species/search",
+        "label": "GBIF · Taxonomy and occurrence records"
+      }
+    ],
+    "photo": "Tilapia oreochromis niloticus fish.jpg",
+    "related": [
+      "milkfish",
+      "mud-crabs"
+    ]
+  },
+  {
+    "id": "mud-crabs",
+    "title": "Mud crabs",
+    "scientific": "Scylla spp.",
+    "category": "Biology",
+    "group": "Marine life",
+    "aliases": [
+      "alimango",
+      "mangrove crab"
+    ],
+    "summary": "Large swimming crabs associated with coastal wetlands and brackish habitats.",
+    "classification": "Animalia · Arthropoda · Malacostraca · Decapoda · Portunidae",
+    "food": "conditional",
+    "safety": "Food-grade crabs only; avoid unknown harvest areas and unsafe handling.",
+    "sections": [
+      {
+        "title": "Anatomy",
+        "body": "Mud crabs have a broad protective carapace, powerful claws and flattened hind legs adapted for swimming. Several Scylla species are commercially important and can be difficult to separate by casual inspection."
+      },
+      {
+        "title": "Habitat and life cycle",
+        "body": "Coastal wetlands, tidal channels and estuaries provide feeding and shelter. Crabs undergo a series of molts as they grow, and their larvae develop through distinct aquatic stages. Sustainable fisheries depend on suitable habitat and reproductive populations."
+      },
+      {
+        "title": "Food and safety",
+        "body": "Use responsibly sourced food-grade crabs. Follow local shellfish and seafood advisories, maintain cold storage and cook appropriately. Powerful claws can injure hands; do not attempt to capture unknown crabs. Shellfish allergies are independent of cooking."
+      }
+    ],
+    "facts": [
+      "Crabs shed their exoskeleton to grow.",
+      "Mud crabs are crustaceans, not mollusks.",
+      "Their last pair of legs is adapted for swimming."
+    ],
+    "sources": [
+      {
+        "url": "https://www.seafdec.org/fisheries-country-profile-philippines/",
+        "label": "SEAFDEC · Philippine fisheries profile"
+      },
+      {
+        "url": "https://www.who.int/news-room/fact-sheets/detail/food-safety",
+        "label": "WHO · Food safety"
+      },
+      {
+        "url": "https://www.gbif.org/species/search",
+        "label": "GBIF · Taxonomy and occurrence records"
+      }
+    ],
+    "photo": null,
+    "related": [
+      "mangroves",
+      "giant-clam"
+    ]
+  },
+  {
+    "id": "giant-clam",
+    "title": "True giant clam",
+    "scientific": "Tridacna gigas",
+    "category": "Biology",
+    "group": "Marine life",
+    "aliases": [
+      "taklobo",
+      "giant clam"
+    ],
+    "summary": "A large reef-associated bivalve that lives with photosynthetic symbionts.",
+    "classification": "Animalia · Mollusca · Bivalvia · Cardiidae",
+    "food": "not-for-consumption",
+    "safety": "Conservation-sensitive wildlife; never collect live clams or shells without lawful authorization.",
+    "sections": [
+      {
+        "title": "Structure",
+        "body": "Two large hinged shell valves protect soft tissues. The exposed mantle can contain brightly colored patterns, but color does not reliably identify every giant clam species. The clam obtains nutrients through both filter feeding and its symbiotic association with algae."
+      },
+      {
+        "title": "Reef ecology",
+        "body": "Giant clams occupy suitable shallow tropical marine habitats with adequate light. Their photosynthetic partners benefit from light reaching the mantle. Reef disturbance, sedimentation and harvest threaten populations."
+      },
+      {
+        "title": "Conservation",
+        "body": "Observe without touching, forcing the shell or standing on the reef. Clam shells and meat have historically been harvested, contributing to conservation concerns. Do not treat this article as permission to collect or consume wildlife."
+      }
+    ],
+    "facts": [
+      "Giant clams are among the largest living bivalves.",
+      "They contain photosynthetic symbionts.",
+      "Bivalves have two shell valves."
+    ],
+    "sources": [
+      {
+        "url": "https://cd2-www.fisheries.noaa.gov/species/true-giant-clam/overview",
+        "label": "NOAA Fisheries · True giant clam"
+      },
+      {
+        "url": "https://www.gbif.org/species/search",
+        "label": "GBIF · Taxonomy and occurrence records"
+      }
+    ],
+    "photo": "Tridacna gigas.jpg",
+    "related": [
+      "coral-reefs",
+      "mud-crabs"
+    ]
+  },
+  {
+    "id": "coral-reefs",
+    "title": "Reef-building corals",
+    "scientific": "Scleractinia",
+    "category": "Biology",
+    "group": "Marine life",
+    "aliases": [
+      "coral",
+      "coral reef",
+      "bahura"
+    ],
+    "summary": "Colonial and solitary marine animals that can build calcium-carbonate skeletons.",
+    "classification": "Animalia · Cnidaria · Anthozoa · Scleractinia",
+    "food": "not-applicable",
+    "safety": "Avoid touching, standing on or collecting corals.",
+    "sections": [
+      {
+        "title": "Animal, not rock",
+        "body": "Coral polyps are animals with tentacles around a mouth. Many reef-building corals secrete calcium carbonate, and repeated growth contributes to reef structure. Numerous species contain photosynthetic symbiotic organisms that supply some of their energy."
+      },
+      {
+        "title": "Reef ecosystems",
+        "body": "Reefs provide complex habitats for fish, mollusks and crustaceans. Light, water quality, temperature and carbonate chemistry affect coral growth. Reef-building processes occur over generations and interact with erosion and sediment movement."
+      },
+      {
+        "title": "Bleaching and protection",
+        "body": "Heat stress and other disturbances can disrupt the coral-symbiont relationship, producing bleaching. A bleached coral is not necessarily dead but is stressed. Avoid contact, anchor damage and pollution; follow local marine protected-area rules."
+      }
+    ],
+    "facts": [
+      "Coral polyps are relatives of sea anemones.",
+      "A reef can contain skeletons accumulated over many generations.",
+      "Bleaching refers to a change in the living coral's pigmentation and symbionts."
+    ],
+    "sources": [
+      {
+        "url": "https://oceanservice.noaa.gov/facts/coral.html",
+        "label": "NOAA · Corals"
+      },
+      {
+        "url": "https://oceanservice.noaa.gov/facts/coral_bleach.html",
+        "label": "NOAA · Coral bleaching"
+      }
+    ],
+    "photo": null,
+    "related": [
+      "giant-clam",
+      "whale-shark",
+      "mangroves"
+    ]
+  },
+  {
+    "id": "sea-cucumbers",
+    "title": "Sea cucumbers",
+    "scientific": "Holothuroidea",
+    "category": "Biology",
+    "group": "Marine life",
+    "aliases": [
+      "balat",
+      "sea cucumber"
+    ],
+    "summary": "Marine echinoderms with elongated bodies and important sediment-processing roles.",
+    "classification": "Animalia · Echinodermata · Holothuroidea",
+    "food": "conditional",
+    "safety": "Some are food species, but unknown animals and unauthorized collection are unsafe.",
+    "sections": [
+      {
+        "title": "Anatomy",
+        "body": "Sea cucumbers have soft elongated bodies with modified tube feet and feeding tentacles. They are echinoderms, related to sea stars and sea urchins. Different species vary greatly in form, color and feeding behavior."
+      },
+      {
+        "title": "Ecology",
+        "body": "Many ingest sediment or suspended organic particles, helping redistribute nutrients. Their activity can influence seabed conditions. Species differ in habitat, from shallow tropical reefs to the deep sea."
+      },
+      {
+        "title": "Food use and conservation",
+        "body": "Certain species enter regulated seafood markets after specialized processing. Others are unsuitable or conservation-sensitive. Never handle unidentified specimens or rely on a general category to establish edibility. Follow applicable harvest rules and food-safety advisories."
+      }
+    ],
+    "facts": [
+      "Sea cucumbers are relatives of sea stars.",
+      "Some species process sediment as they feed.",
+      "They are animals, not marine vegetables."
+    ],
+    "sources": [
+      {
+        "url": "https://www.seafdec.org/fisheries-country-profile-philippines/",
+        "label": "SEAFDEC · Philippine fisheries profile"
+      },
+      {
+        "url": "https://openstax.org/details/books/biology-2e",
+        "label": "OpenStax · Biology 2e"
+      },
+      {
+        "url": "https://www.gbif.org/species/search",
+        "label": "GBIF · Taxonomy and occurrence records"
+      }
+    ],
+    "photo": null,
+    "related": [
+      "coral-reefs",
+      "giant-clam"
+    ]
+  },
+  {
+    "id": "guava",
+    "title": "Guava",
+    "scientific": "Psidium guajava",
+    "category": "Biology",
+    "group": "Plants",
+    "aliases": [
+      "bayabas",
+      "guava"
+    ],
+    "summary": "A tropical fruit tree also recognized in Philippine traditional medicinal-plant references.",
+    "classification": "Plantae · Myrtales · Myrtaceae",
+    "food": "food",
+    "safety": "Food use: known cultivated ripe fruit. Medicinal leaves are a separate topic.",
+    "sections": [
+      {
+        "title": "Identification",
+        "body": "A small tree with opposite leaves, prominent veins, white flowers with many stamens and rounded or pear-shaped fruit. Flesh can be white or pink. Confirm identity using several features rather than a fruit image alone."
+      },
+      {
+        "title": "Growth and food",
+        "body": "Guava grows in many tropical and subtropical landscapes. Ripe food-grade fruit is eaten fresh or processed. Wash with safe water and discard spoiled fruit. The seeds are surrounded by edible fruit flesh."
+      },
+      {
+        "title": "Traditional medicine",
+        "body": "PITAHC lists bayabas among selected Philippine medicinal plants. Historical use and evidence for particular preparations must be distinguished from general claims of efficacy. Do not replace prescribed treatment or use an unknown concentrated leaf extract. Seek professional advice for medicinal use."
+      }
+    ],
+    "facts": [
+      "Guava is in the myrtle family.",
+      "The conspicuous stamens give its flowers a fluffy appearance.",
+      "Fruit use and medicinal use require separate safety assessments."
+    ],
+    "sources": [
+      {
+        "url": "https://pitahc.gov.ph/herbs-directory/",
+        "label": "PITAHC · Philippine directory of herbs"
+      },
+      {
+        "url": "https://powo.science.kew.org/",
+        "label": "Kew · Plants of the World Online"
+      }
+    ],
+    "photo": "Psidium guajava fruits.jpg",
+    "related": [
+      "papaya",
+      "lagundi"
+    ]
+  },
+  {
+    "id": "lagundi",
+    "title": "Lagundi",
+    "scientific": "Vitex negundo",
+    "category": "Biology",
+    "group": "Plants",
+    "aliases": [
+      "five-leaved chaste tree",
+      "lagundi"
+    ],
+    "summary": "A shrub recognized in Philippine medicinal-plant resources.",
+    "classification": "Plantae · Lamiales · Lamiaceae",
+    "food": "unknown",
+    "safety": "Medicinal reference only; not a general edible plant or dosing guide.",
+    "sections": [
+      {
+        "title": "Identification",
+        "body": "Lagundi commonly has palmately compound leaves with several leaflets and small bluish or purple flowers. Related species and growing conditions can produce similar appearances. Use verified botanical material rather than gathering plants based on a photograph."
+      },
+      {
+        "title": "Traditional and clinical context",
+        "body": "PITAHC includes lagundi in its directory and discusses selected respiratory uses and evidence. Approved formulations have defined ingredients and instructions. These are not interchangeable with arbitrary homemade concentrations or unknown wild plants."
+      },
+      {
+        "title": "Precautions",
+        "body": "Do not treat serious breathing problems with herbal experiments. Seek medical assessment for respiratory distress, severe illness or persistent symptoms. People taking medicines, pregnant people and children should obtain appropriate professional advice before medicinal use."
+      }
+    ],
+    "facts": [
+      "The leaves often have five leaflets.",
+      "Lagundi is in the mint family.",
+      "A recognized medicinal plant is not automatically safe as ordinary food."
+    ],
+    "sources": [
+      {
+        "url": "https://pitahc.gov.ph/herbs-directory/",
+        "label": "PITAHC · Philippine directory of herbs"
+      },
+      {
+        "url": "https://powo.science.kew.org/",
+        "label": "Kew · Plants of the World Online"
+      }
+    ],
+    "photo": null,
+    "related": [
+      "guava",
+      "sambong"
+    ]
+  },
+  {
+    "id": "sambong",
+    "title": "Sambong",
+    "scientific": "Blumea balsamifera",
+    "category": "Biology",
+    "group": "Plants",
+    "aliases": [
+      "sambong",
+      "ngai camphor"
+    ],
+    "summary": "An aromatic herb or shrub listed in Philippine medicinal-plant references.",
+    "classification": "Plantae · Asterales · Asteraceae",
+    "food": "unknown",
+    "safety": "Medicinal reference only; do not self-prescribe for kidney or urinary conditions.",
+    "sections": [
+      {
+        "title": "Appearance",
+        "body": "The plant has aromatic foliage, often with a hairy surface, and clusters of small yellowish flower heads. As a member of the daisy family, what looks like a single flower head is composed of small florets. Several unrelated plants can be superficially similar."
+      },
+      {
+        "title": "Medicinal context",
+        "body": "The PITAHC directory discusses traditional and studied uses of sambong, including urinary-related applications. The identity, preparation and clinical context are important. Evidence for a specific product does not establish that all home preparations are equivalent."
+      },
+      {
+        "title": "Safety",
+        "body": "Do not use sambong as a substitute for diagnosis or prescribed care. Changes in fluid balance can be medically important, particularly in kidney or cardiovascular disease. Seek clinician advice before medicinal use, especially when taking other medicines."
+      }
+    ],
+    "facts": [
+      "Sambong is in the same family as daisies.",
+      "A flower head contains many smaller florets.",
+      "A strong herbal aroma does not establish safety or efficacy."
+    ],
+    "sources": [
+      {
+        "url": "https://pitahc.gov.ph/herbs-directory/",
+        "label": "PITAHC · Philippine directory of herbs"
+      },
+      {
+        "url": "https://powo.science.kew.org/",
+        "label": "Kew · Plants of the World Online"
+      }
+    ],
+    "photo": null,
+    "related": [
+      "lagundi",
+      "guava"
+    ]
+  },
+  {
+    "id": "cell-biology",
+    "title": "Cells and organelles",
+    "scientific": "Cell biology",
+    "category": "Biology",
+    "group": "Cellular biology & Genetics",
+    "aliases": [
+      "cell",
+      "nucleus",
+      "mitochondria",
+      "cell membrane"
+    ],
+    "summary": "The cell is the fundamental structural and functional unit of living organisms.",
+    "classification": "Biology · Cell structure and function",
+    "food": "not-applicable",
+    "safety": "Educational reference.",
+    "sections": [
+      {
+        "title": "Basic structure",
+        "body": "Cells have a membrane separating their internal environment from the surroundings, genetic material and molecular machinery that supports metabolism. Bacteria and archaea lack a membrane-bound nucleus; eukaryotic cells generally possess one and have specialized compartments."
+      },
+      {
+        "title": "Organelles and functions",
+        "body": "In many eukaryotic cells, mitochondria participate in cellular energy metabolism, ribosomes assemble proteins and the endoplasmic reticulum and Golgi apparatus contribute to processing and transport. Plant cells often have chloroplasts, a large central vacuole and a cell wall."
+      },
+      {
+        "title": "A useful analogy",
+        "body": "Think of a cell as a small coordinated factory: instructions, energy conversion, transport and boundaries must work together. Unlike a factory, cells maintain and reproduce their own complex molecular machinery. Different tissues contain cells specialized for different jobs."
+      }
+    ],
+    "facts": [
+      "Mature human red blood cells lack a nucleus.",
+      "Ribosomes are found in both prokaryotic and eukaryotic cells.",
+      "Mitochondria have their own genetic material."
+    ],
+    "sources": [
+      {
+        "url": "https://openstax.org/details/books/biology-2e",
+        "label": "OpenStax · Biology 2e"
+      }
+    ],
+    "photo": null,
+    "related": [
+      "dna",
+      "bacteria",
+      "photosynthesis"
+    ]
+  },
+  {
+    "id": "dna",
+    "title": "DNA and genes",
+    "scientific": "Deoxyribonucleic acid",
+    "category": "Biology",
+    "group": "Cellular biology & Genetics",
+    "aliases": [
+      "DNA",
+      "gene",
+      "chromosome",
+      "genome"
+    ],
+    "summary": "A molecule that stores hereditary information in cellular organisms.",
+    "classification": "Biology · Molecular genetics",
+    "food": "not-applicable",
+    "safety": "Educational reference, not genetic diagnosis.",
+    "sections": [
+      {
+        "title": "Structure",
+        "body": "DNA consists of nucleotide units containing a sugar, phosphate and a base. The familiar double helix has two complementary strands: adenine pairs with thymine, and guanine with cytosine. The order of bases carries information."
+      },
+      {
+        "title": "Genes and chromosomes",
+        "body": "Genes are DNA regions contributing to functional products, including proteins or functional RNAs. Chromosomes organize long DNA molecules with associated proteins. A genome is the full genetic material of an organism or cell in a defined context."
+      },
+      {
+        "title": "Expression and inheritance",
+        "body": "Information can be transcribed into RNA and, for protein-coding genes, translated into amino-acid sequences. Gene expression depends on regulation, cell type and environment. Most traits reflect complex interactions rather than a single deterministic gene."
+      }
+    ],
+    "facts": [
+      "DNA bases are usually abbreviated A, T, G and C.",
+      "Cells of different tissues can have the same genome but express different genes.",
+      "Some viruses use RNA instead of DNA as genetic material."
+    ],
+    "sources": [
+      {
+        "url": "https://openstax.org/details/books/biology-2e",
+        "label": "OpenStax · Biology 2e"
+      },
+      {
+        "url": "https://openstax.org/books/biology-2e/pages/16-introduction",
+        "label": "OpenStax · Gene regulation"
+      }
+    ],
+    "photo": null,
+    "related": [
+      "cell-biology",
+      "natural-selection",
+      "inheritance"
+    ]
+  },
+  {
+    "id": "inheritance",
+    "title": "Genetic inheritance",
+    "scientific": "Heredity",
+    "category": "Biology",
+    "group": "Cellular biology & Genetics",
+    "aliases": [
+      "Mendel",
+      "allele",
+      "dominant",
+      "recessive"
+    ],
+    "summary": "The transmission of genetic information from one generation to another.",
+    "classification": "Biology · Classical and molecular genetics",
+    "food": "not-applicable",
+    "safety": "Simplified educational models are not medical or ancestry predictions.",
+    "sections": [
+      {
+        "title": "Alleles and chromosomes",
+        "body": "An allele is a variant of a genetic sequence. In a typical diploid organism, many nuclear genes have two inherited copies. During meiosis, chromosome sets are reduced and reshuffled, contributing to genetic variation."
+      },
+      {
+        "title": "Mendelian example",
+        "body": "For a hypothetical single gene with two alleles A and a, if two heterozygous parents Aa produce offspring, a simple Punnett square predicts genotype probabilities of one-quarter AA, one-half Aa and one-quarter aa, assuming ordinary segregation. These are probabilities per offspring, not guaranteed counts."
+      },
+      {
+        "title": "Beyond simple models",
+        "body": "Dominance describes the relationship between alleles for a specified phenotype; it does not mean an allele is superior or common. Many traits involve multiple genes, environmental conditions, incomplete dominance or other inheritance patterns. Human health decisions require appropriate clinical interpretation."
+      }
+    ],
+    "facts": [
+      "A recessive allele can be common in a population.",
+      "Siblings can inherit different combinations of parental alleles.",
+      "Not every trait follows a simple dominant-recessive pattern."
+    ],
+    "sources": [
+      {
+        "url": "https://openstax.org/details/books/biology-2e",
+        "label": "OpenStax · Biology 2e"
+      }
+    ],
+    "photo": null,
+    "related": [
+      "dna",
+      "natural-selection"
+    ]
+  },
+  {
+    "id": "natural-selection",
+    "title": "Evolution and natural selection",
+    "scientific": "Evolutionary biology",
+    "category": "Biology",
+    "group": "Cellular biology & Genetics",
+    "aliases": [
+      "evolution",
+      "adaptation",
+      "Darwin",
+      "selection"
+    ],
+    "summary": "Changes in inherited characteristics of populations across generations.",
+    "classification": "Biology · Evolution · Population genetics",
+    "food": "not-applicable",
+    "safety": "Educational reference.",
+    "sections": [
+      {
+        "title": "Mechanisms",
+        "body": "Evolution involves changes in genetic variation across generations. Mutation introduces variation, gene flow transfers variants between populations, drift changes frequencies through chance, and natural selection can favor inherited traits associated with reproductive success in a given environment."
+      },
+      {
+        "title": "Selection example",
+        "body": "Imagine insects with different inherited color patterns in a habitat where predators see one pattern more easily. If individuals with the less visible pattern leave more offspring, that pattern may become more common over generations. Individuals do not consciously change their genes to match the environment."
+      },
+      {
+        "title": "Evidence and limitations",
+        "body": "Fossils, comparative anatomy, geographic distributions and genetic comparisons provide evidence for evolutionary relationships. Selection has no foresight, and adaptations involve tradeoffs. Evolution does not proceed toward a predetermined perfect organism."
+      }
+    ],
+    "facts": [
+      "Evolution acts on populations over generations.",
+      "Genetic drift can change populations even without a selective advantage.",
+      "All living birds belong within the dinosaur evolutionary lineage."
+    ],
+    "sources": [
+      {
+        "url": "https://openstax.org/books/biology-2e/pages/18-1-understanding-evolution",
+        "label": "OpenStax · Understanding evolution"
+      },
+      {
+        "url": "https://openstax.org/details/books/biology-2e",
+        "label": "OpenStax · Biology 2e"
+      }
+    ],
+    "photo": null,
+    "related": [
+      "inheritance",
+      "taxonomy",
+      "dinosaurs"
+    ]
+  },
+  {
+    "id": "human-heart",
+    "title": "Human heart and circulation",
+    "scientific": "Cardiovascular system",
+    "category": "Biology",
+    "group": "Human anatomy",
+    "aliases": [
+      "heart",
+      "blood",
+      "artery",
+      "vein",
+      "circulation"
+    ],
+    "summary": "A muscular pump and vessel network that transport blood throughout the body.",
+    "classification": "Human anatomy · Cardiovascular physiology",
+    "food": "not-applicable",
+    "safety": "Educational anatomy, not a diagnostic guide.",
+    "sections": [
+      {
+        "title": "Four chambers",
+        "body": "The heart has two atria that receive blood and two ventricles that pump it. Valves help maintain one-way flow. The right side pumps blood toward the lungs; the left side pumps oxygenated blood toward the body."
+      },
+      {
+        "title": "Blood flow",
+        "body": "Blood from body tissues returns through veins to the right atrium, passes to the right ventricle and travels to the lungs. It returns through pulmonary veins to the left atrium, enters the left ventricle and is pumped through the aorta. Capillaries allow exchange of substances with tissues."
+      },
+      {
+        "title": "Electrical control and health",
+        "body": "Specialized cardiac cells generate and conduct electrical impulses that coordinate contraction. The heart's own muscle receives blood through coronary vessels. Severe chest discomfort, sudden breathing difficulty or collapse requires urgent medical assessment; do not use an anatomy article to rule out serious disease."
+      }
+    ],
+    "facts": [
+      "Arteries carry blood away from the heart, not always oxygenated blood.",
+      "The heart has its own electrical conduction system.",
+      "Heart valves help prevent backward flow."
+    ],
+    "sources": [
+      {
+        "url": "https://openstax.org/details/books/anatomy-and-physiology-2e",
+        "label": "OpenStax · Anatomy and Physiology 2e"
+      },
+      {
+        "url": "https://openstax.org/books/biology-2e/pages/40-1-overview-of-the-circulatory-system",
+        "label": "OpenStax · Circulation"
+      }
+    ],
+    "photo": null,
+    "related": [
+      "human-lungs",
+      "human-kidneys"
+    ]
+  },
+  {
+    "id": "human-lungs",
+    "title": "Human lungs and breathing",
+    "scientific": "Respiratory system",
+    "category": "Biology",
+    "group": "Human anatomy",
+    "aliases": [
+      "lungs",
+      "alveoli",
+      "diaphragm",
+      "breathing"
+    ],
+    "summary": "Organs that exchange oxygen and carbon dioxide between air and blood.",
+    "classification": "Human anatomy · Respiratory physiology",
+    "food": "not-applicable",
+    "safety": "Educational anatomy, not a diagnostic guide.",
+    "sections": [
+      {
+        "title": "Air pathway",
+        "body": "Air enters through the nose or mouth, passes the upper airway and trachea, and travels through branching bronchi and bronchioles toward microscopic air sacs called alveoli. The airway helps condition incoming air."
+      },
+      {
+        "title": "Mechanics and gas exchange",
+        "body": "During ordinary inhalation the diaphragm contracts and moves downward, expanding the chest cavity. The resulting pressure change draws air inward. Thin alveolar surfaces and nearby capillaries allow oxygen and carbon dioxide to diffuse along concentration gradients."
+      },
+      {
+        "title": "Control and protection",
+        "body": "Breathing is regulated by neural systems responsive to chemical and physical signals. Coughing and mucus clearance help protect the airway. Severe breathlessness, blue or gray lips, or altered consciousness requires emergency help, irrespective of presumed cause."
+      }
+    ],
+    "facts": [
+      "The diaphragm is a major breathing muscle.",
+      "Alveoli create a large exchange surface.",
+      "The right and left lungs have different numbers of lobes."
+    ],
+    "sources": [
+      {
+        "url": "https://openstax.org/details/books/anatomy-and-physiology-2e",
+        "label": "OpenStax · Anatomy and Physiology 2e"
+      }
+    ],
+    "photo": null,
+    "related": [
+      "human-heart",
+      "cell-biology"
+    ]
+  },
+  {
+    "id": "human-kidneys",
+    "title": "Human kidneys and urinary system",
+    "scientific": "Renal physiology",
+    "category": "Biology",
+    "group": "Human anatomy",
+    "aliases": [
+      "kidney",
+      "nephron",
+      "urine",
+      "glomerulus"
+    ],
+    "summary": "Organs that regulate body fluids, remove waste and contribute to hormonal regulation.",
+    "classification": "Human anatomy · Urinary physiology",
+    "food": "not-applicable",
+    "safety": "Educational anatomy; urine appearance alone cannot establish kidney function.",
+    "sections": [
+      {
+        "title": "Anatomy",
+        "body": "The two kidneys normally lie toward the back of the abdomen. Each contains microscopic functional units called nephrons. Urine flows through collecting structures into the ureters, then to the bladder and out through the urethra."
+      },
+      {
+        "title": "How nephrons work",
+        "body": "Blood filtration begins at the glomerulus. The resulting fluid enters tubules where many substances and water are selectively returned to the blood, while others are secreted into the fluid. The final urine composition reflects coordinated regulation rather than simple filtering like a household sieve."
+      },
+      {
+        "title": "Regulation and assessment",
+        "body": "Kidneys help regulate electrolytes, acid-base balance, blood pressure and production of red blood cells through hormonal pathways. Kidney function cannot be reliably inferred from urine volume or appearance alone. Clinical evaluation may include blood pressure, blood tests and urine tests. Seek urgent care for severe symptoms."
+      }
+    ],
+    "facts": [
+      "The glomerulus is a network of capillaries.",
+      "Most filtered water is returned to the body.",
+      "Kidneys also participate in hormone regulation."
+    ],
+    "sources": [
+      {
+        "url": "https://openstax.org/details/books/anatomy-and-physiology-2e",
+        "label": "OpenStax · Anatomy and Physiology 2e"
+      },
+      {
+        "url": "https://www.niddk.nih.gov/health-information/kidney-disease/kidneys-how-they-work",
+        "label": "NIDDK · Your kidneys and how they work"
+      }
+    ],
+    "photo": null,
+    "related": [
+      "human-heart",
+      "cell-biology"
+    ]
+  },
+  {
+    "id": "human-nervous-system",
+    "title": "Human nervous system",
+    "scientific": "Neurophysiology",
+    "category": "Biology",
+    "group": "Human anatomy",
+    "aliases": [
+      "brain",
+      "spinal cord",
+      "neuron",
+      "nerves"
+    ],
+    "summary": "A communication system that processes information and coordinates body functions.",
+    "classification": "Human anatomy · Neural physiology",
+    "food": "not-applicable",
+    "safety": "Educational anatomy, not a neurological diagnosis.",
+    "sections": [
+      {
+        "title": "Organization",
+        "body": "The central nervous system includes the brain and spinal cord. Peripheral nerves connect it to the rest of the body. Sensory pathways carry information inward, while motor pathways help control muscles and other effectors."
+      },
+      {
+        "title": "Neurons and supporting cells",
+        "body": "Neurons use electrical changes across their membranes and chemical or electrical communication at synapses. Supporting cells called glia contribute to insulation, metabolic support, defense and regulation. Networks rather than individual cells alone produce complex functions."
+      },
+      {
+        "title": "Reflexes and autonomic functions",
+        "body": "Some protective reflexes can be organized through spinal circuits before conscious interpretation. Autonomic pathways regulate functions including heart rate and digestion. Sudden weakness, speech difficulty, seizures or loss of consciousness can be emergencies requiring professional care."
+      }
+    ],
+    "facts": [
+      "The brain and spinal cord form the central nervous system.",
+      "Many axons are insulated by myelin.",
+      "A reflex need not wait for conscious decision-making."
+    ],
+    "sources": [
+      {
+        "url": "https://openstax.org/details/books/anatomy-and-physiology-2e",
+        "label": "OpenStax · Anatomy and Physiology 2e"
+      }
+    ],
+    "photo": null,
+    "related": [
+      "human-heart",
+      "cell-biology"
+    ]
+  },
+  {
+    "id": "dinosaurs",
+    "title": "Dinosaurs and their living descendants",
+    "scientific": "Dinosauria",
+    "category": "Biology",
+    "group": "Prehistoric life",
+    "aliases": [
+      "dinosaur",
+      "Mesozoic",
+      "prehistoric animals"
+    ],
+    "summary": "A diverse evolutionary group that includes extinct non-avian dinosaurs and living birds.",
+    "classification": "Animalia · Chordata · Reptilia · Dinosauria",
+    "food": "not-applicable",
+    "safety": "Fossil interpretation and natural history.",
+    "sections": [
+      {
+        "title": "Time and diversity",
+        "body": "Dinosaurs arose during the Triassic and diversified through the Jurassic and Cretaceous periods. They included small feathered animals, large predators, armored herbivores and enormous long-necked forms. Species from different periods did not necessarily live together."
+      },
+      {
+        "title": "Extinction and survival",
+        "body": "The end-Cretaceous mass extinction about 66 million years ago eliminated non-avian dinosaurs along with many other organisms. Birds survived and represent the living dinosaur lineage. Flying pterosaurs and marine reptiles such as mosasaurs were not dinosaurs."
+      },
+      {
+        "title": "What fossils reveal",
+        "body": "Bones, footprints, eggs, skin impressions and other fossils provide evidence about anatomy and behavior. Scientists compare specimens and geological context; reconstructions of soft tissues and colors vary in certainty. Fossil collecting may be regulated, so report finds through appropriate channels."
+      }
+    ],
+    "facts": [
+      "Birds are living dinosaurs.",
+      "Dinosaurs existed for well over 100 million years before the end-Cretaceous extinction.",
+      "Pterosaurs were flying reptiles, not dinosaurs."
+    ],
+    "sources": [
+      {
+        "url": "https://www.nhm.ac.uk/our-science/services/collections/palaeontology/dinosaurs.html",
+        "label": "Natural History Museum · Dinosaur collection"
+      },
+      {
+        "url": "https://www.nhm.ac.uk/discover/the-jurassic-period.html",
+        "label": "Natural History Museum · Jurassic period"
+      }
+    ],
+    "photo": null,
+    "related": [
+      "tyrannosaurus",
+      "triceratops",
+      "natural-selection"
+    ]
+  },
+  {
+    "id": "tyrannosaurus",
+    "title": "Tyrannosaurus rex",
+    "scientific": "Tyrannosaurus rex",
+    "category": "Biology",
+    "group": "Prehistoric life",
+    "aliases": [
+      "T rex",
+      "T-rex",
+      "tyrannosaur"
+    ],
+    "summary": "A large predatory theropod dinosaur from the Late Cretaceous of North America.",
+    "classification": "Animalia · Dinosauria · Theropoda · Tyrannosauridae",
+    "food": "not-applicable",
+    "safety": "Extinct species; evidence-based fossil reconstruction.",
+    "sections": [
+      {
+        "title": "Body plan",
+        "body": "Tyrannosaurus had a large skull, powerful hind limbs, a balancing tail and relatively small forelimbs with two functional digits. Thick teeth and robust jaws are consistent with a powerful biting system. Fossils show differences between immature and adult animals."
+      },
+      {
+        "title": "Feeding ecology",
+        "body": "Fossil bite marks, teeth and fossilized digestive remains help reconstruct diet. It consumed other vertebrates and could process bone. Hunting and scavenging are not mutually exclusive strategies in living or extinct predators."
+      },
+      {
+        "title": "Geological setting",
+        "body": "T. rex lived near the end of the Cretaceous in western North America, alongside other dinosaurs including Triceratops. It did not live with every famous dinosaur: Stegosaurus lived much earlier. Exact behavior and many details of soft tissue remain uncertain."
+      }
+    ],
+    "facts": [
+      "Some fossilized dung contains fragments of bone.",
+      "T. rex and Triceratops lived in overlapping time and geographic ranges.",
+      "Its name means tyrant lizard king."
+    ],
+    "sources": [
+      {
+        "url": "https://www.nhm.ac.uk/discover/dino-directory/tyrannosaurus.html",
+        "label": "Natural History Museum · Tyrannosaurus"
+      },
+      {
+        "url": "https://www.nhm.ac.uk/our-science/services/collections/palaeontology/dinosaurs.html",
+        "label": "Natural History Museum · Dinosaur collection"
+      }
+    ],
+    "photo": "Tyrannosaurus rex from above.jpg",
+    "related": [
+      "triceratops",
+      "dinosaurs"
+    ]
+  },
+  {
+    "id": "triceratops",
+    "title": "Triceratops",
+    "scientific": "Triceratops spp.",
+    "category": "Biology",
+    "group": "Prehistoric life",
+    "aliases": [
+      "three horned dinosaur",
+      "ceratopsian"
+    ],
+    "summary": "A large horned herbivorous dinosaur from the Late Cretaceous of North America.",
+    "classification": "Animalia · Dinosauria · Ornithischia · Ceratopsidae",
+    "food": "not-applicable",
+    "safety": "Extinct genus; evidence-based fossil reconstruction.",
+    "sections": [
+      {
+        "title": "Anatomy",
+        "body": "Triceratops had a large skull with two prominent brow horns, a shorter nasal horn, a bony frill and a beak. Its teeth formed dental batteries adapted for processing vegetation. Individual skull shape changed with growth."
+      },
+      {
+        "title": "Ecology and behavior",
+        "body": "This four-legged herbivore lived in environments shared with other Late Cretaceous animals. Horns and frill may have served multiple functions including display and defense. Fossils constrain possible behavior but do not reveal every detail."
+      },
+      {
+        "title": "Fossil evidence",
+        "body": "Bones with signs of injury and bite marks provide evidence of interactions, including with tyrannosaurs. Paleontologists compare multiple specimens to distinguish growth stages, individual variation and species. Illustrations should distinguish fossil evidence from artistic reconstruction."
+      }
+    ],
+    "facts": [
+      "Its name refers to its three-horned face.",
+      "Triceratops used a beak and rows of teeth to process plants.",
+      "Its fossils have preserved evidence of interactions with tyrannosaurs."
+    ],
+    "sources": [
+      {
+        "url": "https://www.nhm.ac.uk/discover/dino-directory/triceratops.html",
+        "label": "Natural History Museum · Triceratops"
+      },
+      {
+        "url": "https://www.nhm.ac.uk/our-science/services/collections/palaeontology/dinosaurs.html",
+        "label": "Natural History Museum · Dinosaur collection"
+      }
+    ],
+    "photo": null,
+    "related": [
+      "tyrannosaurus",
+      "dinosaurs"
+    ]
   }
 ];
 export const entryPath=(id:string)=>'#/encyclopedia/'+id;
