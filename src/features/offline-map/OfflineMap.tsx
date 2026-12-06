@@ -1,6 +1,6 @@
 import {useCallback,useEffect,useMemo,useRef,useState} from 'react';
 import type {KeyboardEvent,PointerEvent} from 'react';
-import {Download, Globe2, LocateFixed, Minus, Plus, Search, X} from 'lucide-react';
+import {Crosshair, Search, X} from 'lucide-react';
 import world from './data/world-outline.json';
 import manila from './data/manila-streets.json';
 import cebu from './data/cebu-streets.json';
@@ -22,6 +22,7 @@ type Area='world'|'philippines'|keyof typeof pilots;
 type Target={at:Point;name:string;detail:string};
 const initial:View={x:-184,y:-86,w:368,h:178};
 const philippinesView:View={x:115.8,y:-21.5,w:13.4,h:17.1};
+const isPhilippines=([x,y]:Point)=>x>=116&&x<=127&&y>=-22&&y<=-4;
 const philippinesTarget:Target={at:[122.3,-12.35],name:'Philippines',detail:'Focus area · Southeast Asia'};
 type LandData=Omit<typeof world,'land'>&{land:Land[]};
 const emptyCities:City[]=[];
@@ -35,12 +36,12 @@ function extent(p:Pilot):View{
 }
 function center(v:View):Point{return [v.x+v.w/2,v.y+v.h/2]}
 const clamp=(n:number,lo:number,hi:number)=>Math.max(lo,Math.min(hi,n));
-function limit(v:View,home:View):View{
+function limit(v:View, _home:View):View{
  const [x,y]=center(v);
- return {...v,x:clamp(x,home.x-home.w*.12,home.x+home.w*1.12)-v.w/2,y:clamp(y,home.y-home.h*.12,home.y+home.h*1.12)-v.h/2};
+ return {...v,x:clamp(x,-180,180)-v.w/2,y:clamp(y,-85,85)-v.h/2};
 }
 function zoomed(v:View,home:View,ratio:number,p:Point=center(v)):View{
- const min=home===initial?.8:home===philippinesView?.009:home.w*.16;
+ const min=isPhilippines(center(v))?.009:.8;
  const newWidth=clamp(v.w*ratio,min,home.w*1.15), scale=newWidth/v.w;
  return limit({x:p[0]+(v.x-p[0])*scale,y:p[1]+(v.y-p[1])*scale,w:newWidth,h:v.h*scale},home);
 }
@@ -70,13 +71,26 @@ export function OfflineMap(){
  const [medium,setMedium]=useState<LandData>();
  const [cityLoading,setCityLoading]=useState(true);
  const [searchOpen,setSearchOpen]=useState(false);
+ const [aspect,setAspect]=useState(initial.w/initial.h);
+ const [option,setOption]=useState(-1);
  const [target,setTarget]=useState<Target>(philippinesTarget);
  const [selected,setSelected]=useState<number>();
  const svg=useRef<SVGSVGElement>(null);
  const pointers=useRef(new Map<number,Point>());
  const tap=useRef<{id:number;p:Point}|null>(null);
  const gesture=useRef<{view:View;mid:Point;distance:number}|null>(null);
+ const frame=useRef(0);
+ const tapTime=useRef<{at:Point;time:number}>();
  const viewRef=useRef(view);viewRef.current=view;
+ const stop=useCallback(()=>{if(frame.current)cancelAnimationFrame(frame.current);frame.current=0},[]);
+ useEffect(()=>stop,[stop]);
+ useEffect(()=>{if(option>=0)document.getElementById('offline-map-match-'+option)?.scrollIntoView({block:'nearest'});},[option]);
+ useEffect(()=>{
+  const el=svg.current;if(!el)return;
+  const ro=new ResizeObserver(([entry])=>{const {width,height}=entry.contentRect;if(width>0&&height>0)setAspect(width/height)});
+  ro.observe(el);return()=>ro.disconnect();
+ },[]);
+ useEffect(()=>{setView(v=>{const [x,y]=center(v),h=v.w/aspect;return {...v,x:x-v.w/2,y:y-h/2,h}})},[aspect]);
  useEffect(()=>{
   let active=true;
   const timer=window.setTimeout(()=>{
@@ -87,19 +101,19 @@ export function OfflineMap(){
   },50);
   return()=>{active=false;window.clearTimeout(timer)};
  },[]);
- const explicit=area==='world'||area==='philippines'?undefined:pilots[area];
- const home=useMemo(()=>explicit?extent(explicit):area==='philippines'?philippinesView:initial,[area,explicit]);
+ const home=initial;
  const [cx,cy]=center(view);
- const nearby=area==='philippines'&&view.w<=.083?areas.find(([,p])=>{const [w,s,e,n]=p.bounds;return cx>=w-.002&&cx<=e+.002&&-cy>=s-.002&&-cy<=n+.002}):undefined;
- const pilot=explicit??nearby?.[1];
- const pilotKey=nearby?.[0]??area;
- const roads=useMemo(()=>formatRoads(pilot),[pilot]);
- const details=useMemo(()=>roads.named.find(r=>r.index===selected),[roads,selected]);
+ const nearby=view.w<=Math.max(.10,.075*aspect)?areas.find(([,p])=>{const [w,s,e,n]=p.bounds;return cx>=w-.002&&cx<=e+.002&&-cy>=s-.002&&-cy<=n+.002}):undefined;
+ const pilot=nearby?.[1];
+ const pilotKey=nearby?.[0];
+ const roadCatalog=useMemo(()=>areas.map(([key,p])=>[key,p,formatRoads(p)] as const),[]);
+ const roads=roadCatalog.find(([key])=>key===pilotKey)?.[2]??formatRoads();
+ const details=roads.named.find(r=>r.index===selected);
  const term=keyName(query);
- const results=term?roads.named.filter(r=>keyName(r.name).includes(term)).slice(0,4):[];
- const areaResults=searchOpen?areas.filter(([key,p])=>!term||keyName(key+' '+p.area).includes(term)):[];
+ const results=useMemo(()=>term.length>=2?roadCatalog.flatMap(([key,p,r])=>r.named.filter(row=>keyName(row.name).includes(term)).map(row=>({key,p,row}))).slice(0,6):[],[term,roadCatalog]);
+ const areaResults=searchOpen&&term?areas.filter(([key,p])=>keyName(key+' '+p.area).includes(term)):[];
  const cityResults=useMemo(()=>term.length>=2?cityList.filter(([name])=>keyName(name).includes(term))
-  .sort((a,b)=>Number(keyName(b[0])===term)-Number(keyName(a[0])===term)||Number(keyName(b[0]).startsWith(term))-Number(keyName(a[0]).startsWith(term))||a[4]-b[4]||b[5]-a[5]).slice(0,6):[],[term,cityList]);
+  .sort((a,b)=>Number(keyName(b[0])===term)-Number(keyName(a[0])===term)||Number(keyName(b[0]).startsWith(term))-Number(keyName(a[0]).startsWith(term))||Number(b[1]==='PH')-Number(a[1]==='PH')||a[4]-b[4]||b[5]-a[5]).slice(0,6):[],[term,cityList]);
  const land=useMemo(()=>{
   const dataset=view.w>48||!medium?world:medium;
   return (dataset.land as Land[]).filter(([l,t,r,b])=>l<=view.x+view.w&&r>=view.x&&t<=view.y+view.h&&b>=view.y);
@@ -110,8 +124,8 @@ export function OfflineMap(){
   const selected:City[]=[], occupied=new Set<string>();
   const gx=view.w*.14,gy=view.h*.075;
   for(const city of cityList){
-   const [name,country,x,lat,rank]=city,y=-lat;
-   if(!name||rank>threshold||(area==='philippines'&&country!=='PH')||x<view.x||x>view.x+view.w||y<view.y||y>view.y+view.h)continue;
+   const [name,,x,lat,rank]=city,y=-lat;
+   if(!name||rank>threshold||x<view.x||x>view.x+view.w||y<view.y||y>view.y+view.h)continue;
    const key=Math.floor((x-view.x)/gx)+':'+Math.floor((y-view.y)/gy);
    if(occupied.has(key))continue;occupied.add(key);selected.push(city);
    if(selected.length===38)break;
@@ -124,7 +138,7 @@ export function OfflineMap(){
   const size=view.w*.026, margin=size*.45;
   const ordered=[...roads.named].sort((a,b)=>a.kind-b.kind||b.length-a.length);
   for(const r of ordered){
-   if(r.kind>0&&view.w>home.w*.78)continue;
+   if(r.kind>0&&view.w>.062)continue;
    const [x,y]=r.at;
    const bounds={left:x-margin,right:x+r.name.length*size*.58+margin,top:y-size*1.55,bottom:y+margin};
    if(bounds.left<view.x||bounds.right>view.x+view.w||bounds.top<view.y||bounds.bottom>view.y+view.h)continue;
@@ -133,40 +147,60 @@ export function OfflineMap(){
   }
   return list.slice(0,12);
  },[roads,view,home]);
+ function fly(at:Point,width:number){
+  stop();const h=width/aspect;
+  const dst={x:at[0]-width/2,y:at[1]-h/2,w:width,h};
+  if(window.matchMedia('(prefers-reduced-motion: reduce)').matches){setView(dst);return;}
+  const from=viewRef.current,[x0,y0]=center(from), began=performance.now();
+  const distance=Math.hypot(x0-at[0],y0-at[1]);
+  const mid=Math.min(250,Math.max(from.w,width,distance*.85));
+  const mix=(a:number,b:number,t:number)=>a+(b-a)*t;
+  const tick=(now:number)=>{
+   const time=Math.min(1,(now-began)/520);const t=time*time*(3-2*time);
+   if(time===1){frame.current=0;setView(dst);return;}
+   const w=Math.exp(t<.5?mix(Math.log(from.w),Math.log(mid),t*2):mix(Math.log(mid),Math.log(width),(t-.5)*2));
+   const current={x:mix(x0,at[0],t)-w/2,y:mix(y0,at[1],t)-w/aspect/2,w,h:w/aspect};viewRef.current=current;setView(current);
+   frame.current=requestAnimationFrame(tick);
+  };
+  frame.current=requestAnimationFrame(tick);
+ }
+ function finish(next:Area,t:Target,w:number,index?:number){
+  setArea(next);setTarget(t);setSelected(index);setQuery('');setOption(-1);setSearchOpen(false);
+  svg.current?.focus({preventScroll:true});
+  fly(t.at,w);
+ }
  function choose(next:Area){
   const p=next==='world'||next==='philippines'?undefined:pilots[next];
-  const v=p?extent(p):next==='philippines'?philippinesView:initial;
-  setArea(next);setView(v);setQuery('');setSelected(undefined);setSearchOpen(false);
-  setTarget(p?{at:center(v),name:p.area,detail:'Philippine street preview'}:philippinesTarget);
+  if(p){const v=extent(p);finish(next,{at:center(v),name:p.area,detail:'Philippines · Offline streets'},Math.max(v.w,v.h*aspect));}
+  else finish(next,philippinesTarget,Math.max(philippinesView.w,philippinesView.h*aspect));
  }
  function chooseCity(c:City){
   const [name,country,x,lat]=c;
-  const next=country==='PH'?'philippines':'world';
-  const w=country==='PH'?.36:1.35,h=w*.8;
-  setArea(next);setView({x:x-w/2,y:-lat-h/2,w,h});
-  setTarget({at:[x,-lat],name,detail:placeCountry(country)});setSelected(undefined);setQuery('');setSearchOpen(false);
+  finish(country==='PH'?'philippines':'world',{at:[x,-lat],name,detail:placeCountry(country)},country==='PH'?.32:1.35);
  }
- function chooseRoad(index:number){
-  const road=roads.named.find(r=>r.index===index);if(!road)return;
-  const [x,y]=road.at;const part=pilot?extent(pilot):home;const w=part.w*.48,h=part.h*.48;
-  setView(limit({x:x-w/2,y:y-h/2,w,h},home));setSelected(index);setQuery('');setSearchOpen(false);setTarget({at:road.at,name:road.name,detail:pilot?.area??'Philippine street preview'});
- }
+ const matches=[
+  ...('philippines'.includes(term)&&term.length>=2?[{id:'PH',title:'Philippines',detail:'Country',pick:()=>choose('philippines')}]:[]),
+  ...areaResults.map(([k,p])=>({id:k,title:p.area,detail:'Offline street area',pick:()=>choose(k)})),
+  ...results.map(({key,p,row})=>({id:key+':'+row.index,title:row.name,detail:p.area+' · Street',pick:()=>finish(key,{at:row.at,name:row.name,detail:p.area+' · Philippines'},.019,row.index)})),
+  ...cityResults.map((c,i)=>({id:'city:'+i,title:c[0],detail:placeCountry(c[1]),pick:()=>chooseCity(c)}))
+ ];
  const coord=useCallback((x:number,y:number):Point|undefined=>{
   const el=svg.current;const m=el?.getScreenCTM();if(!el||!m)return undefined;
   const p=el.createSVGPoint();p.x=x;p.y=y;const q=p.matrixTransform(m.inverse());return [q.x,q.y];
  },[]);
  useEffect(()=>{
   const el=svg.current;if(!el)return;
-  const onWheel=(e:WheelEvent)=>{e.preventDefault();const p=coord(e.clientX,e.clientY);setView(v=>zoomed(v,home,e.deltaY<0?.86:1.16,p));};
+  const onWheel=(e:WheelEvent)=>{e.preventDefault();stop();const p=coord(e.clientX,e.clientY);setView(v=>zoomed(v,home,e.deltaY<0?.86:1.16,p));};
   el.addEventListener('wheel',onWheel,{passive:false});
   return()=>el.removeEventListener('wheel',onWheel);
- },[home,coord]);
+ },[home,coord,stop]);
  function resetGesture(){
   const r=[...pointers.current.values()];if(!r.length){gesture.current=null;return}
   const second=r[1]??r[0];gesture.current={view:viewRef.current,mid:[(r[0][0]+second[0])/2,(r[0][1]+second[1])/2],distance:Math.hypot(r[0][0]-second[0],r[0][1]-second[1])};
  }
  function pointerDown(e:PointerEvent<SVGSVGElement>){
   if(e.pointerType==='mouse'&&e.button!==0)return;
+  stop();setSearchOpen(false);
   const p:Point=[e.clientX,e.clientY];
   tap.current=pointers.current.size===0?{id:e.pointerId,p}:null;
   e.currentTarget.setPointerCapture(e.pointerId);pointers.current.set(e.pointerId,p);resetGesture();
@@ -182,21 +216,25 @@ export function OfflineMap(){
   const dx=((r[0][0]+b[0])/2-g.mid[0])/scale,dy=((r[0][1]+b[1])/2-g.mid[1])/scale;
   const v={...g.view,x:g.view.x-dx,y:g.view.y-dy};
   const dist=Math.hypot(r[0][0]-b[0],r[0][1]-b[1]);
-  setView(g.distance>2&&dist>2?zoomed(v,home,g.distance/dist):limit(v,home));
+  const anchor:Point=[g.view.x+(g.mid[0]-box.left)/scale,g.view.y+(g.mid[1]-box.top)/scale];
+  setView(g.distance>2&&dist>2?zoomed(v,home,g.distance/dist,anchor):limit(v,home));
  }
  function pointerEnd(e:PointerEvent<SVGSVGElement>){
   if(e.type==='pointerup'&&tap.current?.id===e.pointerId&&pointers.current.size===1){
    const at=coord(e.clientX,e.clientY);
+   if(e.pointerType!=='mouse'){const then=tapTime.current,now=performance.now();tapTime.current={at:[e.clientX,e.clientY],time:now};if(then&&now-then.time<330&&Math.hypot(then.at[0]-e.clientX,then.at[1]-e.clientY)<24){setView(v=>zoomed(v,home,.65,at));tapTime.current=undefined;}}
    if(at&&Math.abs(at[0])<=180&&Math.abs(at[1])<=90){
     const near=cities.find(([, ,lon,lat])=>Math.hypot(lon-at[0],-lat-at[1])<view.w*.023);
-    setSelected(undefined);
-    setTarget(near?{at:[near[2],-near[3]],name:near[0],detail:placeCountry(near[1])}:{at,name:'Selected point',detail:pilot?pilot.area:'Map coordinates · Not a live location'});
+    const namedRoad=showNames.find(r=>Math.hypot(r.at[0]-at[0],r.at[1]-at[1])<view.w*.021);
+    setSelected(namedRoad?.index);
+    setTarget(namedRoad?{at:namedRoad.at,name:namedRoad.name,detail:pilot?.area??'Philippines'}:near?{at:[near[2],-near[3]],name:near[0],detail:placeCountry(near[1])}:{at,name:'Selected point',detail:pilot?pilot.area:'Map coordinates'});
    }
   }
   if(tap.current?.id===e.pointerId)tap.current=null;
   pointers.current.delete(e.pointerId);resetGesture();
  }
  function onKey(e:KeyboardEvent<SVGSVGElement>){
+  stop();
   if(e.key==='+'||e.key==='='||e.key==='-'){e.preventDefault();setView(v=>zoomed(v,home,e.key==='-'?1.25:.8));return}
   const dirs:Record<string,Point>={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]};
   const d=dirs[e.key];if(d){e.preventDefault();setView(v=>limit({...v,x:v.x+v.w*d[0]*.12,y:v.y+v.h*d[1]*.12},home))}
@@ -206,27 +244,22 @@ export function OfflineMap(){
   const url=URL.createObjectURL(new Blob([JSON.stringify(data)],{type:'application/json'}));
   const a=document.createElement('a');a.href=url;a.download=(pilot?pilotKey+'-streets':'osm-land')+'-odbl.json';a.click();window.setTimeout(()=>URL.revokeObjectURL(url),500);
  }
- const [west,south,east,north]=pilot?.bounds??[0,0,0,0];
- const radius=view.w*.025;
+ const radius=Math.min(view.w*.024,view.h*.035);
  const [tx,ty]=target.at;
- function zoomControl(ratio:number){
-  setView(v=>{const [x,y]=target.at;const visible=x>=v.x&&x<=v.x+v.w&&y>=v.y&&y<=v.y+v.h;return zoomed(v,home,ratio,visible?target.at:center(v));});
- }
+ const coordinates=Math.abs(ty).toFixed(4)+'°'+(ty>0?'S':'N')+'  '+Math.abs(tx).toFixed(4)+'°'+(tx<0?'W':'E');
  return <main className="offline-map" aria-label="Offline map">
   <div className="offline-map-stage">
     <svg ref={svg} className="offline-map-canvas" viewBox={[view.x,view.y,view.w,view.h].join(' ')} aria-label={pilot?pilot.area+' offline streets':area==='world'?'World offline overview':'Philippines offline overview'} role="img" tabIndex={0}
      onPointerDown={pointerDown} onPointerMove={pointerMove} onPointerUp={pointerEnd} onPointerCancel={pointerEnd} onLostPointerCapture={pointerEnd}
-     onDoubleClick={e=>setView(v=>zoomed(v,home,.75,coord(e.clientX,e.clientY)))} onKeyDown={onKey}>
-     {!pilot&&<g data-layer={area==='world'?'world-overview':'philippines-overview'} aria-hidden="true">
+     onDoubleClick={e=>{if(!('pointerType' in e.nativeEvent)||e.nativeEvent.pointerType==='mouse')setView(v=>zoomed(v,home,.65,coord(e.clientX,e.clientY)))}} onKeyDown={onKey}>
+     <g data-layer={area==='world'?'world-overview':'philippines-overview'} aria-hidden="true">
       {land.map(([l,t,r,b,d],i)=><path key={l+':'+t+':'+r+':'+b+':'+i} d={d} fillRule="evenodd" className="offline-map-world" vectorEffect="non-scaling-stroke"/>)}
       {cities.map(([name,country,lon,lat],i)=><g key={name+country+i}>
        <circle cx={lon} cy={-lat} r={view.w*.0045} className="offline-map-city-dot"/>
        <text x={lon+view.w*.008} y={-lat-view.w*.009} fontSize={view.w*.024} className="offline-map-city-label">{name}</text>
       </g>)}
-      {area==='philippines'&&areas.map(([key,p])=>{const [x,y]=center(extent(p));return <circle key={key} cx={x} cy={y} r={view.w*.008} className="offline-map-pilot-dot" vectorEffect="non-scaling-stroke"/>})}
-     </g>}
+     </g>
      {pilot&&<g data-layer="philippine-streets">
-      <rect x={west} y={-north} width={east-west} height={north-south} className="offline-map-coverage" vectorEffect="non-scaling-stroke"/>
       {[3,2,1,0].map(k=><path key={k} d={roads.layers[k]} className={'offline-map-road road-'+k} vectorEffect="non-scaling-stroke"/>)}
       {details&&<path d={details.d} className="offline-map-highlight" vectorEffect="non-scaling-stroke"/>}
       {showNames.map(r=><text key={r.index} x={r.at[0]} y={r.at[1]-view.w*.008} fontSize={view.w*.026} className="offline-map-street-label">{r.name}</text>)}
@@ -238,27 +271,22 @@ export function OfflineMap(){
       <circle r={radius*.15} className="reticle-dot"/>
      </g>
     </svg>
-    <div className="offline-map-tools" role="group" aria-label="Map controls">
-      <button type="button" aria-label="World view" title="World view" aria-pressed={area==='world'} onClick={()=>choose('world')}><Globe2 size={20}/></button>
-      <button type="button" aria-label="Focus Philippines" title="Focus Philippines" aria-pressed={area==='philippines'} onClick={()=>choose('philippines')}><LocateFixed size={20}/></button>
-      <button type="button" aria-label={searchOpen?'Close map search':'Search map'} title={searchOpen?'Close map search':'Search map'} aria-expanded={searchOpen} onClick={()=>{setSearchOpen(v=>!v);setQuery('')}}>{searchOpen?<X size={20}/>:<Search size={20}/>}</button>
-    </div>
-    <div className="offline-map-controls" role="group" aria-label="Zoom controls">
-     <button type="button" aria-label="Zoom in" onClick={()=>zoomControl(.7)}><Plus size={21}/></button>
-     <button type="button" aria-label="Zoom out" onClick={()=>setView(v=>zoomed(v,home,1.42))}><Minus size={21}/></button>
-    </div>
-    {searchOpen&&<div className="offline-map-find">
-     <label><Search size={15} aria-hidden="true"/><input autoFocus value={query} onChange={e=>setQuery(e.target.value)} aria-label="Find a city or mapped street" placeholder="Find a city or street" onKeyDown={e=>{if(e.key==='Escape'){setSearchOpen(false);setQuery('')}}}/></label>
-     <div className="offline-map-results">
-      {areaResults.map(([key,p])=><button key={key} type="button" onClick={()=>choose(key)}>{p.area}<small>Street preview</small></button>)}
-      {results.map(r=><button key={r.index} type="button" onClick={()=>chooseRoad(r.index)}>{r.name}<small>Mapped street</small></button>)}
-      {cityResults.map((c,i)=><button key={c[0]+c[1]+i} type="button" onClick={()=>chooseCity(c)}>{c[0]}<small>{placeCountry(c[1])}</small></button>)}
-      {term&&!areaResults.length&&!results.length&&!cityResults.length&&<p>{cityLoading?'Loading offline cities…':'No matching city or loaded street.'}</p>}
+    <form className="offline-map-find" role="search" onSubmit={e=>{e.preventDefault();matches[option<0?0:option]?.pick();}}>
+     <div className="offline-map-searchbar">
+      <Search size={18} aria-hidden="true"/><input value={query} onFocus={()=>setSearchOpen(true)} onChange={e=>{setQuery(e.target.value);setOption(-1);setSearchOpen(true)}} aria-label="Find a city or mapped street" placeholder="Search map" role="combobox" aria-autocomplete="list" aria-expanded={searchOpen&&term.length>=2} aria-controls="offline-map-results" aria-activedescendant={searchOpen&&option>=0&&matches[option]?'offline-map-match-'+option:undefined} onKeyDown={e=>{if(e.key==='Escape'){setSearchOpen(false);setOption(-1)}else if((e.key==='ArrowDown'||e.key==='ArrowUp')&&matches.length){e.preventDefault();setOption(v=>v<0?(e.key==='ArrowDown'?0:matches.length-1):(v+(e.key==='ArrowDown'?1:-1)+matches.length)%matches.length)}}}/>
+      {query&&<button type="button" aria-label="Clear map search" onClick={e=>{setQuery('');setOption(-1);e.currentTarget.parentElement?.querySelector('input')?.focus()}}><X size={16}/></button>}
      </div>
-    </div>}
+     <div id="offline-map-results" className="offline-map-results" role="listbox" aria-label="Map search results" hidden={!searchOpen||term.length<2}>
+      {matches.map((m,i)=><div key={m.id} id={'offline-map-match-'+i} role="option" aria-selected={i===option} onPointerDown={e=>e.preventDefault()} onClick={m.pick}><span>{m.title}</span><small>{m.detail}</small></div>)}
+      {!matches.length&&<p role="status">{cityLoading?'Loading offline places…':'No matching place in the offline map.'}</p>}
+     </div>
+    </form>
+    <aside className="offline-map-target" aria-label="Selected location" aria-live="polite">
+     <Crosshair size={18} aria-hidden="true"/><div><strong>{target.name}</strong><small>{target.detail}</small><span>{coordinates}</span></div>
+    </aside>
     <div className="offline-map-credit">
      <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap</a><a href="https://www.geonames.org/about.html">GeoNames</a>
-     <button type="button" onClick={download} aria-label="Download attributed OpenStreetMap data" title="Download map data"><Download size={14}/></button>
+     <button type="button" onClick={download}>Source data</button>
     </div>
   </div>
  </main>;
