@@ -29,9 +29,9 @@ async function run(){
  await page.goto(url,{waitUntil:'load'});
  await check('home shows unavailable chat on startup',async()=>{await page.getByRole('heading',{name:'AI Chat is in development'}).waitFor();assert.equal(new URL(page.url()).hash,'#/home');assert.equal(await page.getByRole('textbox',{name:'Message'}).isDisabled(),true);assert.equal(await page.getByRole('button',{name:'Send message'}).isDisabled(),true)});
  await check('Maps opens on the world with the Philippines selected',async()=>{
-  await page.goto(url+'/#/maps');await page.getByRole('heading',{name:'Offline map',exact:true}).waitFor();
+  await page.goto(url+'/#/maps');await page.getByRole('main',{name:'Offline map',exact:true}).waitFor();
   assert.equal(await page.locator('[data-layer=world-overview]').count(),1);
-  assert.equal(await page.getByRole('complementary',{name:'Selected map location'}).getByRole('heading',{name:'Philippines',exact:true}).count(),1);
+  assert.equal(await page.locator('.offline-map h1,.offline-map-target').count(),0);
   assert.equal(await page.locator('.offline-map-reticle').count(),1);
   assert.equal(await page.locator('[data-layer=philippine-streets]').count(),0);
   assert.equal(await page.locator('header button').count(),1);
@@ -82,26 +82,27 @@ async function run(){
   assert(photos.size>=25,'Missing bundled survival visuals');
   console.log(photos.size+' unique guide photographs decoded offline across '+links.length+' articles');
  });
- await check('Philippine map and street pilots run offline without external requests',async()=>{
+ await check('Map zooms offline to worldwide cities and Philippine streets only',async()=>{
   const external=[];const observe=req=>{if(new URL(req.url()).origin!==new URL(url).origin||/\/(tiles|geography|maps)\//.test(new URL(req.url()).pathname))external.push(req.url())};
   page.on('request',observe);
   try{
-   await go('Maps');await page.reload();await page.getByRole('heading',{name:'Offline map',exact:true}).waitFor();
+   await go('Maps');await page.reload();
    const overview=page.getByRole('img',{name:'World offline overview'});
    await overview.waitFor();
    const initial=await overview.getAttribute('viewBox');
    await page.getByRole('button',{name:'Zoom in'}).click();assert.notEqual(await overview.getAttribute('viewBox'),initial);
-   await page.getByRole('button',{name:'Reset map view'}).click();assert.equal(await overview.getAttribute('viewBox'),initial);
-   await page.getByRole('button',{name:'Philippines',exact:true}).click();
+   await page.getByRole('button',{name:'World view'}).click();assert.equal(await overview.getAttribute('viewBox'),initial);
+   const search=async(value)=>{await page.getByRole('button',{name:'Search map',exact:true}).click();await page.getByRole('textbox',{name:'Find a city or mapped street'}).fill(value);};
+   await search('Tokyo');await page.getByRole('button',{name:'Tokyo Japan',exact:true}).first().click();
+   assert(Number((await overview.getAttribute('viewBox')).split(' ')[2])<2);
+   assert.equal(await page.locator('[data-layer=philippine-streets]').count(),0);
+   await page.getByRole('button',{name:'Focus Philippines'}).click();
    await page.getByRole('img',{name:'Philippines offline overview'}).waitFor();
-   await page.getByRole('button',{name:'Tacloban',exact:true}).click();
-   await page.getByRole('textbox',{name:'Find a mapped street'}).fill('Veteranos');
-   await page.getByRole('button',{name:'Avenida Veteranos',exact:true}).click();
+   await search('Tacloban');await page.getByRole('button',{name:/Central Tacloban.*Street preview/}).click();
+   await search('Veteranos');await page.getByRole('button',{name:/Avenida Veteranos.*Mapped street/}).click();
    assert.equal(await page.locator('.offline-map-highlight').count(),1);
-   assert.equal(await page.getByRole('complementary',{name:'Selected map location'}).getByRole('heading',{name:'Avenida Veteranos',exact:true}).count(),1);
-   await page.getByRole('button',{name:'Hilongos',exact:true}).click();
-   await page.getByRole('textbox',{name:'Find a mapped street'}).fill('Rizal');
-   await page.getByRole('button',{name:'J.P. Rizal Street',exact:true}).click();
+   await search('Hilongos');await page.getByRole('button',{name:/Hilongos town center.*Street preview/}).click();
+   await search('Rizal');await page.getByRole('button',{name:/J.P. Rizal Street.*Mapped street/}).click();
    assert.equal(await page.locator('.offline-map-highlight').count(),1);
    await page.reload();await overview.waitFor();
    assert.equal(await overview.getAttribute('viewBox'),initial);

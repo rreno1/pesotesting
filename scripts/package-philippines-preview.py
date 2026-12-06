@@ -1,14 +1,7 @@
-"""Build revisioned local map data from two Natural Earth and two OSM extracts.
-
-Usage: python scripts/package-philippines-preview.py INPUT_DIR 2026-12-06
-The two OSM extract filenames and bounds are specified below. GDAL is needed
-only to refresh Natural Earth's generalized overview, never at runtime.
-"""
+"""Build revisioned local street previews from OpenStreetMap XML snapshots."""
 import argparse
 import hashlib
 import json
-import subprocess
-import tempfile
 import xml.etree.ElementTree as ET
 from pathlib import Path
 
@@ -20,35 +13,15 @@ out=Path(__file__).resolve().parent.parent/'src/features/offline-map/data'
 out.mkdir(parents=True,exist_ok=True)
 pilots=[
  ('hilongos','Hilongos town center, Leyte',[124.730,10.356,124.760,10.390]),
- ('tacloban','Central Tacloban, Leyte',[124.984,11.234,125.013,11.257])
+ ('tacloban','Central Tacloban, Leyte',[124.984,11.234,125.013,11.257]),
+ ('manila','Old Manila',[120.966,14.582,120.985,14.601]),
+ ('cebu','Central Cebu City',[123.895,10.294,123.906,10.307]),
+ ('davao','Central Davao City',[125.603,7.064,125.616,7.078])
 ]
-cities={'Laoag','Baguio','Manila','Legazpi','Puerto Princesa','Iloilo','Cebu','Tacloban','Zamboanga','Cagayan de Oro','Davao','General Santos'}
-neurl='https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/geojson/'
 def hash_file(path):
  return hashlib.sha256(path.read_bytes()).hexdigest()
 def save(path,data):
  (out/path).write_text(json.dumps(data,ensure_ascii=False,separators=(',',':'))+'\n',encoding='utf-8')
-with tempfile.TemporaryDirectory() as tmp:
- shape=Path(tmp)/'overview.geojson'
- admin=args.inputs/'ne-10m-admin0.geojson'
- place=args.inputs/'ne-10m-places.geojson'
- subprocess.run(['ogr2ogr','-f','GeoJSON',str(shape),str(admin),'-where',"ADM0_A3 = 'PHL'",'-select','ADMIN','-simplify','0.004'],check=True)
- features=json.loads(shape.read_text())['features']
- assert len(features)==1 and features[0]['properties']['ADMIN']=='Philippines'
- g=features[0]['geometry']
- polygons=[g['coordinates']] if g['type']=='Polygon' else g['coordinates']
- points=[]
- for e in json.loads(place.read_text())['features']:
-  name=e['properties'].get('name')
-  if e['properties'].get('adm0_a3')=='PHL' and name in cities:
-   lon,lat=e['geometry']['coordinates']
-   points.append([('Cebu City' if name=='Cebu' else name),round(lon,4),round(lat,4)])
- assert len(points)==len(cities)
- save('philippines-overview.json',{'version':'Natural Earth 5.1.2','license':'Public domain','url':'https://www.naturalearthdata.com/about/terms-of-use/','inputs':[
-  {'url':neurl+'ne_10m_admin_0_countries.geojson','sha256':hash_file(admin)},
-  {'url':neurl+'ne_10m_populated_places_simple.geojson','sha256':hash_file(place)}
- ],'polygons':[[[v for lon,lat in ring for v in (round(lon,4),round(lat,4))] for ring in polygon] for polygon in polygons],'cities':points})
-
 primary={'motorway','trunk','primary','secondary','tertiary','motorway_link','trunk_link','primary_link','secondary_link','tertiary_link'}
 public={'unclassified','residential','living_street','service','pedestrian','road','footway','path','cycleway','steps','track'}
 for key,title,bbox in pilots:
