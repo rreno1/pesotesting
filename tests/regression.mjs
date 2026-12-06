@@ -106,6 +106,102 @@ async function run(){
    const tokyo=await map.getAttribute('viewBox');
    await map.focus();await page.keyboard.press('ArrowLeft');
    assert.notEqual(await map.getAttribute('viewBox'),tokyo);
+   for(const [name,coordinates] of [['Atabay',/10\.37422°N\s+124\.74226°E/],['Marangog',/10\.43707°N\s+124\.82308°E/]]){
+    await input.fill(name);
+    await page.getByRole('option',{name:new RegExp('^'+name+' Barangay · Hilongos, Leyte
+   await page.getByRole('option',{name:/Avenida Veteranos.*Tacloban/}).click();
+   await page.locator('.offline-map-highlight').waitFor();
+   await card.getByText('Avenida Veteranos',{exact:true}).waitFor();
+   await input.fill('Hilongos');
+   await input.press('ArrowDown');await input.press('Enter');
+   await card.getByText('Hilongos town center, Leyte',{exact:true}).waitFor();
+   await page.getByRole('img',{name:/Hilongos town center.* offline streets/}).waitFor();
+   await page.waitForFunction(()=>{const v=document.querySelector('.offline-map-canvas').getAttribute('viewBox').split(' ').map(Number);return Math.abs(v[0]+v[2]/2-124.745)<1e-7&&Math.abs(v[1]+v[3]/2+10.373)<1e-7});
+   // A tap is a geographic selection, not a snap to a nearby street or city.
+   const point=await map.evaluate(el=>{const box=el.getBoundingClientRect(),p=el.createSVGPoint();p.x=Math.round(box.left+box.width*.50);p.y=Math.round(box.top+box.height*.60);const q=p.matrixTransform(el.getScreenCTM().inverse());return {screenX:p.x,screenY:p.y,lon:q.x,lat:-q.y};});
+   await page.mouse.click(point.screenX,point.screenY);
+   await card.getByText('Selected point',{exact:true}).waitFor();
+   const expected=Math.abs(point.lat).toFixed(5)+'°'+(point.lat<0?'S':'N')+'  '+Math.abs(point.lon).toFixed(5)+'°'+(point.lon<0?'W':'E');
+   const actual=await card.locator('dd').first().innerText();
+   assert(actual.replace(/\s+/g,' ').includes(expected.replace(/\s+/g,' ')));
+   assert.equal(await page.locator('[data-layer=maritime-boundaries] path').count(),1);
+   assert.equal(await page.locator('.offline-map-safety').textContent(),'Reference map · not for navigation');
+   await input.fill('10.375123, 124.748456');
+   await page.getByRole('option',{name:/10\.375123, 124\.748456/}).click();
+   await card.getByText('Selected point',{exact:true}).waitFor();
+   await card.getByText(/10\.37512°N\s+124\.74846°E/).waitFor();
+   await zoomTo(.04);
+   assert.equal(await page.locator('.offline-map-world').count(),0);
+   assert.equal(await page.locator('[data-layer=local-coastline]').count(),1);
+   await page.waitForFunction(()=>{const v=document.querySelector('.offline-map-canvas').getAttribute('viewBox').split(' ').map(Number);return Math.abs(v[0]+v[2]/2-124.748456)<1e-7&&Math.abs(v[1]+v[3]/2+10.375123)<1e-7});
+   const beforeDrag=await map.getAttribute('viewBox');
+   const drag=await map.boundingBox();
+   await page.mouse.move(drag.x+drag.width*.35,drag.y+drag.height*.65);
+   await page.mouse.down();await page.mouse.move(drag.x+drag.width*.45,drag.y+drag.height*.65,{steps:12});await page.mouse.up();
+   assert.notEqual(await map.getAttribute('viewBox'),beforeDrag);
+   await input.fill('zz-no-such-location');
+   await page.getByText('No matching place in the offline map.').waitFor();
+   await input.press('Escape');assert.equal(await input.getAttribute('aria-expanded'),'false');
+   await page.reload();await card.getByText('Philippines',{exact:true}).waitFor();
+   assert.deepEqual(external,[]);
+  }finally{page.off('request',observe)}
+ });
+ await check('all modules open in airplane mode',async()=>{for(const name of ['Encyclopedia','Agriculture','First Aid','Engineering & Repairs','Personal Documents','Utilities','Settings']){await go(name);await page.getByRole('heading',{name,exact:true}).waitFor()}});
+ await check('agriculture works offline with search, deep links and saved articles',async()=>{await go('Agriculture');await page.getByRole('heading',{name:'Agriculture',exact:true}).waitFor();await page.getByRole('textbox',{name:'Search agriculture'}).fill('pechay');await page.getByRole('link',{name:/Growing pechay/}).click();await page.getByRole('heading',{name:'Growing pechay (bok choy)',exact:true}).waitFor();assert.equal(new URL(page.url()).hash,'#/agriculture/pechay');assert.equal(await page.locator('.agriculture a[href^="http"]').count(),0);await page.getByRole('button',{name:'Bookmark article'}).click();await page.reload();await page.getByRole('heading',{name:'Growing pechay (bok choy)',exact:true}).waitFor();assert.equal(await page.getByRole('button',{name:'Remove bookmark'}).getAttribute('aria-pressed'),'true');await page.getByRole('link',{name:'Agriculture',exact:true}).click();await page.getByRole('textbox',{name:'Search agriculture'}).fill('');await page.getByRole('button',{name:'Show bookmarked agriculture articles'}).click();assert.equal(await page.locator('.agriculture-card').count(),1);await page.goto(url+'/#/plants-agriculture');await page.waitForURL('**/#/agriculture');});
+ await check('offline encyclopedia discovery and deep links',async()=>{await go('Encyclopedia');await page.getByRole('heading',{name:'Encyclopedia',exact:true}).waitFor();assert.equal(await page.locator('.ency-card').count(),24);await page.getByRole('textbox',{name:'Search offline encyclopedia'}).fill('kalamunggay');await page.getByRole('link',{name:/Malunggay/}).click();await page.getByRole('heading',{name:'Malunggay',exact:true}).waitFor();assert.equal(new URL(page.url()).hash,'#/encyclopedia/malunggay');assert.equal(await page.locator('.ency-facts li').count(),3);await page.getByRole('button',{name:'Bookmark entry'}).click();await page.reload();await page.getByRole('heading',{name:'Malunggay',exact:true}).waitFor();assert.equal(await page.getByRole('button',{name:'Remove bookmark'}).getAttribute('aria-pressed'),'true');assert.equal(await page.locator('.ency-safety').count(),1);await page.locator('.ency-toolbar a').click();await page.getByRole('button',{name:'Saved (1)',exact:true}).click();assert.equal(await page.locator('.ency-card').count(),1);await page.getByRole('button',{name:'Saved (1)',exact:true}).click();assert.equal(await page.getByRole('link',{name:'Wikipedia',exact:true}).count(),0);await page.getByRole('textbox',{name:'Search offline encyclopedia'}).fill('bowline');await page.getByRole('link',{name:/Bowline knot/}).first().click();await page.getByRole('heading',{name:'Bowline knot',exact:true}).waitFor();assert.equal(await page.locator('.ency-prose ol li').count(),5);await page.locator('.ency-toolbar a').click();await page.getByRole('button',{name:'Random article'}).click();await page.waitForURL('**/#/encyclopedia/*');await page.locator('.ency-facts').waitFor();assert((await page.locator('.ency-facts li').count())>=3)});
+ await check('biology expansion filters and toxic plant entry',async()=>{await go('Encyclopedia');await page.getByRole('heading',{name:'Encyclopedia',exact:true}).waitFor();await page.getByRole('textbox',{name:'Search offline encyclopedia'}).fill('');await page.getByRole('button',{name:/Biology \(/}).click();await page.getByLabel('Subcategory').selectOption('Amphibians');assert(await page.locator('.ency-card').count()>=2);assert((await page.locator('.ency-card .ency-kicker').allTextContents()).every(group=>group==='Amphibians'));await page.getByLabel('Subcategory').selectOption('All');await page.getByLabel('Food use / safety').selectOption('toxic');assert(await page.locator('.ency-card').count()>=2);assert.equal(await page.getByRole('link',{name:/^Mango/}).count(),0);await page.getByRole('link',{name:/Oleander/}).click();await page.getByRole('heading',{name:'Oleander',exact:true}).waitFor();assert.equal(await page.locator('.ency-safety.toxic').count(),1);assert.equal(await page.locator('.ency-facts li').count(),3);await page.reload();await page.getByRole('heading',{name:'Oleander',exact:true}).waitFor();await page.locator('.ency-toolbar a').click()});
+ await check('expanded biology anatomy, genetics and prehistoric life',async()=>{await go('Encyclopedia');await page.getByRole('heading',{name:'Encyclopedia',exact:true}).waitFor();await page.getByRole('textbox',{name:'Search offline encyclopedia'}).fill('');await page.getByRole('button',{name:/Biology \(/}).click();await page.getByLabel('Subcategory').selectOption('Human anatomy');assert(await page.locator('.ency-card').count()>=13);assert((await page.locator('.ency-card .ency-kicker').allTextContents()).every(group=>group==='Human anatomy'));await page.getByLabel('Subcategory').selectOption('Prehistoric life');assert(await page.locator('.ency-card').count()>=3);assert((await page.locator('.ency-card .ency-kicker').allTextContents()).every(group=>group==='Prehistoric life'));await page.getByRole('link',{name:/Tyrannosaurus rex/}).click();await page.getByRole('heading',{name:'Tyrannosaurus rex',exact:true}).waitFor();assert.equal(await page.locator('.ency-facts li').count(),3);await page.reload();await page.getByRole('heading',{name:'Tyrannosaurus rex',exact:true}).waitFor();await page.locator('.ency-toolbar a').click();await page.getByRole('textbox',{name:'Search offline encyclopedia'}).fill('Naja samarensis');await page.getByRole('link',{name:/Samar cobra/}).click();await page.getByRole('heading',{name:'Samar cobra',exact:true}).waitFor();assert.equal(await page.locator('.ency-safety').count(),1);await page.locator('.ency-toolbar a').click()});
+ await check('Encyclopedia leaves unverified photos blank without substituting SVG diagrams',async()=>{
+  for(const [id,title] of [['human-digestion','Human digestive system'],['ph-scale-explained','What pH measures'],['pagasa-wind-signal-basics','What a PAGASA wind signal means'],['reading-contour-lines','Reading elevation contours']]){
+   await page.goto(url+'/#/encyclopedia/'+id);await page.getByRole('heading',{name:title,exact:true}).waitFor();
+   assert.equal(await page.locator('article figure, article svg[role=img]').count(),0);
+   assert((await page.locator('.ency-prose').count())>0);
+  }
+  await page.reload();await page.getByRole('heading',{name:'Reading elevation contours',exact:true}).waitFor();
+  await go('Encyclopedia');await page.getByRole('textbox',{name:'Search offline encyclopedia'}).fill('reading elevation contours');
+  const card=page.getByRole('link',{name:/Reading elevation contours/});await card.waitFor();
+  assert.equal(await card.locator('img,svg[role=img]').count(),0);
+ });
+ await check('Authentic ropework and heritage covers work offline with credits',async()=>{
+  for(const [id,by] of [['bowline','Anup Sadi'],['clove-hitch','USCG PTC Developer'],['square-knot','Anup Sadi'],['historic-city-vigan','Roniel Soriano'],['ifugao-terrace-landscape','Tyrel Fang-asan Faniswa'],['philippine-baroque-churches','Herbertkikoy']]){
+   await page.goto(url+'/#/encyclopedia/'+id);const photo=page.locator('.ency-figure img');await photo.waitFor();
+   assert(await photo.evaluate(async el=>{await el.decode();return el.naturalWidth>0&&el.alt.length>20}));
+   assert((await page.locator('.ency-figure figcaption').textContent()).includes(by));
+   assert.equal(await page.locator('article svg[role=img]').count(),0);
+  }
+ });
+ await check('biodiversity expansion offline',async()=>{await page.goto(url+'/#/encyclopedia/mango');await page.getByRole('heading',{name:'Mango',exact:true}).waitFor();assert.equal(await page.locator('.ency-facts li').count(),3);assert.equal(await page.locator('.ency-safety.food').count(),1);await page.goto(url+'/#/encyclopedia/cone-snails');await page.getByRole('heading',{name:'Cone snails',exact:true}).waitFor();await page.getByText(/Potentially life-threatening envenomation/).waitFor();await page.goto(url+'/#/encyclopedia');await page.getByRole('textbox',{name:'Search offline encyclopedia'}).fill('kagwang');await page.getByRole('link',{name:/Philippine colugo/}).waitFor()});
+ await check('encyclopedia never queries external services even online',async()=>{await context.setOffline(false);const external=[];const observe=req=>{const u=new URL(req.url());if(['http:','https:'].includes(u.protocol)&&u.origin!==new URL(url).origin)external.push(req.url())};page.on('request',observe);try{await go('Encyclopedia');await page.getByRole('heading',{name:'Encyclopedia',exact:true}).waitFor();await page.getByRole('textbox',{name:'Search offline encyclopedia'}).fill('nonexistent-encyclopedia-test-phrase');await page.getByText(/No bundled entries match/).waitFor();assert.equal(await page.locator('.ency-library a[href^="http"]').count(),0);await page.getByRole('textbox',{name:'Search offline encyclopedia'}).fill('kalamunggay');await page.getByRole('link',{name:/Malunggay/}).click();await page.getByRole('heading',{name:'Malunggay',exact:true}).waitFor();assert.equal(await page.locator('.ency-reader a[href^="http"]').count(),0);await page.evaluate(()=>{location.hash='#/encyclopedia/wikipedia'});await page.waitForURL('**/#/encyclopedia');await page.getByRole('heading',{name:'Encyclopedia',exact:true}).waitFor();assert.deepEqual(external,[])}finally{page.off('request',observe);await context.setOffline(true)}});
+ await check('offline document import and reader',async()=>{await go('Personal Documents');await page.locator('input[type=file]').setInputFiles({name:'field-test.txt',mimeType:'text/plain',buffer:Buffer.from('Offline test document')});await page.getByRole('button',{name:'Read file'}).click();await page.getByText('Offline test document',{exact:true}).waitFor()});
+ await check('legacy chat URL and offline library links work without starting chat',async()=>{
+  await page.evaluate(()=>localStorage.setItem('cyberscout:chat-history',JSON.stringify([{role:'user',text:'Previously saved conversation'}])));
+  await page.goto(url+'/#/chat');
+  await page.waitForURL('**/#/home');
+  await page.getByRole('heading',{name:'AI Chat is in development'}).waitFor();
+  assert.equal(await page.getByRole('textbox',{name:'Message'}).isDisabled(),true);
+  await page.getByRole('button',{name:'Open navigation'}).click();
+  assert.equal(await page.locator('nav').getByRole('button',{name:'AI Chats',exact:true}).getAttribute('aria-current'),'page');
+  await page.getByRole('button',{name:'Close navigation'}).click();
+  assert.equal(await page.getByRole('button',{name:'Send message'}).isDisabled(),true);
+  assert.equal(await page.getByText('Previously saved conversation').count(),0);
+  assert.equal(await page.evaluate(()=>JSON.parse(localStorage.getItem('cyberscout:chat-history'))[0].text),'Previously saved conversation');
+  const references=page.getByRole('region',{name:'Offline library'});
+  for(const name of ['Survival Guides','Encyclopedia','Agriculture','First Aid','Engineering & Repairs']){
+   await references.getByRole('link',{name:new RegExp(name)}).click();
+   await page.getByRole('heading',{name,exact:true}).waitFor();
+   assert.equal(await page.locator('header button').count(),1);
+   await go('AI Chats');
+   await page.getByRole('heading',{name:'AI Chat is in development'}).waitFor();
+  }
+ });
+ await check('no uncaught page errors',()=>assert.deepEqual(errors,[]));
+}
+try{await run()}finally{await context?.close();if(profile)await rm(profile,{recursive:true,force:true});server?.kill()}
+)}).click();
+    await card.getByText(name,{exact:true}).waitFor();
+    await card.getByText(coordinates).waitFor();
+    await card.getByText('Indicative barangay anchor · not GPS').waitFor();
+   }
    await input.fill('Veteranos');
    await page.getByRole('option',{name:/Avenida Veteranos.*Tacloban/}).click();
    await page.locator('.offline-map-highlight').waitFor();

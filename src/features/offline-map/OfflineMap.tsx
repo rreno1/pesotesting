@@ -6,6 +6,7 @@ import manila from './data/manila-streets.json';
 import cebu from './data/cebu-streets.json';
 import davao from './data/davao-streets.json';
 import hilongos from './data/hilongos-streets.json';
+import barangays from './data/hilongos-admin-anchors.json';
 import tacloban from './data/tacloban-streets.json';
 import {unpack} from './local-data';
 import {lookupLocation, type LocationDetails} from './location-details';
@@ -139,6 +140,7 @@ export function OfflineMap(){
  const details=selectedRoad&&selectedRoad[0]!==3?{d:path(selectedRoad[3])}:undefined;
  const term=keyName(query);
  const results=useMemo(()=>term.length>=2?roadCatalog.flatMap(([key,p,r])=>r.named.filter(row=>keyName(row.name).includes(term)).map(row=>({key,p,row}))).slice(0,6):[],[term,roadCatalog]);
+ const barangayResults=useMemo(()=>term.length>=2?barangays.anchors.filter(b=>keyName(b.name).includes(term)||b.code===term).sort((a,b)=>Number(keyName(b.name)===term)-Number(keyName(a.name)===term)||Number(keyName(b.name).startsWith(term))-Number(keyName(a.name).startsWith(term))||a.name.localeCompare(b.name,'en-PH')).slice(0,8):[],[term]);
  const areaResults=searchOpen&&term?areas.filter(([key,p])=>keyName(key+' '+p.area).includes(term)):[];
  const cityResults=useMemo(()=>term.length>=2?cityList.filter(([name])=>keyName(name).includes(term))
   .sort((a,b)=>Number(keyName(b[0])===term)-Number(keyName(a[0])===term)||Number(keyName(b[0]).startsWith(term))-Number(keyName(a[0]).startsWith(term))||Number(b[1]==='PH')-Number(a[1]==='PH')||a[4]-b[4]||b[5]-a[5]).slice(0,6):[],[term,cityList]);
@@ -165,6 +167,15 @@ export function OfflineMap(){
   }
   return selected;
  },[pilot,view,cityIndex,pixel]);
+ const barangayLabels=useMemo(()=>{
+  if(view.w>.32||view.w<.055)return [];
+  const occupied:{l:number;r:number;t:number;b:number}[]=[];
+  return barangays.anchors.filter(b=>{
+   const x=b.lon,y=-b.lat,half=pixel*Math.max(18,b.name.length*3.5),box={l:x-half,r:x+half,t:y-pixel*16,b:y+pixel*4};
+   if(box.l<view.x||box.r>view.x+view.w||box.t<view.y||box.b>view.y+view.h||occupied.some(a=>box.l<a.r&&box.r>a.l&&box.t<a.b&&box.b>a.t))return false;
+   occupied.push(box);return true;
+  });
+ },[view,pixel]);
  const showNames=useMemo(()=>{
   const spaced:{left:number;right:number;top:number;bottom:number}[]=[];
   const list=[];
@@ -216,6 +227,7 @@ export function OfflineMap(){
   ...(coordinate?[{id:'coordinate',title:coordinate[0].toFixed(6)+', '+coordinate[1].toFixed(6),detail:'WGS84 · latitude, longitude',pick:()=>finish(isPhilippines([coordinate[1],-coordinate[0]])?'philippines':'world',{at:[coordinate[1],-coordinate[0]],name:'Selected point',detail:'Exact map selection'}, .035)}]:[]),
   ...('philippines'.includes(term)&&term.length>=2?[{id:'PH',title:'Philippines',detail:'Country',pick:()=>choose('philippines')}]:[]),
   ...areaResults.map(([k,p])=>({id:k,title:p.area,detail:'Offline street area',pick:()=>choose(k)})),
+  ...barangayResults.map(b=>({id:'psgc:'+b.code,title:b.name,detail:'Barangay · Hilongos, Leyte',pick:()=>finish('hilongos',{at:[b.lon,-b.lat],name:b.name,detail:'Indicative barangay label anchor',address:b.name+', Hilongos, Leyte, Eastern Visayas, Philippines'},.065)})),
   ...results.map(({key,p,row})=>({id:key+':'+row.index,title:row.name,detail:p.area+' · Street',pick:()=>finish(key,{at:row.at,name:row.name,detail:'Mapped street',address:row.name+', '+p.area+', Philippines'},.019,row.index)})),
   ...cityResults.map((c,i)=>({id:'city:'+i,title:c[0],detail:placeCountry(c[1]),pick:()=>chooseCity(c)}))
  ];
@@ -287,7 +299,7 @@ export function OfflineMap(){
  useEffect(()=>{let active=true;void lookupLocation(tx,-ty).then(details=>{if(active)setLocation({key:locationKey,details})});return()=>{active=false}},[tx,ty,locationKey]);
  const resolved=location?.key===locationKey?location.details:undefined;
  const address=resolved?.address??target.address;
- const precision=target.detail==='Exact map selection'?'Selected map point · not GPS':target.detail==='Mapped street'?'Mapped street reference point':'Place reference point';
+ const precision=target.detail==='Exact map selection'?'Selected map point · not GPS':target.detail==='Mapped street'?'Mapped street reference point':target.detail==='Indicative barangay label anchor'?'Indicative barangay anchor · not GPS':'Place reference point';
  const elevation=resolved?.elevation;
  const coordinates=Math.abs(ty).toFixed(5)+'°'+(ty>0?'S':'N')+'  '+Math.abs(tx).toFixed(5)+'°'+(tx<0?'W':'E');
  return <main className="offline-map" aria-label="Offline map">
@@ -310,6 +322,7 @@ export function OfflineMap(){
       {details&&<path d={details.d} className="offline-map-highlight" vectorEffect="non-scaling-stroke"/>}
       {showNames.map(r=><text key={r.index} x={r.at[0]} y={r.at[1]-pixel*5} fontSize={pixel*11} className="offline-map-street-label">{r.name}</text>)}
      </g>}
+     {barangayLabels.length>0&&<g data-layer="barangay-anchors" aria-label="Indicative Hilongos barangay label anchors"><title>PSA names and codes; indicative NAMRIA-derived polygon anchors, not survey points</title>{barangayLabels.map(b=><g key={b.code}><circle cx={b.lon} cy={-b.lat} r={pixel*1.5} className="offline-map-city-dot"/><text x={b.lon} y={-b.lat-pixel*5} textAnchor="middle" fontSize={pixel*11} className="offline-map-city-label">{b.name}</text></g>)}</g>}
      <g className="offline-map-reticle" transform={'translate('+tx+' '+ty+')'} aria-hidden="true">
       <path d={'M'+(-radius)+' 0H'+(-radius*.38)+'M'+radius*.38+' 0H'+radius+'M0 '+(-radius)+'V'+(-radius*.38)+'M0 '+radius*.38+'V'+radius} vectorEffect="non-scaling-stroke"/>
       <circle r={pixel*1.5} className="reticle-dot"/>
@@ -326,11 +339,11 @@ export function OfflineMap(){
      </div>
     </form>
     <aside className="offline-map-target" aria-label="Selected location" aria-live="polite">
-     <div><div className="offline-map-target-title"><Crosshair size={15} aria-hidden="true"/><strong>{target.name}</strong></div><dl><div><dt>Coordinates · WGS84</dt><dd>{coordinates}<small>{precision}</small></dd></div><div><dt>Address</dt><dd>{address??"Not available offline"}{address&&<small>{resolved?.address?"Administrative area only":"Partial location only"}</small>}</dd></div><div><dt>Elevation</dt><dd>{elevation!==undefined?`${Math.round(elevation)} m`:"Not available offline"}{elevation!==undefined&&<small>Copernicus DEM · EGM2008 surface height</small>}</dd></div></dl><small className="offline-map-coverage">{coverage}</small></div>
+     <div><div className="offline-map-target-title"><Crosshair size={15} aria-hidden="true"/><strong>{target.name}</strong></div><dl><div><dt>Coordinates · WGS84</dt><dd>{coordinates}<small>{precision}</small></dd></div><div><dt>Address</dt><dd>{address??"Not available offline"}{address&&<small>{resolved?.address?"Administrative area only":target.detail==="Indicative barangay label anchor"?"Named administrative reference only":"Partial location only"}</small>}</dd></div><div><dt>Elevation</dt><dd>{elevation!==undefined?`${Math.round(elevation)} m`:"Not available offline"}{elevation!==undefined&&<small>Copernicus DEM · EGM2008 surface height</small>}</dd></div></dl><small className="offline-map-coverage">{coverage}</small></div>
     </aside>
     <div className="offline-map-credit">
      <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap</a><a href="https://www.geonames.org/about.html">GeoNames</a>
-     <button type="button" onClick={download}>Source data</button><span className="offline-map-maritime-credit">{maritimeLegend}</span><span className="offline-map-coast-status">{streetScale?(fullCoast?'Imported shoreline · partial coverage':coastDetail.length?'Local OSM shoreline · partial':'Detailed shoreline unavailable'):'Generalized coastline · overview only'}</span><span className="offline-map-safety">Reference map · not for navigation</span>
+     <button type="button" onClick={download}>Source data</button><a href={barangays.registrySource} title="PSA registry; map anchors derived from indicative NAMRIA/HDX polygons">PSA · NAMRIA/HDX</a><span className="offline-map-maritime-credit">{maritimeLegend}</span><span className="offline-map-coast-status">{streetScale?(fullCoast?'Imported shoreline · partial coverage':coastDetail.length?'Local OSM shoreline · partial':'Detailed shoreline unavailable'):'Generalized coastline · overview only'}</span><span className="offline-map-safety">Reference map · not for navigation</span>
     </div>
   </div>
  </main>;

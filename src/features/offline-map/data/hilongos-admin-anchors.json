@@ -1,0 +1,322 @@
+{
+  "dataset": "ph-admin-2026q3-v1.0.1",
+  "archiveManifestSha256": "a826f51c54e18e6aa2c9dcf62d857b1ee86ff5fb739f1efe903990a69044995c",
+  "geometrySource": "NAMRIA and PSA via UN OCHA HDX COD-AB (2023-11-06), adapted by James Faeldon v1.0.1; CyberScout interior anchors",
+  "geometryLicense": "https://creativecommons.org/licenses/by/3.0/igo/",
+  "registrySource": "https://psa.gov.ph/classification/psgc/barangays/0803719000",
+  "registryLicense": "https://creativecommons.org/licenses/by/4.0/",
+  "reviewed": "2026-12-07",
+  "status": "indicative polygon anchors; names and codes checked directly against PSA; not surveyed or legal boundaries",
+  "municipality": "Hilongos",
+  "province": "Leyte",
+  "region": "Eastern Visayas",
+  "country": "Philippines",
+  "anchors": [
+    {
+      "code": "0803719001",
+      "name": "Agutayan",
+      "lon": 124.84270521,
+      "lat": 10.38052182
+    },
+    {
+      "code": "0803719002",
+      "name": "Atabay",
+      "lon": 124.74225977,
+      "lat": 10.37422327
+    },
+    {
+      "code": "0803719003",
+      "name": "Baas",
+      "lon": 124.79530196,
+      "lat": 10.37497701
+    },
+    {
+      "code": "0803719004",
+      "name": "Bagumbayan",
+      "lon": 124.81577135,
+      "lat": 10.39215794
+    },
+    {
+      "code": "0803719005",
+      "name": "Baliw",
+      "lon": 124.87496436,
+      "lat": 10.37087799
+    },
+    {
+      "code": "0803719006",
+      "name": "Bantigue",
+      "lon": 124.77976171,
+      "lat": 10.34127771
+    },
+    {
+      "code": "0803719007",
+      "name": "Bung-aw",
+      "lon": 124.76395073,
+      "lat": 10.42868892
+    },
+    {
+      "code": "0803719008",
+      "name": "Cacao",
+      "lon": 124.86875536,
+      "lat": 10.40874022
+    },
+    {
+      "code": "0803719009",
+      "name": "Campina",
+      "lon": 124.78482388,
+      "lat": 10.37587004
+    },
+    {
+      "code": "0803719010",
+      "name": "Catandog 1",
+      "lon": 124.77261735,
+      "lat": 10.35433801
+    },
+    {
+      "code": "0803719011",
+      "name": "Catandog 2",
+      "lon": 124.77528038,
+      "lat": 10.34644858
+    },
+    {
+      "code": "0803719012",
+      "name": "Concepcion",
+      "lon": 124.78392232,
+      "lat": 10.40194772
+    },
+    {
+      "code": "0803719014",
+      "name": "Himo-aw",
+      "lon": 124.75851413,
+      "lat": 10.36331001
+    },
+    {
+      "code": "0803719015",
+      "name": "Hitudpan",
+      "lon": 124.86576614,
+      "lat": 10.38266329
+    },
+    {
+      "code": "0803719016",
+      "name": "Imelda Marcos",
+      "lon": 124.79461875,
+      "lat": 10.42266821
+    },
+    {
+      "code": "0803719017",
+      "name": "Kang-iras",
+      "lon": 124.80848318,
+      "lat": 10.37200695
+    },
+    {
+      "code": "0803719018",
+      "name": "Lamak",
+      "lon": 124.74725703,
+      "lat": 10.39518089
+    },
+    {
+      "code": "0803719019",
+      "name": "Libertad",
+      "lon": 124.876164,
+      "lat": 10.38328859
+    },
+    {
+      "code": "0803719020",
+      "name": "Liberty",
+      "lon": 124.76063765,
+      "lat": 10.38702399
+    },
+    {
+      "code": "0803719021",
+      "name": "Lunang",
+      "lon": 124.78875621,
+      "lat": 10.3481809
+    },
+    {
+      "code": "0803719022",
+      "name": "Magnangoy",
+      "lon": 124.73895895,
+      "lat": 10.41171325
+    },
+    {
+      "code": "0803719023",
+      "name": "Marangog",
+      "lon": 124.82308301,
+      "lat": 10.437068
+    },
+    {
+      "code": "0803719024",
+      "name": "Matapay",
+      "lon": 124.73622367,
+      "lat": 10.38153165
+    },
+    {
+      "code": "0803719025",
+      "name": "Naval",
+      "lon": 124.72888864,
+      "lat": 10.40914708
+    },
+    {
+      "code": "0803719026",
+      "name": "Owak",
+      "lon": 124.73135383,
+      "lat": 10.399087
+    },
+    {
+      "code": "0803719027",
+      "name": "Pa-a",
+      "lon": 124.78069155,
+      "lat": 10.42414509
+    },
+    {
+      "code": "0803719028",
+      "name": "Central Barangay",
+      "lon": 124.74941701,
+      "lat": 10.37467948
+    },
+    {
+      "code": "0803719029",
+      "name": "Eastern Barangay",
+      "lon": 124.7534737,
+      "lat": 10.37711004
+    },
+    {
+      "code": "0803719030",
+      "name": "Western Barangay",
+      "lon": 124.74540987,
+      "lat": 10.37106561
+    },
+    {
+      "code": "0803719031",
+      "name": "Pontod",
+      "lon": 124.74978744,
+      "lat": 10.36835966
+    },
+    {
+      "code": "0803719032",
+      "name": "Proteccion",
+      "lon": 124.76568781,
+      "lat": 10.40714611
+    },
+    {
+      "code": "0803719033",
+      "name": "San Agustin",
+      "lon": 124.82387444,
+      "lat": 10.38059357
+    },
+    {
+      "code": "0803719034",
+      "name": "San Antonio",
+      "lon": 124.84851337,
+      "lat": 10.46290506
+    },
+    {
+      "code": "0803719035",
+      "name": "San Isidro",
+      "lon": 124.83704039,
+      "lat": 10.39249136
+    },
+    {
+      "code": "0803719036",
+      "name": "San Juan",
+      "lon": 124.73618189,
+      "lat": 10.3897733
+    },
+    {
+      "code": "0803719037",
+      "name": "San Roque",
+      "lon": 124.76659846,
+      "lat": 10.36678586
+    },
+    {
+      "code": "0803719038",
+      "name": "Santa Cruz",
+      "lon": 124.75111265,
+      "lat": 10.41721661
+    },
+    {
+      "code": "0803719039",
+      "name": "Santa Margarita",
+      "lon": 124.83116982,
+      "lat": 10.41631387
+    },
+    {
+      "code": "0803719041",
+      "name": "Santo Niño",
+      "lon": 124.7990884,
+      "lat": 10.43896988
+    },
+    {
+      "code": "0803719042",
+      "name": "Tabunok",
+      "lon": 124.80037964,
+      "lat": 10.35765192
+    },
+    {
+      "code": "0803719043",
+      "name": "Tagnate",
+      "lon": 124.80577809,
+      "lat": 10.42702982
+    },
+    {
+      "code": "0803719044",
+      "name": "Talisay",
+      "lon": 124.77878314,
+      "lat": 10.35929492
+    },
+    {
+      "code": "0803719045",
+      "name": "Tambis",
+      "lon": 124.80468399,
+      "lat": 10.40654477
+    },
+    {
+      "code": "0803719046",
+      "name": "Tejero",
+      "lon": 124.78001147,
+      "lat": 10.38497936
+    },
+    {
+      "code": "0803719047",
+      "name": "Tuguipa",
+      "lon": 124.81726605,
+      "lat": 10.36439811
+    },
+    {
+      "code": "0803719048",
+      "name": "Utanan",
+      "lon": 124.85079898,
+      "lat": 10.4256903
+    },
+    {
+      "code": "0803719049",
+      "name": "Bagong Lipunan",
+      "lon": 124.75292118,
+      "lat": 10.4052669
+    },
+    {
+      "code": "0803719050",
+      "name": "Bon-ot",
+      "lon": 124.83088361,
+      "lat": 10.36651949
+    },
+    {
+      "code": "0803719051",
+      "name": "Hampangan",
+      "lon": 124.8546538,
+      "lat": 10.40788776
+    },
+    {
+      "code": "0803719052",
+      "name": "Kangha-as",
+      "lon": 124.78629643,
+      "lat": 10.36102906
+    },
+    {
+      "code": "0803719053",
+      "name": "Manaul",
+      "lon": 124.77610027,
+      "lat": 10.3729365
+    }
+  ]
+}
