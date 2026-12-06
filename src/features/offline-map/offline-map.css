@@ -48,3 +48,8 @@
 @media(max-height:450px) and (min-width:561px){.offline-map-find,.offline-map-target{top:9px}.offline-map-find{left:9px}.offline-map-target{right:9px;padding:9px 10px}.offline-map-target div{gap:3px}}
 @media(max-width:560px){.offline-map-find{width:calc(100% - 20px)}.offline-map-target{width:208px;max-width:calc(100% - 20px);padding:9px;top:66px}.offline-map-target dl{gap:6px}.offline-map-target .offline-map-target-title{margin-bottom:6px}}
 @media(max-height:450px){.offline-map-target{max-height:calc(100% - 80px);overflow:auto}}
+
+.offline-map-maritime{fill:none;stroke:#c8c8c8;stroke-width:1.15;stroke-dasharray:6 4;pointer-events:none;opacity:.85}
+.offline-map-credit{max-width:calc(100% - 16px)}
+.offline-map-maritime-credit{color:var(--muted)}
+.offline-map-safety{color:var(--warning)}

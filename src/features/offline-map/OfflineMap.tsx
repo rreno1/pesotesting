@@ -9,6 +9,7 @@ import hilongos from './data/hilongos-streets.json';
 import tacloban from './data/tacloban-streets.json';
 import {unpack} from './local-data';
 import {lookupLocation, type LocationDetails} from './location-details';
+import {maritimeLines} from './maritime';
 import './offline-map.css';
 
 type Point=[number,number];
@@ -22,7 +23,7 @@ const areas=Object.entries(pilots) as [keyof typeof pilots,Pilot][];
 type Area='world'|'philippines'|keyof typeof pilots;
 type Target={at:Point;name:string;detail:string;address?:string};
 const initial:View={x:-184,y:-86,w:368,h:178};
-const philippinesView:View={x:115.8,y:-21.5,w:13.4,h:17.1};
+const philippinesView:View={x:114.5,y:-21.5,w:16,h:19.6};
 const isPhilippines=([x,y]:Point)=>x>=116&&x<=127&&y>=-22&&y<=-4;
 const philippinesTarget:Target={at:[122.3,-12.35],name:'Philippines',detail:'Country',address:'Philippines'};
 type LandData=Omit<typeof world,'land'>&{land:Land[]};
@@ -49,15 +50,6 @@ function zoomed(v:View,home:View,ratio:number,p:Point=center(v)):View{
  return limit({x:p[0]+(v.x-p[0])*scale,y:p[1]+(v.y-p[1])*scale,w:newWidth,h:v.h*scale});
 }
 const keyName=(s:string)=>s.trim().toLocaleLowerCase('en-PH').replace(/\s+/g,' ');
-function closestOnLine(at:Point,coords:number[]):{point:Point;distance:number}{
- let point:Point=[coords[0],-coords[1]],distance=Infinity;
- const cos=Math.cos(at[1]*Math.PI/180);
- for(let i=2;i<coords.length;i+=2){const a:Point=[coords[i-2],-coords[i-1]],b:Point=[coords[i],-coords[i+1]];
- const dx=(b[0]-a[0])*cos,dy=b[1]-a[1],den=dx*dx+dy*dy;
- const t=den?clamp(((at[0]-a[0])*cos*dx+(at[1]-a[1])*dy)/den,0,1):0;
- const p:Point=[a[0]+(b[0]-a[0])*t,a[1]+dy*t],d=Math.hypot((p[0]-at[0])*cos,p[1]-at[1]);if(d<distance){point=p;distance=d;}}
- return {point,distance};
-}
 function formatRoads(p?:Pilot){
  if(!p)return {layers:['','','',''],named:[] as {name:string;index:number;at:Point;kind:number;d:string;length:number}[]};
  const layers=['','','',''];
@@ -246,11 +238,10 @@ export function OfflineMap(){
    const at=coord(e.clientX,e.clientY);
    if(e.pointerType!=='mouse'){const then=tapTime.current,now=performance.now();tapTime.current={at:[e.clientX,e.clientY],time:now};if(then&&now-then.time<330&&Math.hypot(then.at[0]-e.clientX,then.at[1]-e.clientY)<24){setView(v=>zoomed(v,home,.65,at));tapTime.current=undefined;}}
    if(at&&Math.abs(at[0])<=180&&Math.abs(at[1])<=90){
-    const near=cities.find(([, ,lon,lat])=>Math.hypot(lon-at[0],-lat-at[1])<pixel*12);
-    const nearest=(pilot?.lines as Road[]|undefined)?.reduce<{name:string;index:number;point:Point;distance:number}|undefined>((best,[kind,name,,coords],index)=>{if(kind===3||!name)return best;const hit=closestOnLine(at,coords);return hit.distance<Math.min(pixel*8,best?.distance??Infinity)?{name,index,...hit}:best},undefined);
-    const namedRoad=nearest?{name:nearest.name,index:nearest.index,at:nearest.point}:undefined;
-    setSelected(namedRoad?.index);if(namedRoad&&pilotKey)setArea(pilotKey);
-    setTarget(namedRoad?{at:namedRoad.at,name:namedRoad.name,detail:'Mapped street',address:namedRoad.name+', '+(pilot?.area?pilot.area+', ':'')+'Philippines'}:near?{at:[near[2],-near[3]],name:near[0],detail:'City-level location',address:near[0]+', '+placeCountry(near[1])}:{at,name:'Selected point',detail:pilot?pilot.area:'Map coordinates'});
+    // Tapping always preserves the actual geographic point; search selects named anchors.
+    setSelected(undefined);
+    setTarget({at,name:'Selected point',detail:'Exact map selection'});
+
    }
   }
   if(tap.current?.id===e.pointerId)tap.current=null;
@@ -268,12 +259,13 @@ export function OfflineMap(){
   const a=document.createElement('a');a.href=url;a.download=(pilot?pilotKey+'-streets':'osm-land')+'-odbl.json';a.click();window.setTimeout(()=>URL.revokeObjectURL(url),500);
  }
  const radius=pixel*12;
- const coverage=pilot?'Mapped streets':isPhilippines([cx,cy])?'Philippine overview':'City-level overview';
+ const coverage=pilot?'Street extract · limited coverage':isPhilippines([cx,cy])?'Philippine overview · limited detail':'City-level overview';
  const [tx,ty]=target.at;
  const locationKey=tx+','+ty;
  useEffect(()=>{let active=true;void lookupLocation(tx,-ty).then(details=>{if(active)setLocation({key:locationKey,details})});return()=>{active=false}},[tx,ty,locationKey]);
  const resolved=location?.key===locationKey?location.details:undefined;
  const address=resolved?.address??target.address;
+ const precision=target.detail==='Exact map selection'?'Selected map point · not GPS':target.detail==='Mapped street'?'Mapped street reference point':'Place reference point';
  const elevation=resolved?.elevation;
  const coordinates=Math.abs(ty).toFixed(5)+'°'+(ty>0?'S':'N')+'  '+Math.abs(tx).toFixed(5)+'°'+(tx<0?'W':'E');
  return <main className="offline-map" aria-label="Offline map">
@@ -288,6 +280,7 @@ export function OfflineMap(){
        <text x={lon+pixel*5} y={-lat-pixel*5} fontSize={pixel*11} className="offline-map-city-label">{name}</text>
       </g>)}
      </g>
+     <g data-layer="maritime-boundaries" aria-label="Partial maritime boundaries"><title>Philippines–Indonesia EEZ treaty boundary; other limits not bundled</title>{maritimeLines.map(line=><path key={line.id} d={line.path} className="offline-map-maritime" vectorEffect="non-scaling-stroke"/>)}</g>
      {pilot&&<g data-layer="philippine-streets">
       {[3,2,1,0].map(k=><path key={k} d={roads.layers[k]} className={'offline-map-road road-'+k} vectorEffect="non-scaling-stroke"/>)}
       {details&&<path d={details.d} className="offline-map-highlight" vectorEffect="non-scaling-stroke"/>}
@@ -309,11 +302,11 @@ export function OfflineMap(){
      </div>
     </form>
     <aside className="offline-map-target" aria-label="Selected location" aria-live="polite">
-     <div><div className="offline-map-target-title"><Crosshair size={15} aria-hidden="true"/><strong>{target.name}</strong></div><dl><div><dt>Coordinates</dt><dd>{coordinates}</dd></div><div><dt>Address</dt><dd>{address??"Not available offline"}{address&&<small>{resolved?.address?"Administrative area only":"Partial location only"}</small>}</dd></div><div><dt>Elevation</dt><dd>{elevation!==undefined?`${Math.round(elevation)} m`:"Not available offline"}{elevation!==undefined&&<small>Copernicus DEM · EGM2008 surface height</small>}</dd></div></dl><small className="offline-map-coverage">{coverage}</small></div>
+     <div><div className="offline-map-target-title"><Crosshair size={15} aria-hidden="true"/><strong>{target.name}</strong></div><dl><div><dt>Coordinates · WGS84</dt><dd>{coordinates}<small>{precision}</small></dd></div><div><dt>Address</dt><dd>{address??"Not available offline"}{address&&<small>{resolved?.address?"Administrative area only":"Partial location only"}</small>}</dd></div><div><dt>Elevation</dt><dd>{elevation!==undefined?`${Math.round(elevation)} m`:"Not available offline"}{elevation!==undefined&&<small>Copernicus DEM · EGM2008 surface height</small>}</dd></div></dl><small className="offline-map-coverage">{coverage}</small></div>
     </aside>
     <div className="offline-map-credit">
      <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap</a><a href="https://www.geonames.org/about.html">GeoNames</a>
-     <button type="button" onClick={download}>Source data</button>
+     <button type="button" onClick={download}>Source data</button><span className="offline-map-maritime-credit">Dashed: PH–Indonesia EEZ · partial</span><span className="offline-map-safety">Reference map · not for navigation</span>
     </div>
   </div>
  </main>;
