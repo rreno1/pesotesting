@@ -18,3 +18,6 @@
 .home-composer input{flex:1;min-width:0;border:0;background:transparent;color:var(--muted);opacity:1}
 .home-composer input::placeholder{color:var(--subtle);opacity:1}
 .home-composer button{display:grid;place-items:center;flex:none;width:40px;height:40px;border-radius:50%;border:0;background:var(--surface-hover);color:var(--muted)}
+.maps-preview{width:min(100%,798px);margin-inline:auto;padding:clamp(16px,5vw,38px)}
+.maps-preview .home-status h1{font-size:clamp(23px,3.5vw,31px);line-height:1.15;margin:0 0 9px}
+.maps-preview-link{display:inline-flex;align-items:center;gap:6px;min-height:44px;margin-top:6px;color:var(--accent);text-underline-offset:3px}

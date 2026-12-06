@@ -1,2 +1,2 @@
-import {MessagesSquare, BookOpen, Library, Sprout, Cross, Wrench, Folder, Settings, Calculator} from 'lucide-react';
-export const modules=[{name:'AI Chats',icon:MessagesSquare},{name:'Survival Guides',icon:BookOpen},{name:'Encyclopedia',icon:Library},{name:'Agriculture',icon:Sprout},{name:'First Aid',icon:Cross},{name:'Engineering & Repairs',icon:Wrench},{name:'Personal Documents',icon:Folder},{name:'Utilities',icon:Calculator},{name:'Settings',icon:Settings}];
+import {MessagesSquare, Map, BookOpen, Library, Sprout, Cross, Wrench, Folder, Settings, Calculator} from 'lucide-react';
+export const modules=[{name:'AI Chats',icon:MessagesSquare},{name:'Maps',icon:Map},{name:'Survival Guides',icon:BookOpen},{name:'Encyclopedia',icon:Library},{name:'Agriculture',icon:Sprout},{name:'First Aid',icon:Cross},{name:'Engineering & Repairs',icon:Wrench},{name:'Personal Documents',icon:Folder},{name:'Utilities',icon:Calculator},{name:'Settings',icon:Settings}];
