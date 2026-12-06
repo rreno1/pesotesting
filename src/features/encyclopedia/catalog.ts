@@ -1,3 +1,4 @@
+import {catchUp1929} from './catch-up-1929';
 import {coreSubjects} from './core-subjects';
 import { scienceHistory } from './science-history';
 import { coastalEcology } from './coastal-ecology';
@@ -6,6 +7,7 @@ import { marineAnimals } from './marine-animals';
 export type Entry={id:string;title:string;scientific:string;category:string;group:string;aliases:string[];summary:string;classification:string;safety:string;food:'food'|'conditional'|'not-for-consumption'|'not-applicable'|'toxic'|'unknown';sections:{title:string;body:string}[];facts:string[];sources:{url:string;label:string}[];photo:string|null;related:string[]};
 export const categories=["Biology","Earth science","Physics","Chemistry","Meteorology","Astronomy","Knots & Lashings","Navigation","Tools & Equipment","Engineering","Mathematics","History & Civilization"];
 export const entries:Entry[]=[
+  ...catchUp1929,
   {
     "id": "philippine-eagle",
     "title": "Philippine eagle",

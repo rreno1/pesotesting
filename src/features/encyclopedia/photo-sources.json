@@ -372,5 +372,230 @@
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
     "description": "An adult Philippine pangolin and her young in a forest in Palawan.",
     "pinnedSha256": "a05199d5bc97b8bf3b928aa92de102fad90f09728b5dbf5a471eff0f211ae64d"
+  },
+  {
+    "id": "graduated-cylinder",
+    "file": "Measuring cylinder.jpg",
+    "credit": "Srini297",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "description": "A transparent 50-millilitre graduated cylinder standing upright, with scale marks and a broad base.",
+    "pinnedSha256": "eb30962ca6fbca4cd7813a83ee4de90bc2b6486119fbc801d15701083a5a02a5"
+  },
+  {
+    "id": "wind-direction-vane",
+    "file": "Weather vane with anemometer, Tuscany.jpg",
+    "credit": "Albarubescens",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "description": "Arrow-shaped wind vane with a decorative cat and a separate cup anemometer below, in Tuscany.",
+    "pinnedSha256": "afc65c6181bc7a5f890a5b74b0390cd536ed63f138ce2f3966db71045aa4b43f"
+  },
+  {
+    "id": "truss-bridges",
+    "file": "Through Pratt Truss Bridge, Neshanic Station, NJ.jpg",
+    "credit": "Zeete",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "description": "Side view of the historic railroad through-truss at Neshanic Station, New Jersey, showing diagonal members above the deck.",
+    "pinnedSha256": "861e56d30081d6ad4532714acdd93afa6645e578ba73afc1e6d9f8c7161d99cf"
+  },
+  {
+    "id": "abacus-place-value",
+    "file": "Soroban (Abacus).JPG",
+    "credit": "Fisle",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "description": "Japanese soroban with rows of wooden beads and a horizontal bar separating the bead groups.",
+    "pinnedSha256": "17205e5b2fc1b56a074b6543cfd6182d4e6caa9655faa1a0b56a81badc034c4a"
+  },
+  {
+    "id": "slide-rule-logarithms",
+    "file": "Slide Rule.jpg",
+    "credit": "Felix Winkelnkemper",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "description": "Straight mechanical slide rule showing several engraved number scales and the sliding center strip.",
+    "pinnedSha256": "608f50abc5f834b7d0781903b0c1a16fc2c79aabb776fad915532b4e1170ec29"
+  },
+  {
+    "id": "simple-distillation-concept",
+    "file": "Distillation Apparatus.jpg",
+    "credit": "Baminnick",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "description": "Laboratory distillation glassware with a flask, a sloping condenser and a collection vessel.",
+    "pinnedSha256": "98dd2942e3e56cf7f9ea85af6a8ead777c3faa059d31090b3f643ed71497cf45"
+  },
+  {
+    "id": "rock-salt-crystals",
+    "file": "Crystals of NaCl.jpg",
+    "credit": "Alessandro e Damiano",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "description": "Small transparent sodium chloride crystals with visible cubic faces.",
+    "pinnedSha256": "a2adf340f61ee01f9aaf8e174b31d2999fb4e89dc2155ba813995da9c8dcd874"
+  },
+  {
+    "id": "magellans-cross-cebu",
+    "file": "Magellan’s Cross.jpg",
+    "credit": "Primho",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "description": "The visible cross within the painted ceiling pavilion at the Magellan’s Cross site in Cebu City.",
+    "pinnedSha256": "49347633bc9668e583c2222ff4f441613e35cb33bb46a378c16c0ac2faa59b01"
+  },
+  {
+    "id": "santo-nino-basilica-cebu",
+    "file": "Basilica del Santo Niño de Cebu.jpg",
+    "credit": "PatrickLloyd",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "description": "Stone facade and bell tower of the Basilica del Santo Niño de Cebu viewed from the public square.",
+    "pinnedSha256": "f059b06aa8360463126b71f76621b36f75e4bbcd125e291d258496d384e7287b"
+  },
+  {
+    "id": "polar-planimeter-area",
+    "file": "Amsler compensation planimeter 612 open.jpg",
+    "credit": "Slashme",
+    "license": "CC0 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "description": "An Amsler compensation planimeter set up on squared paper, with its two linked arms visible.",
+    "pinnedSha256": "6f661400286595e452b3a546f4abfdebc3efa28089b48b4ab79494ad201c05b0"
+  },
+  {
+    "id": "drafting-pantograph",
+    "file": "German Museum of Technology Berlin - 07TM-3438.jpg",
+    "credit": "Jorge Royan",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "description": "Drafting instruments in the German Museum of Technology, with the drilled wooden bars of a drawing pantograph at the right.",
+    "pinnedSha256": "91428eecc823198870b9c52accfa048490c5b1f35a2c835caee30fa248be0eeb"
+  },
+  {
+    "id": "cup-anemometers",
+    "file": "Cup-Anemometer.jpg",
+    "credit": "Arjuncm3",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "description": "A cup anemometer outdoors, with its cup rotor above a vertical shaft.",
+    "pinnedSha256": "39684abec6ed469716202934ab9026a5b43fd3bad3263a6b70486a3e564d8d3f"
+  },
+  {
+    "id": "paper-chromatography",
+    "file": "BlackInkChromatography.jpg",
+    "credit": "Oscar",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "description": "A strip of paper separating the colors of black ink above a glass of water.",
+    "pinnedSha256": "b358777b00bec03c800f9f817b83e0e0b32501bda0d486c866e651d895c68751"
+  },
+  {
+    "id": "prism-and-dispersion",
+    "file": "Refraction of daylight through a prism.jpg",
+    "credit": "T.Voekler",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "description": "Visible bands of color produced by passing daylight through a triangular prism. The prism itself is outside the frame.",
+    "pinnedSha256": "2dd9d4b14586cc9c54558dbba3ee9657e49267527d40e492f4dc3d3d99b3f016"
+  },
+  {
+    "id": "fort-santiago-gate",
+    "file": "Main gate of Fort Santiago, Manila, Philippines.jpg",
+    "credit": "Hcmnavarramd",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "description": "The sculpted main entrance to Fort Santiago in Intramuros, Manila, lit at night.",
+    "pinnedSha256": "a1dfc37a7bb622b095d82b42968d47f65438f351b335470fbec23d754f25335c"
+  },
+  {
+    "id": "columnar-jointing",
+    "file": "D185E02F- basalt columns giants causeway.jpg",
+    "credit": "Kbaue39",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "description": "Polygonal tops of basalt columns at the Giant’s Causeway, Northern Ireland.",
+    "pinnedSha256": "b5118f6c4909d93bb2992a79fafc3f074f9211edf48355a6a445d7aee3cad441"
+  },
+  {
+    "id": "combination-square",
+    "file": "CombinationSquareSet.jpg",
+    "credit": "Glenn McKechnie",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "description": "Combination square set with a steel rule, square head, protractor head and center head laid out separately.",
+    "pinnedSha256": "fd174a575efb9de248258f4184964b416019cb71c472fece04592ede044e780f"
+  },
+  {
+    "id": "mayon-stratovolcano",
+    "file": "Mayon 2018.jpg",
+    "credit": "TJBesa3",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "description": "The cone of Mayon above Legazpi at dusk, photographed in May 2018.",
+    "pinnedSha256": "87724f1c0cfb5c450dbf19abc01815858ca35ed2930bb777692af37b456de069"
+  },
+  {
+    "id": "micrometer-screw-gauges",
+    "file": "Micrometer screw gauge.jpg",
+    "credit": "Stephanie cheks",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "description": "An outside micrometer with a curved frame, an anvil, a spindle and a graduated thimble.",
+    "pinnedSha256": "8c357c2bb8f91233dd5a65a247866978a7962f7e2070f845d039fbac99ec99fb"
+  },
+  {
+    "id": "retractable-tape-measure",
+    "file": "Tape measure No 1.jpg",
+    "credit": "Boatbuilder",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "description": "A retractable measuring tape with the metal blade extended and the end hook visible.",
+    "pinnedSha256": "7607572eee53b812171f800b6fff6f65b5922fb88cca605b892ff0db44ab6fcc"
+  },
+  {
+    "id": "spirit-level-vials",
+    "file": "Spirit Level.jpg",
+    "credit": "S nova",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+    "description": "Close-up of a level’s clear vial, with its bubble between two index marks.",
+    "pinnedSha256": "ba5062fbf2b5a274d2cd3490f17ab1b221000f2f8c53e034110b537b37b294da"
+  },
+  {
+    "id": "stevenson-screen",
+    "file": "Stevenson screen, Crohamhurst Observatory, 2021.jpg",
+    "credit": "Kerry Raymond",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "description": "White louvred Stevenson screen on its stand at Crohamhurst Observatory, Queensland.",
+    "pinnedSha256": "705c54dd7e4a721164d25022e90fb54e21de7cfcafc703e5b7b5a3c5cbfe1192"
+  },
+  {
+    "id": "sundial-apparent-solar-time",
+    "file": "Bracewell Sundial.jpg",
+    "credit": "Dicklyon",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "description": "The Bracewell Radio Sundial in New Mexico, showing the central sphere and pavement marked for its shadow.",
+    "pinnedSha256": "f7a6db6734a6d992a76e1ec184d10dbd10921d1e66056a1e7bbc42242e14b960"
+  },
+  {
+    "id": "inclined-planes",
+    "file": "A ramp for disabled people in a wheelchair.jpg",
+    "credit": "Tarasna0922",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "description": "A shallow paved pedestrian ramp with a handrail beside a short set of steps.",
+    "pinnedSha256": "fa31354a902fe73dd1204f11eac517312ec29f832a018971de4d77d89963aeba"
+  },
+  {
+    "id": "separating-immiscible-liquids",
+    "file": "Separatory funnel with oil and colored water.jpg",
+    "credit": "PRHaney",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "description": "A separatory funnel showing clearly separated upper oil and lower green-dyed water layers.",
+    "pinnedSha256": "65f115ce8ef180cfe93c9f8975cb35e2ae5d70285f34c8a786913cf2177ea0c4"
   }
 ]
