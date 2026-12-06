@@ -705,5 +705,230 @@
     "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
     "description": "Killer whale surfacing in the tropical Pacific with a tall dark dorsal fin and pale saddle patch; the NOAA vessel is visible in the distance.",
     "pinnedSha256": "80a75ffa326b25ef2c8ce0cd57bce3890cbac48c0982c5449dcc661d728cc012"
+  },
+  {
+    "id": "chocolate-hills-karst",
+    "file": "Chocolate Hills, Bohol, Philippines.jpg",
+    "credit": "Charles J. Sharp",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "description": "Green, rounded limestone hills and wooded valleys at the Chocolate Hills in Bohol.",
+    "pinnedSha256": "3c999d1fffa25f8860ab7f7c02f792e5abdb5831d8b259e10a02962ccc580c6a"
+  },
+  {
+    "id": "pahoehoe-surface",
+    "file": "Pahoehoe.jpg",
+    "credit": "Luigicr94",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "description": "Solid pāhoehoe lava showing curved, rope-like folds on its dark surface.",
+    "pinnedSha256": "4037aecc06815eb9688bf26dd14c1063f36233972e2aea712f404edc595ccf51"
+  },
+  {
+    "id": "tipping-bucket-rain-gauge",
+    "file": "Interior tipping bucket.JPG",
+    "credit": "CambridgeBayWeather",
+    "license": "Public domain",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "description": "Open tipping-bucket rain gauge, showing the two-sided metal tipping assembly inside the circular housing.",
+    "pinnedSha256": "9a4b5b3621854fd3df077f77c8ef4b9c21a7f41e9d47c6e8a4fef19739286517"
+  },
+  {
+    "id": "virga",
+    "file": "Virga - NOAA.jpg",
+    "credit": "Grant W. Goodge, NOAA Photo Library",
+    "license": "Public domain",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "description": "Wisps of precipitation taper downward against a blue sky above the North Carolina hills.",
+    "pinnedSha256": "36505753e5ef89bb1389decb5c4b190ddee905219c958a628447a19afd17f04f"
+  },
+  {
+    "id": "sextants-and-angular-measurement",
+    "file": "Sextant-MnM 11 NA 59-IMG 5971.JPG",
+    "credit": "Rama",
+    "license": "CC BY-SA 3.0 FR",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/fr/",
+    "description": "Historic brass sextant on display, with the curved measuring scale, movable arm, and optical fittings visible.",
+    "pinnedSha256": "37a975e2e7d2bdce6bd7417ffd51daff3c67e8e7095b3b925750d69125d688ec"
+  },
+  {
+    "id": "marine-chronometers",
+    "file": "British Museum Marine Chronometer.jpg",
+    "credit": "BabelStone",
+    "license": "CC0 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "description": "Marine chronometer made by Thomas Earnshaw and used on HMS Beagle, in its open wooden box at the British Museum.",
+    "pinnedSha256": "4bd6c5b682519fb6df1d70f9d19212c1b67544cb829a0c26e33498796391be58"
+  },
+  {
+    "id": "foucault-pendulum-rotation",
+    "file": "Foucault pendulum closeup.jpg",
+    "credit": "Daniel Sancho",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+    "description": "Large reflective Foucault pendulum bob hanging above a circular display of marker pegs in Valencia.",
+    "pinnedSha256": "2f93d0d4e3e3a891d24250f7e2a56e0ee43301a5166908b4f9a66f5b588ec0ff"
+  },
+  {
+    "id": "alma-radio-interferometry",
+    "file": "ALMA antennas on Chajnantor.jpg",
+    "credit": "ESO/B. Tafreshi (twanight.org)",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "description": "Actual ALMA dish antennas at night on the Chajnantor Plateau, lit green by lights from other antennas during this long exposure.",
+    "pinnedSha256": "600f8f81c39cccc4618ae7db499b496d226a43fc00eaf509b639d38254d3fbd1"
+  },
+  {
+    "id": "solar-prominences",
+    "file": "Filament Burst (still) (17104895219).jpg",
+    "credit": "NASA/SDO",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "description": "Extreme-ultraviolet image from the Solar Dynamics Observatory showing the April 21, 2015 solar prominence at the Sun’s edge; color is assigned.",
+    "pinnedSha256": "0ae2e2f9f37499f66fe33ea02678858671f452fe7f100903504c28dc922d2d2c"
+  },
+  {
+    "id": "lunar-retroreflectors",
+    "file": "ALSEP AS14-67-9386.jpg",
+    "credit": "NASA",
+    "license": "Public domain",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "description": "Apollo 14’s laser ranging retroreflector array, photographed deployed on the Moon in February 1971.",
+    "pinnedSha256": "bb52a370d3fd452a815d09c5947cb6c35843a2a92a548f9aa1d04d73efc63797"
+  },
+  {
+    "id": "first-webb-mirror-segments",
+    "file": "James Webb Primary Mirror.jpg",
+    "credit": "NASA/MSFC/David Higginbotham",
+    "license": "Public domain",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "description": "NASA engineer Ernie Wright stands in front of Webb’s first six flight-ready gold mirror segments inside a cryogenic test chamber.",
+    "pinnedSha256": "b1bc1ed8290fe8aae8211686a3d4b85b2913db5da829a679672405d86baa8eca"
+  },
+  {
+    "id": "fogbows",
+    "file": "Fogbow and Brocken spectre, Beinn na Cille - geograph.org.uk - 1779503.jpg",
+    "credit": "Jim Barton",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+    "description": "A broad pale fogbow in mist on Beinn na Cille, separate from the smaller colored ring around the photographer’s shadow.",
+    "pinnedSha256": "fc82e32cf3f7951501d4d626ce97592a51c1b46de3f8e10acbaa3f4a8800df97"
+  },
+  {
+    "id": "pillow-lava",
+    "file": "Subaqueous pillow lava, Pearl and Hermes (Expn4917 27329252523).jpg",
+    "credit": "NOAA Photo Library",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "description": "Two bulbous pillow lava lobes on the seabed at Pearl and Hermes, photographed on a NOAA expedition.",
+    "pinnedSha256": "2a9d9140a9c895eae6390c276b53d39e4264790a54abceca6d29300358ed8263"
+  },
+  {
+    "id": "weather-balloon-radiosonde",
+    "file": "Radiosonde RCPC.JPG",
+    "credit": "劉久弘",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "description": "A radiosonde prepared at Taipei weather station in 2010, with its instrument housing and suspension fittings visible.",
+    "pinnedSha256": "1f03cbb464f80a39262fa9be69b3d2de2ff493efdd29c3641b4ce5e4a22fea6c"
+  },
+  {
+    "id": "glacial-striations",
+    "file": "Glacial striations.JPG",
+    "credit": "Amezcackle",
+    "license": "Public domain",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "description": "Parallel glacial striations on polished granite at Whistler, British Columbia.",
+    "pinnedSha256": "1ffc77d94416cdf28f636f47e7976fcb253b8a57026f0418462a2b8a0dd4a404"
+  },
+  {
+    "id": "fossil-ripple-marks",
+    "file": "Ripple Marks (4500337506).jpg",
+    "credit": "Glacier National Park, National Park Service",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "description": "Closely spaced fossil ripple ridges preserved in reddish sedimentary rock in Glacier National Park.",
+    "pinnedSha256": "b4852ed7979072cb93bdaca2a9bd0fee2eadfd676a5a5cbf2fdfb5aed79319a8"
+  },
+  {
+    "id": "lenticular-clouds",
+    "file": "LenticularClouds.jpg",
+    "credit": "CharlieCarno",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "description": "Smooth lens-shaped clouds over snowy Pen y Fan in the Brecon Beacons.",
+    "pinnedSha256": "4cad0907b20ea9a39a35e80ce52acadf000c49ebfcface306689d6eb3d2af58e"
+  },
+  {
+    "id": "meteorite-fusion-crust",
+    "file": "AllendeMeteorite.jpg",
+    "credit": "H. Raab",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "description": "Allende meteorite specimen with a patch of dark fusion crust contrasting with exposed interior.",
+    "pinnedSha256": "84d851325d76339bc6d0d3d8fc3d32cf0eca54b4d3050182aa82159581bdafbc"
+  },
+  {
+    "id": "gps-clock-offset",
+    "file": "GPS tracking satellites.jpg",
+    "credit": "Vaughan Weather",
+    "license": "CC BY-SA 2.5",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.5/",
+    "description": "Yellow Garmin eTrex receiver displaying its satellite acquisition screen; it does not display the underlying clock correction.",
+    "pinnedSha256": "3b844cb7dc8745db3bdb1feb45abebc00635829e718937cc707b11852298b787"
+  },
+  {
+    "id": "taffrail-log",
+    "file": "Walker's \"Cherbub\" Ship-Log.jpg",
+    "credit": "Skalavagr",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "description": "Brass-faced Walker Cherub mechanical ship-log register on display at Scalloway Museum.",
+    "pinnedSha256": "61a2a3cfb4e07644a4107dff36b8f2b56081d7776bfd12a32bcb53588500be2f"
+  },
+  {
+    "id": "tuning-forks-resonance",
+    "file": "Tuning fork on resonator.jpg",
+    "credit": "Brian0918",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "description": "Max Kohl tuning fork mounted on its hollow wooden resonance box.",
+    "pinnedSha256": "e2eea810dbd7f9446da289c09dee5c989547026533586e829c3203afe86d7a48"
+  },
+  {
+    "id": "bridge-expansion-joints",
+    "file": "Whittier Bridge- Expansion joint ready to be set in place (21010169043).jpg",
+    "credit": "MassDOT",
+    "license": "Public domain",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "description": "A bridge expansion joint on the Whittier Bridge deck during construction, before installation.",
+    "pinnedSha256": "49f79a2a71efc16e0fbaeafd8e3ebb0f198dd0db9f0c240468d34a08447aae1e"
+  },
+  {
+    "id": "rolling-element-bearings",
+    "file": "Self Alligning Ball Bearings.jpg",
+    "credit": "FKL India",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "description": "Open self-aligning ball bearing with two visible rows of balls between its metal rings.",
+    "pinnedSha256": "627a896ddaad47382b8baa7a4655d93067dec83f50d2fd5518d7bc293a4e7a6e"
+  },
+  {
+    "id": "gyroscope-precession",
+    "file": "Foucault gyroscope-CnAM 7688-IMG 5422-white.jpg",
+    "credit": "Rama",
+    "license": "CC BY-SA 3.0 FR",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/fr/",
+    "description": "Foucault gyroscope in the Musée des Arts et Métiers collection, showing the suspended rotor and supporting rings.",
+    "pinnedSha256": "874441f3c9e8422b40bf01d1c6ca7b3b1f6dac2b930e935a8755400dc56d81c6"
+  },
+  {
+    "id": "polarized-glare",
+    "file": "Polarization filter effect-water surface.jpg",
+    "credit": "Ralf Roletschek",
+    "license": "CC BY-SA 2.0 DE",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/de/",
+    "description": "Two genuine photographs of the same water surface: above without a polarizer, below with a polarizer reducing glare.",
+    "pinnedSha256": "e56623a46887a1e9a711a28743dbf092f86aa46019642d44c70b4871d142bc45"
   }
 ]

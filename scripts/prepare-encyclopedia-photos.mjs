@@ -7,7 +7,7 @@ await mkdir(dir,{recursive:true});
 const headers={'User-Agent':'CyberScoutFieldDeck/0.4.0 (offline educational media; https://github.com/rreno1/pesotesting)'};
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 async function get(url){for(let i=0;i<3;i++){await sleep(1300);const r=await fetch(url,{headers,signal:AbortSignal.timeout(20000)});if(r.ok)return r;if(![429,503].includes(r.status)||i===2)throw Error('HTTP '+r.status);const seconds=Number(r.headers.get('retry-after'));await r.body?.cancel();await sleep(Math.max(12000*(i+1),Math.min(60000,Number.isFinite(seconds)?seconds*1000:0)))}throw Error('request failed')}
-const licenses=new Set(['CC BY 2.0','CC BY 2.5','CC BY 3.0','CC BY 4.0','CC BY-SA 2.0','CC BY-SA 2.5','CC BY-SA 3.0','CC BY-SA 4.0','CC0 1.0','Public domain','PDM']);
+const licenses=new Set(['CC BY 2.0','CC BY 2.5','CC BY 3.0','CC BY 4.0','CC BY-SA 2.0','CC BY-SA 2.5','CC BY-SA 3.0','CC BY-SA 3.0 FR','CC BY-SA 2.0 DE','CC BY-SA 4.0','CC0 1.0','Public domain','PDM']);
 const results=[];
 const strip=s=>String(s||'').replace(/<[^>]*>/g,' ').replace(/\s+/g,' ').trim();
 for(const item of source) {
