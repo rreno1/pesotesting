@@ -1,2 +1,4 @@
-@media(max-width:480px){header{padding:0 10px;gap:7px}.brand small{display:none}.status{font-size:8px}.quick button{padding:11px 9px;font-size:12px}}
+@media(max-width:480px){header{padding:0 10px;gap:7px}.brand{flex-basis:180px}.status{font-size:8px}.quick button{padding:11px 9px;font-size:12px}}
 @media(max-width:480px){.module{padding:18px 14px 35px}}
+
+@media(max-width:360px){header{gap:4px}.status{letter-spacing:0;font-size:7px}.brand{flex-basis:150px}}

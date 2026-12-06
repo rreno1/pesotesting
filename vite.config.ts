@@ -1,6 +1,6 @@
 import {defineConfig} from 'vite';
 export default defineConfig({plugins:[{name:'cyberscout-offline-shell',apply:'build',enforce:'post',generateBundle(_,bundle){
-const assets=['/index.html','/manifest.webmanifest','/icon.svg',...Object.keys(bundle).filter(n=>n!=='index.html'&&n!=='sw.js').map(n=>'/'+n)];
+const assets=['/index.html','/manifest.webmanifest','/icon-192.png','/icon-512.png','/brand-horizontal.png','/brand-stacked.png',...Object.keys(bundle).filter(n=>n!=='index.html'&&n!=='sw.js').map(n=>'/'+n)];
 const cache='cyberscout-shell-'+Date.now().toString(36)+'-'+Object.keys(bundle).join('|').split('').reduce((a,c)=>((a*31+c.charCodeAt(0))>>>0),0).toString(36);
 const source=[
 'const CACHE='+JSON.stringify(cache)+';const ASSETS='+JSON.stringify([...new Set(assets)])+';',
