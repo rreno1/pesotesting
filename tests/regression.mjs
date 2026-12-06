@@ -28,9 +28,12 @@ async function run(){
  });
  await page.goto(url,{waitUntil:'load'});
  await check('home shows unavailable chat on startup',async()=>{await page.getByRole('heading',{name:'AI Chat is in development'}).waitFor();assert.equal(new URL(page.url()).hash,'#/home');assert.equal(await page.getByRole('textbox',{name:'Message'}).isDisabled(),true);assert.equal(await page.getByRole('button',{name:'Send message'}).isDisabled(),true)});
- await check('Maps opens on the world with the Philippines selected',async()=>{
+ await check('Maps initially fits the Philippines',async()=>{
   await page.goto(url+'/#/maps');await page.getByRole('main',{name:'Offline map',exact:true}).waitFor();
-  assert.equal(await page.locator('[data-layer=world-overview]').count(),1);
+  assert.equal(await page.locator('[data-layer=philippines-overview]').count(),1);
+  await page.waitForFunction(()=>{const [x,y,w,h]=document.querySelector('.offline-map-canvas').getAttribute('viewBox').split(' ').map(Number);return Math.abs(x+w/2-122.3)<.01&&Math.abs(y+h/2+12.35)<.01&&h>=17});
+  assert.equal(await page.locator('.offline-map-reticle circle').count(),1);
+  assert.equal(await page.getByText('Elevation',{exact:true}).count(),1);
   assert.equal(await page.locator('.offline-map h1').count(),0);
   assert.equal(await page.locator('.offline-map-reticle').count(),1);
   assert.equal(await page.locator('[data-layer=philippine-streets]').count(),0);
@@ -111,6 +114,22 @@ async function run(){
    await input.press('ArrowDown');await input.press('Enter');
    await card.getByText('Hilongos town center, Leyte',{exact:true}).waitFor();
    await page.getByRole('img',{name:/Hilongos town center.* offline streets/}).waitFor();
+   // A tap is a geographic selection, not a snap to a nearby street or city.
+   const point=await map.evaluate(el=>{const box=el.getBoundingClientRect(),p=el.createSVGPoint();p.x=Math.round(box.left+box.width*.50);p.y=Math.round(box.top+box.height*.60);const q=p.matrixTransform(el.getScreenCTM().inverse());return {screenX:p.x,screenY:p.y,lon:q.x,lat:-q.y};});
+   await page.mouse.click(point.screenX,point.screenY);
+   await card.getByText('Selected point',{exact:true}).waitFor();
+   const expected=Math.abs(point.lat).toFixed(5)+'°'+(point.lat<0?'S':'N')+'  '+Math.abs(point.lon).toFixed(5)+'°'+(point.lon<0?'W':'E');
+   const actual=await card.locator('dd').first().innerText();
+   assert(actual.replace(/\s+/g,' ').includes(expected.replace(/\s+/g,' ')));
+   assert.equal(await page.locator('[data-layer=maritime-boundaries] path').count(),1);
+   assert.equal(await page.locator('.offline-map-safety').textContent(),'Reference map · not for navigation');
+   await input.fill('10.375123, 124.748456');
+   await page.getByRole('option',{name:/10\.375123, 124\.748456/}).click();
+   await card.getByText('Selected point',{exact:true}).waitFor();
+   await card.getByText(/10\.37512°N\s+124\.74846°E/).waitFor();
+   await zoomTo(.04);
+   assert.equal(await page.locator('.offline-map-world').count(),0);
+   assert.equal(await page.locator('[data-layer=local-coastline]').count(),1);
    await input.fill('zz-no-such-location');
    await page.getByText('No matching place in the offline map.').waitFor();
    await input.press('Escape');assert.equal(await input.getAttribute('aria-expanded'),'false');
