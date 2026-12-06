@@ -855,6 +855,1099 @@ export const entries:Entry[]=[
       "bowline",
       "clove-hitch"
     ]
+  },
+  {
+    "id": "tree-sparrow",
+    "title": "Eurasian tree sparrow",
+    "scientific": "Passer montanus",
+    "category": "Biology",
+    "group": "Birds",
+    "aliases": [
+      "maya",
+      "sparrow"
+    ],
+    "summary": "A familiar small bird of Philippine towns, gardens and farms.",
+    "classification": "Animalia · Aves · Passeriformes · Passeridae",
+    "food": "not-for-consumption",
+    "safety": "Observe freely living birds without capture or feeding.",
+    "sections": [
+      {
+        "title": "Identification",
+        "body": "Look for a chestnut cap, pale cheeks with a dark spot and a small dark throat patch. The short conical bill is suited to handling seeds. Male and female plumage is broadly similar, and young birds may be less sharply marked. The local name maya is applied to multiple small birds, so the name alone is not a reliable species identification."
+      },
+      {
+        "title": "Habitat and feeding",
+        "body": "Often encountered in settlements, agricultural areas and open habitats. Small seeds and grains are important foods, while insects and other small invertebrates may be taken, particularly during breeding. Birds use cavities and sheltered structures for nesting."
+      },
+      {
+        "title": "Field observation",
+        "body": "Watch from a distance and note the head pattern, bill shape and flock behavior. Compare the cheek markings with other sparrows. Keep pet cats away from wild birds, avoid touching sick birds and report unusual bird deaths to animal-health authorities."
+      }
+    ],
+    "facts": [
+      "Both sexes have very similar adult plumage.",
+      "Its cheek spot is a useful distinction from many other small urban birds.",
+      "The term maya does not always refer to this species."
+    ],
+    "sources": [
+      {
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12329429/",
+        "label": "Philippine bird occurrence study"
+      },
+      {
+        "url": "https://www.gbif.org/species/search",
+        "label": "GBIF · Species taxonomy and records"
+      }
+    ],
+    "photo": "Eurasian Tree Sparrow in the Philippines.jpg",
+    "related": [
+      "philippine-eagle",
+      "collared-kingfisher"
+    ]
+  },
+  {
+    "id": "collared-kingfisher",
+    "title": "Collared kingfisher",
+    "scientific": "Todiramphus chloris",
+    "category": "Biology",
+    "group": "Birds",
+    "aliases": [
+      "kingfisher",
+      "collared kingfisher"
+    ],
+    "summary": "A blue-green and white kingfisher found in coastal and other open habitats.",
+    "classification": "Animalia · Aves · Coraciiformes · Alcedinidae",
+    "food": "not-for-consumption",
+    "safety": "Wild bird; observe without disturbing nesting sites.",
+    "sections": [
+      {
+        "title": "Identification",
+        "body": "The broad head, strong pointed bill, contrasting pale underside and white neck collar are useful field features. Upperparts can look turquoise or greenish depending on lighting. Other kingfishers may share some of these colors; use the complete pattern and location."
+      },
+      {
+        "title": "Habitat and diet",
+        "body": "Often occurs around mangroves, coasts and suitable trees in open landscapes. It takes small animals, including crustaceans and insects, and is not restricted to catching fish. It often watches from a perch before descending toward prey."
+      },
+      {
+        "title": "Breeding and ecological role",
+        "body": "Kingfishers can use cavities for nesting, depending on the species and habitat. Protect coastal trees and natural feeding areas. Never approach a nest or play recorded calls repeatedly to attract birds for a photograph."
+      }
+    ],
+    "facts": [
+      "Not all kingfishers specialize in fish.",
+      "The prominent bill is useful for capturing several kinds of prey.",
+      "A white collar is a memorable field mark."
+    ],
+    "sources": [
+      {
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12329429/",
+        "label": "Philippine bird occurrence study"
+      },
+      {
+        "url": "https://www.gbif.org/species/search",
+        "label": "GBIF · Species taxonomy and records"
+      }
+    ],
+    "photo": "Todiramphus chloris, collared kingfisher.jpg",
+    "related": [
+      "tree-sparrow",
+      "mangroves"
+    ]
+  },
+  {
+    "id": "dugong",
+    "title": "Dugong",
+    "scientific": "Dugong dugon",
+    "category": "Biology",
+    "group": "Mammals",
+    "aliases": [
+      "sea cow",
+      "dugong"
+    ],
+    "summary": "A marine mammal that depends strongly on seagrass habitats.",
+    "classification": "Animalia · Mammalia · Sirenia · Dugongidae",
+    "food": "not-for-consumption",
+    "safety": "Protected marine wildlife; do not approach, capture or consume.",
+    "sections": [
+      {
+        "title": "Identification and anatomy",
+        "body": "A large streamlined mammal with paddle-like forelimbs, a downward-facing mouth and a broad tail with two flukes. Unlike fish, dugongs breathe air through lungs and surface regularly. The tail shape distinguishes them from the paddle-shaped tails of manatees."
+      },
+      {
+        "title": "Habitat and diet",
+        "body": "Dugongs feed mainly on seagrasses in suitable shallow coastal habitats. Healthy seagrass meadows provide feeding grounds and support many other organisms. Turbidity, coastal disturbance and damage to seagrass can reduce usable habitat."
+      },
+      {
+        "title": "Conservation and encounters",
+        "body": "Dugongs reproduce slowly and can be affected by entanglement, vessel collisions and habitat loss. Observe according to authorized local wildlife rules; never chase, feed, touch or block a surfacing animal. Report a stranded individual to competent marine authorities."
+      }
+    ],
+    "facts": [
+      "Dugongs are related to manatees.",
+      "Their closest living land relatives include elephants.",
+      "They are mammals despite spending their entire lives in water."
+    ],
+    "sources": [
+      {
+        "url": "https://www.cms.int/country/philippines",
+        "label": "Convention on Migratory Species · Philippines"
+      },
+      {
+        "url": "https://www.gbif.org/species/search",
+        "label": "GBIF · Species taxonomy and records"
+      }
+    ],
+    "photo": null,
+    "related": [
+      "green-turtle",
+      "mangroves"
+    ]
+  },
+  {
+    "id": "green-turtle",
+    "title": "Green sea turtle",
+    "scientific": "Chelonia mydas",
+    "category": "Biology",
+    "group": "Reptiles",
+    "aliases": [
+      "pawikan",
+      "green turtle"
+    ],
+    "summary": "A migratory marine reptile whose adults often graze seagrasses and algae.",
+    "classification": "Animalia · Reptilia · Testudines · Cheloniidae",
+    "food": "not-for-consumption",
+    "safety": "Protected wildlife; do not collect eggs, turtles or shell material.",
+    "sections": [
+      {
+        "title": "Identification",
+        "body": "A smooth oval carapace, blunt head and paddle-like flippers suit marine swimming. The arrangement of head scales and shell scutes can help distinguish species when examined by trained observers. The name does not mean that the shell must be green."
+      },
+      {
+        "title": "Life cycle",
+        "body": "Females come ashore to lay eggs. Hatchlings enter the sea and later occupy different habitats as they grow. Adults in many populations consume substantial amounts of marine plant material, though diet varies with life stage and region."
+      },
+      {
+        "title": "Responsible encounters",
+        "body": "Keep clear of nesting turtles, hatchlings and their path to the sea. Avoid flash photography, touching, feeding and blocking surfacing turtles. Report stranded or injured animals through local wildlife authorities. Artificial lights, plastics and fishing gear can threaten turtles."
+      }
+    ],
+    "facts": [
+      "The common name refers to the color of body fat rather than the shell.",
+      "Sea turtles must surface to breathe air.",
+      "Nest temperatures influence offspring sex in sea turtles."
+    ],
+    "sources": [
+      {
+        "url": "https://www.cms.int/country/philippines",
+        "label": "Convention on Migratory Species · Philippines"
+      },
+      {
+        "url": "https://www.fisheries.noaa.gov/species/green-turtle",
+        "label": "NOAA Fisheries · Green turtle"
+      }
+    ],
+    "photo": "Green-sea-turtle.jpg",
+    "related": [
+      "dugong",
+      "mangroves"
+    ]
+  },
+  {
+    "id": "whale-shark",
+    "title": "Whale shark",
+    "scientific": "Rhincodon typus",
+    "category": "Biology",
+    "group": "Fish",
+    "aliases": [
+      "butanding",
+      "whale shark"
+    ],
+    "summary": "The largest living fish, feeding by filtering small organisms from seawater.",
+    "classification": "Animalia · Chondrichthyes · Orectolobiformes · Rhincodontidae",
+    "food": "not-for-consumption",
+    "safety": "Protected wildlife; follow authorized observation rules.",
+    "sections": [
+      {
+        "title": "Identification",
+        "body": "A large broad-headed shark with white spots and stripes against a darker background. Its skeleton is largely cartilaginous, and its broad mouth lies toward the front of the head. Pattern and body form help trained observers distinguish it from other sharks."
+      },
+      {
+        "title": "Feeding and migration",
+        "body": "Whale sharks filter small organisms and other particles from the water. Feeding aggregations can occur when suitable prey is concentrated. Individuals travel across wide marine areas; observations alone do not establish where they breed."
+      },
+      {
+        "title": "Human interaction",
+        "body": "The large body and tail can injure people accidentally even though the species is a filter feeder. Do not touch, ride, chase or obstruct the animal. Avoid feeding or other activities that alter natural behavior, and follow applicable local regulations."
+      }
+    ],
+    "facts": [
+      "Whale sharks are fish, not whales.",
+      "They filter food through specialized structures associated with the gills.",
+      "Spot patterns are useful in individual photo-identification studies."
+    ],
+    "sources": [
+      {
+        "url": "https://www.cms.int/country/philippines",
+        "label": "Convention on Migratory Species · Philippines"
+      },
+      {
+        "url": "https://www.gbif.org/species/search",
+        "label": "GBIF · Species taxonomy and records"
+      }
+    ],
+    "photo": "Rhincodon typus.jpg",
+    "related": [
+      "milkfish",
+      "octopuses"
+    ]
+  },
+  {
+    "id": "tree-frog",
+    "title": "Common Southeast Asian tree frog",
+    "scientific": "Polypedates leucomystax",
+    "category": "Biology",
+    "group": "Amphibians",
+    "aliases": [
+      "common tree frog",
+      "Asiatic tree frog",
+      "palaka"
+    ],
+    "summary": "A climbing frog encountered in suitable Philippine lowland habitats.",
+    "classification": "Animalia · Amphibia · Anura · Rhacophoridae",
+    "food": "not-for-consumption",
+    "safety": "Do not consume or handle unidentified frogs.",
+    "sections": [
+      {
+        "title": "Identification",
+        "body": "Typically a slender frog with elongated limbs, enlarged toe pads and variable brown coloration, sometimes with longitudinal markings. Similar species and distinct lineages can be difficult to separate using appearance alone. Calls, geography and expert examination can be relevant."
+      },
+      {
+        "title": "Habitat and behavior",
+        "body": "The Philippine literature records frogs under this name in agricultural and disturbed habitats as well as forest and wetlands. They often climb vegetation and become active at night, feeding on small invertebrates."
+      },
+      {
+        "title": "Reproduction",
+        "body": "Tree frogs in this group can produce foam nests in association with water. Eggs and tadpoles develop through stages before metamorphosis into frogs. Protect breeding sites and avoid transferring frogs between habitats; this can spread pathogens."
+      }
+    ],
+    "facts": [
+      "Toe pads help the frog grip surfaces.",
+      "The foam nest helps protect developing eggs.",
+      "A tadpole and adult frog have very different body forms."
+    ],
+    "sources": [
+      {
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5096358/",
+        "label": "Philippine amphibians and reptiles · Mindanao survey"
+      },
+      {
+        "url": "https://www.gbif.org/species/search",
+        "label": "GBIF · Species taxonomy and records"
+      }
+    ],
+    "photo": "Polypedates leucomystax 211967600.jpg",
+    "related": [
+      "banded-bullfrog",
+      "forest-ecosystems"
+    ]
+  },
+  {
+    "id": "banded-bullfrog",
+    "title": "Banded bullfrog",
+    "scientific": "Kaloula pulchra",
+    "category": "Biology",
+    "group": "Amphibians",
+    "aliases": [
+      "Asian painted frog",
+      "chubby frog"
+    ],
+    "summary": "A stout burrowing frog introduced to parts of the Philippines.",
+    "classification": "Animalia · Amphibia · Anura · Microhylidae",
+    "food": "not-for-consumption",
+    "safety": "Avoid handling or eating unfamiliar amphibians.",
+    "sections": [
+      {
+        "title": "Identification",
+        "body": "A round-bodied frog with a narrow head, short limbs and contrasting pale or brownish side bands. Color and pattern vary with age and lighting. Observe its body shape and calling behavior rather than treating one marking as definitive."
+      },
+      {
+        "title": "Ecology",
+        "body": "It often shelters in soil or moist cover and can emerge after rain. It consumes small invertebrates. Introduced populations have been reported in disturbed Philippine habitats; impacts on native communities vary and require monitoring."
+      },
+      {
+        "title": "Responsible observation",
+        "body": "Do not release captive frogs, transport them to new sites or attempt to control populations without authorized guidance. Maintain basic hygiene after contact with amphibian habitat. Report observations to local biodiversity specialists when useful."
+      }
+    ],
+    "facts": [
+      "Its rounded body gives it the nickname chubby frog.",
+      "The narrowmouth frog family includes many small-bodied species.",
+      "Many frogs are especially active when moisture conditions improve."
+    ],
+    "sources": [
+      {
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3591760/",
+        "label": "Philippine amphibians and reptiles · Luzon survey"
+      },
+      {
+        "url": "https://www.gbif.org/species/search",
+        "label": "GBIF · Species taxonomy and records"
+      }
+    ],
+    "photo": "Kaloula pulchra 1.jpg",
+    "related": [
+      "tree-frog",
+      "forest-ecosystems"
+    ]
+  },
+  {
+    "id": "asian-honeybee",
+    "title": "Asian honey bee",
+    "scientific": "Apis cerana",
+    "category": "Biology",
+    "group": "Insects & Invertebrates",
+    "aliases": [
+      "honeybee",
+      "putyokan",
+      "bubuyog"
+    ],
+    "summary": "A social bee that visits flowers, collects nectar and pollen, and pollinates plants.",
+    "classification": "Animalia · Arthropoda · Insecta · Hymenoptera · Apidae",
+    "food": "not-applicable",
+    "safety": "Do not disturb colonies; stings can cause severe allergic reactions.",
+    "sections": [
+      {
+        "title": "Identification",
+        "body": "A compact hairy bee with patterned abdominal bands and two pairs of wings. Pollen carried on the legs may be visible. Several bee species have similar appearances, so color alone does not confirm the species."
+      },
+      {
+        "title": "Colony life",
+        "body": "Colonies contain a reproductive queen, workers and males. Workers perform tasks including feeding larvae, gathering resources and maintaining the nest. Honey is stored carbohydrate-rich food for the colony."
+      },
+      {
+        "title": "Pollination and safety",
+        "body": "As bees move among flowers they can transfer pollen and help plants reproduce. Protect flowering habitat and avoid spraying pesticides unnecessarily. Never open an unfamiliar nest. Severe breathing problems or collapse after a sting require emergency help. Honey from a known safe food supply is distinct from collecting wild nests; honey must not be given to infants under one year."
+      }
+    ],
+    "facts": [
+      "Honey bees communicate information about food sources through movement.",
+      "Worker bees are female.",
+      "Pollination helps many crops produce fruit and seeds."
+    ],
+    "sources": [
+      {
+        "url": "https://www.gbif.org/species/search",
+        "label": "GBIF · Species taxonomy and records"
+      },
+      {
+        "url": "https://ati.da.gov.ph/",
+        "label": "Philippine Agricultural Training Institute"
+      },
+      {
+        "url": "https://www.cdc.gov/botulism/prevention/index.html",
+        "label": "CDC · Botulism prevention"
+      }
+    ],
+    "photo": "Apiscerana.jpg",
+    "related": [
+      "malunggay",
+      "forest-ecosystems"
+    ]
+  },
+  {
+    "id": "aedes-mosquito",
+    "title": "Yellow fever mosquito",
+    "scientific": "Aedes aegypti",
+    "category": "Biology",
+    "group": "Insects & Invertebrates",
+    "aliases": [
+      "dengue mosquito",
+      "lamok"
+    ],
+    "summary": "A container-breeding mosquito capable of transmitting dengue and other viruses.",
+    "classification": "Animalia · Arthropoda · Insecta · Diptera · Culicidae",
+    "food": "not-applicable",
+    "safety": "Avoid bites; seek medical care for concerning illness.",
+    "sections": [
+      {
+        "title": "Identification",
+        "body": "Adults often appear dark with pale leg bands and a characteristic pale lyre-like pattern on the thorax. Related species may resemble it, and very small mosquitoes are difficult to identify without expertise."
+      },
+      {
+        "title": "Life cycle",
+        "body": "Eggs, larvae, pupae and flying adults are distinct stages. Water-holding containers can support immature stages. Females may take blood meals, while mosquitoes also use plant sugars. Infection risk cannot be judged from the appearance of a mosquito."
+      },
+      {
+        "title": "Prevention",
+        "body": "Remove unnecessary standing-water containers, cover water storage and clean containers regularly. Use effective repellents according to the label, protective clothing and screens. If fever occurs, seek clinical advice, especially for severe abdominal pain, persistent vomiting, bleeding or unusual lethargy."
+      }
+    ],
+    "facts": [
+      "Mosquito larvae and pupae develop in water.",
+      "Aedes aegypti often bites during daylight hours.",
+      "Only some mosquitoes carry a particular pathogen."
+    ],
+    "sources": [
+      {
+        "url": "https://www.who.int/news-room/fact-sheets/detail/dengue-and-severe-dengue",
+        "label": "WHO · Dengue"
+      },
+      {
+        "url": "https://www.gbif.org/species/search",
+        "label": "GBIF · Species taxonomy and records"
+      }
+    ],
+    "photo": "Aedes aegypti mosquito.jpg",
+    "related": [
+      "viruses",
+      "asian-honeybee"
+    ]
+  },
+  {
+    "id": "milkfish",
+    "title": "Milkfish",
+    "scientific": "Chanos chanos",
+    "category": "Biology",
+    "group": "Fish",
+    "aliases": [
+      "bangus"
+    ],
+    "summary": "A widely cultivated food fish adapted to coastal and brackish environments.",
+    "classification": "Animalia · Actinopterygii · Gonorynchiformes · Chanidae",
+    "food": "food",
+    "safety": "Documented food use: obtain fish from a reputable food supply; cook and store safely.",
+    "sections": [
+      {
+        "title": "Identification",
+        "body": "An elongated silvery fish with a deeply forked tail and relatively small mouth. The streamlined body is suited to sustained swimming. The species is the only living member of its family, Chanidae."
+      },
+      {
+        "title": "Ecology and aquaculture",
+        "body": "Milkfish occur in tropical marine and coastal waters. Juveniles can use suitable shallow and brackish habitats; fish farming relies on appropriate water quality and feeding. They consume small food particles and organisms rather than having the large jaws of a major fish predator."
+      },
+      {
+        "title": "Food handling",
+        "body": "Milkfish is a familiar Philippine food fish with many fine bones. Buy from reliable suppliers, maintain the cold chain, prepare on clean surfaces and cook thoroughly. Do not eat fish from polluted water or fish whose species and storage history are uncertain."
+      }
+    ],
+    "facts": [
+      "Bangus has numerous fine intermuscular bones.",
+      "Its forked tail helps efficient swimming.",
+      "Milkfish can tolerate a range of salinities."
+    ],
+    "sources": [
+      {
+        "url": "https://www.who.int/news-room/fact-sheets/detail/food-safety",
+        "label": "WHO · Food safety"
+      },
+      {
+        "url": "https://www.bfar.da.gov.ph/",
+        "label": "Philippine Bureau of Fisheries and Aquatic Resources"
+      },
+      {
+        "url": "https://www.gbif.org/species/search",
+        "label": "GBIF · Species taxonomy and records"
+      }
+    ],
+    "photo": "Milkfish.jpg",
+    "related": [
+      "whale-shark",
+      "octopuses"
+    ]
+  },
+  {
+    "id": "banana",
+    "title": "Cultivated bananas",
+    "scientific": "Musa cultivars",
+    "category": "Biology",
+    "group": "Plants",
+    "aliases": [
+      "saging",
+      "saba",
+      "banana"
+    ],
+    "summary": "Large tropical herbs producing fruits grown for eating or cooking.",
+    "classification": "Plantae · Zingiberales · Musaceae",
+    "food": "food",
+    "safety": "Documented food use: fruit of known cultivated food varieties.",
+    "sections": [
+      {
+        "title": "Identification",
+        "body": "Bananas look tree-like but their upright pseudostem consists of tightly overlapping leaf bases. Large elongated leaves arise from this structure. Fruit develops in clusters on a flowering stalk; cultivars differ substantially in size, seed content and color."
+      },
+      {
+        "title": "Domestication",
+        "body": "Many cultivated bananas derive from Musa acuminata and hybrids involving Musa balbisiana. Cultivated fruits are often seedless or nearly seedless, and growers propagate selected varieties vegetatively. Wild relatives may have numerous hard seeds."
+      },
+      {
+        "title": "Food and cultivation",
+        "body": "Known dessert cultivars are eaten ripe, while cooking cultivars such as saba are commonly cooked. Use food-grade produce and suitable planting material. Other tissues have different uses and are not automatically edible. Keep diseased planting material from spreading between gardens and follow agricultural advice."
+      }
+    ],
+    "facts": [
+      "A banana plant is a giant herb, not a woody tree.",
+      "Botanically, a banana fruit is a berry.",
+      "A fruiting pseudostem dies back and the underground plant can produce new shoots."
+    ],
+    "sources": [
+      {
+        "url": "https://powo.science.kew.org/taxon/urn%3Alsid%3Aipni.org%3Anames%3A797527-1/general-information",
+        "label": "Kew · Musa acuminata"
+      },
+      {
+        "url": "https://ati.da.gov.ph/",
+        "label": "Philippine Agricultural Training Institute"
+      }
+    ],
+    "photo": null,
+    "related": [
+      "sweet-potato",
+      "coconut"
+    ]
+  },
+  {
+    "id": "sweet-potato",
+    "title": "Sweet potato",
+    "scientific": "Ipomoea batatas",
+    "category": "Biology",
+    "group": "Plants",
+    "aliases": [
+      "kamote",
+      "camote",
+      "talbos ng kamote"
+    ],
+    "summary": "A cultivated creeping plant with edible storage roots and commonly used young leaves.",
+    "classification": "Plantae · Solanales · Convolvulaceae",
+    "food": "food",
+    "safety": "Documented food use: known cultivated roots and young leaves.",
+    "sections": [
+      {
+        "title": "Identification",
+        "body": "A trailing or creeping plant with variable heart-shaped to lobed leaves, and funnel-shaped flowers when present. The swollen storage roots may have different skin and flesh colors. Leaf appearance overlaps with other morning glories and is not sufficient to establish safe consumption."
+      },
+      {
+        "title": "Plant structure and growth",
+        "body": "The crop stores carbohydrate in enlarged roots. Many cultivated varieties are propagated from stem cuttings under suitable conditions. Growth depends on drainage, light and cultivar."
+      },
+      {
+        "title": "Food safety",
+        "body": "Use identified cultivated produce. Roots are commonly cooked; known food-grade young leaves are also prepared as vegetables. Wash with safe water, remove damaged or spoiled material and follow appropriate food preparation. Do not substitute unidentified vines or use plants exposed to floodwater or unsafe chemicals."
+      }
+    ],
+    "facts": [
+      "Sweet potato is in the morning glory family.",
+      "Its storage organ is a root, unlike a potato tuber.",
+      "Leaf shapes can vary even within this species."
+    ],
+    "sources": [
+      {
+        "url": "https://powo.science.kew.org/taxon/urn%3Alsid%3Aipni.org%3Anames%3A1101088-2/general-information",
+        "label": "Kew · Ipomoea batatas"
+      },
+      {
+        "url": "https://ati.da.gov.ph/",
+        "label": "Philippine Agricultural Training Institute"
+      }
+    ],
+    "photo": "Leaves of Ipomoea batatas.jpg",
+    "related": [
+      "cassava",
+      "taro"
+    ]
+  },
+  {
+    "id": "papaya",
+    "title": "Papaya",
+    "scientific": "Carica papaya",
+    "category": "Biology",
+    "group": "Plants",
+    "aliases": [
+      "kapayas",
+      "papaya"
+    ],
+    "summary": "A tropical fruit plant with large divided leaves and fruits borne along its trunk.",
+    "classification": "Plantae · Brassicales · Caricaceae",
+    "food": "food",
+    "safety": "Documented food use: ripe fruit and known culinary preparations of food-grade unripe fruit.",
+    "sections": [
+      {
+        "title": "Identification",
+        "body": "A fast-growing plant with a largely unbranched trunk, prominent leaf scars and large deeply divided leaves on long stalks. The fruits contain numerous dark seeds in a central cavity; flesh color varies with cultivar and maturity."
+      },
+      {
+        "title": "Growth and reproduction",
+        "body": "Papaya flowers vary with plant sex and reproductive form. Fruit production depends on cultivar, pollination and growing conditions. The plant favors warmth and drainage and can suffer from waterlogging and disease."
+      },
+      {
+        "title": "Food use and precautions",
+        "body": "Ripe papaya flesh is commonly eaten and green papaya is used in established cooked dishes. Use known food-grade produce, clean preparation surfaces and safe water. Latex and concentrated preparations can irritate or cause allergic reactions; do not infer medicinal benefits from traditional use."
+      }
+    ],
+    "facts": [
+      "Papaya contains enzymes that break down proteins.",
+      "Its fruit has many seeds in a hollow central cavity.",
+      "Leaf scars remain visible along the trunk."
+    ],
+    "sources": [
+      {
+        "url": "https://powo.science.kew.org/",
+        "label": "Royal Botanic Gardens, Kew · Plant taxonomy"
+      },
+      {
+        "url": "https://ati.da.gov.ph/",
+        "label": "Philippine Agricultural Training Institute"
+      }
+    ],
+    "photo": "Papaya Plant.jpg",
+    "related": [
+      "banana",
+      "malunggay"
+    ]
+  },
+  {
+    "id": "oleander",
+    "title": "Oleander",
+    "scientific": "Nerium oleander",
+    "category": "Biology",
+    "group": "Plants",
+    "aliases": [
+      "adelfa",
+      "oleander"
+    ],
+    "summary": "An ornamental shrub with attractive flowers but significant poisoning risk.",
+    "classification": "Plantae · Gentianales · Apocynaceae",
+    "food": "toxic",
+    "safety": "Do not eat any part; suspected ingestion requires urgent medical assessment.",
+    "sections": [
+      {
+        "title": "Identification",
+        "body": "An evergreen shrub with narrow leathery leaves, commonly arranged opposite or in whorls, and clusters of showy flowers. Flowers may be pink, white or other cultivated colors. Related ornamentals can look similar; do not touch or taste a plant to establish its identity."
+      },
+      {
+        "title": "Habitat and garden use",
+        "body": "Oleander is grown as a decorative shrub in warm climates. Ornamental value is unrelated to edibility. Keep children and pets from accessing plant material and seek safe local garden management guidance."
+      },
+      {
+        "title": "Toxicity and response",
+        "body": "Oleander contains compounds that can affect heart function. No part should be treated as food or a home remedy. If ingestion is suspected, obtain emergency or poison-information assistance promptly and provide the name or existing photograph if known. Do not induce vomiting or experiment with home antidotes."
+      }
+    ],
+    "facts": [
+      "An attractive flower does not establish a plant's safety.",
+      "Toxic ornamental plants can remain hazardous even when plant material has dried.",
+      "Oleander belongs to the dogbane family."
+    ],
+    "sources": [
+      {
+        "url": "https://www.poison.org/articles/plant",
+        "label": "Poison Control · Plant safety"
+      },
+      {
+        "url": "https://powo.science.kew.org/",
+        "label": "Royal Botanic Gardens, Kew · Plant taxonomy"
+      }
+    ],
+    "photo": "Oleander (Nerium oleander) flowers.jpg",
+    "related": [
+      "cassava",
+      "taxonomy"
+    ]
+  },
+  {
+    "id": "castor-oil-plant",
+    "title": "Castor oil plant",
+    "scientific": "Ricinus communis",
+    "category": "Biology",
+    "group": "Plants",
+    "aliases": [
+      "castor bean",
+      "tangan-tangan"
+    ],
+    "summary": "A conspicuous shrub or small tree with lobed leaves and hazardous seeds.",
+    "classification": "Plantae · Malpighiales · Euphorbiaceae",
+    "food": "toxic",
+    "safety": "Do not ingest seeds or attempt home processing; seek urgent advice after ingestion.",
+    "sections": [
+      {
+        "title": "Identification",
+        "body": "The plant has large palmately lobed leaves, upright flower clusters and distinctive seed capsules, which can be spiny or smooth. Cultivars vary in color. Observation from a safe position is preferable to collecting unfamiliar seeds."
+      },
+      {
+        "title": "Uses and distinction",
+        "body": "Castor oil is a regulated processed product used in various industries and some commercial formulations. The unprocessed plant and its seeds are not equivalent to approved finished products. Do not attempt home extraction or use plant material as a remedy."
+      },
+      {
+        "title": "Poisoning prevention",
+        "body": "Keep seeds away from children and pets. Suspected ingestion requires prompt professional poison or medical assessment even before severe symptoms appear. Do not induce vomiting, handle damaged material unnecessarily or use improvised treatments."
+      }
+    ],
+    "facts": [
+      "The common name castor bean does not make it a culinary bean.",
+      "The species is in the same plant family as cassava.",
+      "Its large star-shaped leaves are a striking garden feature."
+    ],
+    "sources": [
+      {
+        "url": "https://www.poison.org/articles/what-happens-if-i-eat-castor-beans-222",
+        "label": "Poison Control · Castor bean poisoning"
+      },
+      {
+        "url": "https://powo.science.kew.org/",
+        "label": "Royal Botanic Gardens, Kew · Plant taxonomy"
+      }
+    ],
+    "photo": null,
+    "related": [
+      "oleander",
+      "cassava"
+    ]
+  },
+  {
+    "id": "mangroves",
+    "title": "Mangrove ecosystems",
+    "scientific": "Intertidal woody plants",
+    "category": "Biology",
+    "group": "Foundations",
+    "aliases": [
+      "bakawan",
+      "mangrove",
+      "coastal forest"
+    ],
+    "summary": "Coastal forests adapted to tidal conditions and saline or brackish water.",
+    "classification": "Ecology · Intertidal ecosystems",
+    "food": "not-applicable",
+    "safety": "Observe without damaging habitat; not a food-identification reference.",
+    "sections": [
+      {
+        "title": "What makes a mangrove?",
+        "body": "Mangroves are an ecological group of trees and shrubs rather than a single botanical family. They tolerate coastal conditions using different adaptations, including salt management, specialized roots and reproductive strategies. Not every coastal tree is a mangrove."
+      },
+      {
+        "title": "Roots and coastal ecology",
+        "body": "Some mangroves develop prop roots, others have upward-growing breathing roots, and some use other root forms. Roots trap sediment and provide complex habitat for small animals. Vegetation can reduce wave energy in suitable conditions, but does not eliminate storm surge risk."
+      },
+      {
+        "title": "Philippine relevance",
+        "body": "Mangroves support coastal fisheries, carbon storage and biodiversity. Protecting existing diverse habitat and suitable tidal flows is important; planting in the wrong place may damage other ecosystems. Follow local conservation rules and never treat mangroves as a substitute for evacuation during a coastal hazard."
+      }
+    ],
+    "facts": [
+      "Mangroves belong to multiple plant families.",
+      "Some species develop propagules that begin growing while attached to the parent.",
+      "Coastal wetlands can store large amounts of carbon in their soils."
+    ],
+    "sources": [
+      {
+        "url": "https://oceanservice.noaa.gov/facts/mangroves.html",
+        "label": "NOAA · Mangroves"
+      },
+      {
+        "url": "https://www.bmb.gov.ph/",
+        "label": "DENR Biodiversity Management Bureau"
+      }
+    ],
+    "photo": null,
+    "related": [
+      "forest-ecosystems",
+      "dugong"
+    ]
+  },
+  {
+    "id": "bread-mold",
+    "title": "Food molds",
+    "scientific": "Filamentous fungi",
+    "category": "Biology",
+    "group": "Fungi",
+    "aliases": [
+      "amag",
+      "mold",
+      "mould"
+    ],
+    "summary": "Microscopic fungal growth that may become visible as patches on stored food.",
+    "classification": "Fungi · Multiple lineages",
+    "food": "unknown",
+    "safety": "Do not consume visibly moldy soft foods or unidentified molds.",
+    "sections": [
+      {
+        "title": "Structure and growth",
+        "body": "Molds grow as networks of filaments called hyphae. Visible fuzzy or colored patches can represent reproductive structures. Much of the growth can be hidden within a food item, especially in porous or moist food."
+      },
+      {
+        "title": "Food spoilage",
+        "body": "Warmth and moisture may promote mold growth. Some species produce harmful substances, and color alone cannot determine which mold is present or whether toxins have formed. Ordinary cooking does not reliably remove every toxin."
+      },
+      {
+        "title": "Prevention and safety",
+        "body": "Store food according to its label, keep storage clean and dry, and discard visibly moldy soft foods such as bread. Do not sniff mold closely. Consult food-specific safety guidance for exceptions involving intentionally cultured or certain hard foods rather than applying a blanket salvage rule."
+      }
+    ],
+    "facts": [
+      "A visible mold patch can be only part of the growth.",
+      "Not all molds make the same toxins.",
+      "Some fungi are deliberately used in controlled food production."
+    ],
+    "sources": [
+      {
+        "url": "https://www.who.int/news-room/fact-sheets/detail/mycotoxins",
+        "label": "WHO · Mycotoxins"
+      },
+      {
+        "url": "https://www.who.int/news-room/fact-sheets/detail/natural-toxins-in-food",
+        "label": "WHO · Natural toxins in food"
+      }
+    ],
+    "photo": null,
+    "related": [
+      "oyster-mushroom",
+      "yeast"
+    ]
+  },
+  {
+    "id": "yeast",
+    "title": "Baker's yeast",
+    "scientific": "Saccharomyces cerevisiae",
+    "category": "Biology",
+    "group": "Fungi",
+    "aliases": [
+      "yeast",
+      "lebadura",
+      "fermentation"
+    ],
+    "summary": "A single-celled fungus used in controlled bread-making and other fermentation.",
+    "classification": "Fungi · Ascomycota · Saccharomycetales · Saccharomycetaceae",
+    "food": "food",
+    "safety": "Documented food use: commercially produced food-grade yeast used as instructed.",
+    "sections": [
+      {
+        "title": "Structure",
+        "body": "Yeast cells are microscopic and have a nucleus and cellular structures typical of eukaryotes. Many cells reproduce by budding, in which a new cell develops from a parent cell."
+      },
+      {
+        "title": "Fermentation",
+        "body": "Under appropriate conditions, yeast metabolizes sugars and can release carbon dioxide and ethanol. In bread dough, trapped carbon dioxide expands the dough. The balance of nutrients, temperature and time influences the activity."
+      },
+      {
+        "title": "Food preparation",
+        "body": "Use known food-grade yeast and established recipes. Spontaneous growth of unidentified microbes in food is not equivalent to controlled fermentation. Keep utensils clean and avoid consuming food that has unexpected spoilage."
+      }
+    ],
+    "facts": [
+      "Yeast is a fungus, not a bacterium.",
+      "Carbon dioxide from yeast helps dough rise.",
+      "The same species has important uses in scientific research."
+    ],
+    "sources": [
+      {
+        "url": "https://www.yeastgenome.org/",
+        "label": "Saccharomyces Genome Database"
+      },
+      {
+        "url": "https://www.who.int/news-room/fact-sheets/detail/food-safety",
+        "label": "WHO · Food safety"
+      }
+    ],
+    "photo": null,
+    "related": [
+      "bread-mold",
+      "bacteria"
+    ]
+  },
+  {
+    "id": "bacteria",
+    "title": "Bacteria",
+    "scientific": "Domain Bacteria",
+    "category": "Biology",
+    "group": "Microbiology",
+    "aliases": [
+      "microbes",
+      "bacterium",
+      "germs"
+    ],
+    "summary": "Microscopic single-celled organisms with enormous ecological and biological diversity.",
+    "classification": "Domain Bacteria",
+    "food": "not-applicable",
+    "safety": "Do not culture unknown environmental or clinical organisms outside suitable supervised facilities.",
+    "sections": [
+      {
+        "title": "Cell structure",
+        "body": "Bacterial cells lack a membrane-bound nucleus. Their DNA, ribosomes and cell membranes support growth and metabolism. Cell walls and external structures vary. Shapes such as rods, spheres and spirals are useful descriptions but not reliable species identifications."
+      },
+      {
+        "title": "Beneficial and harmful roles",
+        "body": "Bacteria recycle nutrients, live in and on organisms, and participate in controlled fermentation. Some cause disease, but the majority of interactions cannot be summarized as harmful. Conditions, organism identity and host health all matter."
+      },
+      {
+        "title": "Public health",
+        "body": "Handwashing, safe water, appropriate cooking, sanitation and vaccination where available reduce specific infection risks. Antibiotics treat certain bacterial infections only when appropriately prescribed; unnecessary use can contribute to resistance. Do not use an encyclopedia article to diagnose an infection."
+      }
+    ],
+    "facts": [
+      "Bacteria have inhabited Earth for billions of years.",
+      "Some bacteria can exchange genetic material.",
+      "Many bacteria participate in nutrient cycling."
+    ],
+    "sources": [
+      {
+        "url": "https://www.who.int/news-room/fact-sheets/detail/antimicrobial-resistance",
+        "label": "WHO · Antimicrobial resistance"
+      },
+      {
+        "url": "https://www.who.int/news-room/fact-sheets/detail/food-safety",
+        "label": "WHO · Food safety"
+      }
+    ],
+    "photo": null,
+    "related": [
+      "viruses",
+      "yeast"
+    ]
+  },
+  {
+    "id": "viruses",
+    "title": "Viruses",
+    "scientific": "Acellular infectious agents",
+    "category": "Biology",
+    "group": "Microbiology",
+    "aliases": [
+      "virus",
+      "viral infection"
+    ],
+    "summary": "Genetic material packaged in protective structures that replicates using host cells.",
+    "classification": "Virology · Acellular biological entities",
+    "food": "not-applicable",
+    "safety": "Health information only; do not attempt to culture viruses.",
+    "sections": [
+      {
+        "title": "Structure",
+        "body": "A virus contains genetic material, DNA or RNA, and protective protein structures; some also have a lipid envelope. Viruses do not have the complete machinery needed to reproduce independently. Replication depends on susceptible host cells."
+      },
+      {
+        "title": "Diversity",
+        "body": "Viruses infect animals, plants, fungi and microorganisms. Bacteriophages infect bacteria. The ways viruses move between hosts differ; respiratory droplets, contaminated food, contact and vectors are examples for particular viruses, not universal routes."
+      },
+      {
+        "title": "Prevention and care",
+        "body": "Protective measures depend on the disease. Vaccination, hygiene, ventilation, safe water or vector control may be useful as recommended by health authorities. Antibiotics do not treat viral infections. Seek medical advice for severe symptoms and follow disease-specific guidance."
+      }
+    ],
+    "facts": [
+      "Viruses can infect bacteria as well as animals and plants.",
+      "Some viruses have RNA genomes and others have DNA genomes.",
+      "A mosquito can transmit particular viruses without being a virus itself."
+    ],
+    "sources": [
+      {
+        "url": "https://www.who.int/news-room/fact-sheets/detail/dengue-and-severe-dengue",
+        "label": "WHO · Dengue and viral transmission"
+      },
+      {
+        "url": "https://www.who.int/news-room/fact-sheets/detail/antimicrobial-resistance",
+        "label": "WHO · Antimicrobial resistance"
+      }
+    ],
+    "photo": null,
+    "related": [
+      "bacteria",
+      "aedes-mosquito"
+    ]
+  },
+  {
+    "id": "photosynthesis",
+    "title": "Photosynthesis",
+    "scientific": "Light-driven energy conversion",
+    "category": "Biology",
+    "group": "Foundations",
+    "aliases": [
+      "chlorophyll",
+      "plant energy",
+      "carbon fixation"
+    ],
+    "summary": "A biological process by which plants, algae and some bacteria convert light energy into chemical energy.",
+    "classification": "Biology · Biochemistry · Plant physiology",
+    "food": "not-applicable",
+    "safety": "Educational reference.",
+    "sections": [
+      {
+        "title": "The basic process",
+        "body": "In oxygen-producing photosynthesis, light energy powers reactions that help form energy-rich compounds using carbon dioxide and water. Oxygen is released from water. Green plants carry out these reactions primarily in chloroplasts, which contain pigments including chlorophyll."
+      },
+      {
+        "title": "A useful analogy",
+        "body": "A solar-powered factory captures sunlight to run equipment, but it still needs raw materials. Similarly, plants need light, water, carbon dioxide and nutrients. The analogy is limited: a leaf is a living chemical system, not a simple electrical panel."
+      },
+      {
+        "title": "Ecological importance",
+        "body": "Photosynthesis forms the basis of many food webs by converting energy into organic matter. Plants also respire, using chemical energy for cellular activity. The balance between photosynthesis and respiration changes with light, temperature and other conditions."
+      }
+    ],
+    "facts": [
+      "The oxygen released in oxygenic photosynthesis originates from water.",
+      "Plants respire both day and night.",
+      "Some photosynthetic bacteria do not release oxygen."
+    ],
+    "sources": [
+      {
+        "url": "https://openstax.org/books/biology-2e/pages/8-introduction",
+        "label": "OpenStax Biology 2e · Photosynthesis"
+      }
+    ],
+    "photo": null,
+    "related": [
+      "forest-ecosystems",
+      "mangroves"
+    ]
+  },
+  {
+    "id": "animal-classification",
+    "title": "Vertebrates and invertebrates",
+    "scientific": "Animalia",
+    "category": "Biology",
+    "group": "Foundations",
+    "aliases": [
+      "animals",
+      "backbone",
+      "vertebrate",
+      "invertebrate"
+    ],
+    "summary": "A broad distinction between animals with vertebral columns and those without.",
+    "classification": "Animalia · Comparative zoology",
+    "food": "not-applicable",
+    "safety": "Classification does not indicate safe handling or food use.",
+    "sections": [
+      {
+        "title": "Vertebrates",
+        "body": "Vertebrate animals include fishes, amphibians, reptiles, birds and mammals. Their body plans share evolutionary ancestry involving a supporting internal skeleton and nervous system. Individual groups have specialized adaptations for different environments."
+      },
+      {
+        "title": "Invertebrates",
+        "body": "Invertebrates include arthropods, mollusks, annelids, cnidarians and many other groups. They do not form one single evolutionary lineage separate from every vertebrate ancestor. Many have exoskeletons, shells or hydrostatic support instead of a vertebral column."
+      },
+      {
+        "title": "How to compare",
+        "body": "Compare anatomical features, reproductive strategies and ecology rather than ranking organisms as more or less advanced. An octopus, bee and earthworm are all invertebrates but have profoundly different anatomy. Classification is useful for organizing observations, not for inferring food safety."
+      }
+    ],
+    "facts": [
+      "Most described animal species are invertebrates.",
+      "Birds are vertebrates with feathers.",
+      "Octopuses are mollusks despite having no prominent external shell."
+    ],
+    "sources": [
+      {
+        "url": "https://openstax.org/books/biology-2e/pages/28-introduction",
+        "label": "OpenStax Biology 2e · Invertebrates"
+      },
+      {
+        "url": "https://openstax.org/books/biology-2e/pages/29-introduction",
+        "label": "OpenStax Biology 2e · Vertebrates"
+      }
+    ],
+    "photo": null,
+    "related": [
+      "taxonomy",
+      "octopuses",
+      "asian-honeybee"
+    ]
   }
 ];
 export const entryPath=(id:string)=>'#/encyclopedia/'+id;

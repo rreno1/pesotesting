@@ -9,3 +9,7 @@ Architecture supports further entries, aliases, categories, search, paginated re
 ## Offline-only runtime contract
 
 The Encyclopedia has no Wikipedia API client, external navigation links, runtime remote media, network search, or online fallback. The former Wikipedia route redirects to the bundled library. References and photo license addresses are plain text for attribution. The same local search and reader are used regardless of connection status. A build-time media downloader still obtains licensed photos for local packaging; this is not a user-facing online feature. First installation or application updates require the normal PWA download and successful offline caching. Regression coverage checks zero external requests and no external links even with connectivity enabled.
+
+## Biology expansion — second edition
+
+Added 22 entries across birds, mammals, reptiles, fish, amphibians, insects, plants, fungi, microbiology and foundations. Total 38 entries, 114 facts. Added 12 selected media filenames for build-time license verification; no remote images during reading. Toxic plants use pastel red warnings; other safety labels retain existing semantic colors. All related references resolve to real bundled entry IDs. Article text is an original educational synthesis; source links remain plain attribution text and individual expert review is pending. No external runtime capability was added.
