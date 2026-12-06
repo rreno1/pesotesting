@@ -3,3 +3,7 @@
 
 .reference-read{color:var(--text);display:inline-flex;align-items:center;gap:6px;font-size:12px}.reference-source .expanded{transform:rotate(180deg)}
 
+
+.offline-status.state-error,.chat-footer .state-error{color:var(--error)}
+.offline-status.state-warning,.module-note.state-warning{color:var(--warning)}
+.offline-status.state-success,.module-note.state-success{color:var(--accent)}
