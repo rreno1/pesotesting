@@ -1,3 +1,5 @@
+import {ReaderByline} from '../../shared/ui/ReaderByline';
+import {ReaderRail} from '../../shared/ui/ReaderRail';
 import {useEffect,useMemo,useRef,useState} from 'react';
 import {ArrowLeft,ArrowUpRight,Bookmark,Search} from 'lucide-react';
 import {guides,guideFor,articlePath,type Guide} from './content';
@@ -39,16 +41,18 @@ function Reader({guide:g,bookmarks,toggle}:{guide:Guide;bookmarks:string[];toggl
   <div className="guide-reader-bar"><a href="#/survival-guides"><ArrowLeft size={18}/> Survival Guides</a><button className="icon" aria-label={bookmarks.includes(g.id)?'Remove bookmark':'Bookmark guide'} aria-pressed={bookmarks.includes(g.id)} onClick={()=>toggle(g.id)}><Bookmark size={20} fill={bookmarks.includes(g.id)?'currentColor':'none'}/></button></div>
   <progress className="guide-progress" value={progress} max={100} aria-label="Reading progress"/>
   <article className="editorial-article">
-   <div className="editorial-heading"><p className="guide-category">FIELD GUIDE <span> / </span> {g.category}</p><h1>{g.title}</h1><p className="guide-intro">{g.description}</p><div className="editorial-byline"><img src="/icon-192.png" width={34} height={34} alt=""/><div><strong>CyberScout Field Deck</strong><span>06 Dec 2026 · {minutes(g)} min read · Offline edition</span></div></div></div>
+   <div className="editorial-heading"><p className="guide-category">FIELD GUIDE <span> / </span> {g.category}</p><h1>{g.title}</h1><p className="guide-intro">{g.description}</p><ReaderByline detail={`06 Dec 2026 · ${minutes(g)} min read · Offline edition`}/></div>
    <Figure id={g.id} fallback={cover(g)} hero/>
-   <section className="guide-quick-actions" aria-label="Immediate actions"><h2>Immediate actions</h2><ol>{actions.map(a=><li key={a}>{a}</li>)}</ol></section><div className="editorial-columns">
-    <section className="guide-toc editorial-toc"><h2>On this page</h2>{g.sections.map((s,i)=><button key={s.title} onClick={()=>document.getElementById('guide-section-'+i)?.scrollIntoView({block:'start',behavior:'auto'})}>{s.title}</button>)}<button onClick={()=>document.getElementById('field-checklist')?.scrollIntoView({block:'start'})}>Field checklist</button><button onClick={()=>document.getElementById('guide-sources')?.scrollIntoView({block:'start'})}>Sources</button></section>
+   <div className="editorial-columns">
+    <ReaderRail sections={[...g.sections.map((s,i)=>({id:'guide-section-'+i,title:s.title})),{id:'field-checklist',title:'Field checklist'},{id:'guide-sources',title:'Sources'}]}>
+     <section className="guide-quick-actions" aria-label="Immediate actions"><h2>Immediate actions</h2><ol>{actions.map(a=><li key={a}>{a}</li>)}</ol></section>
+    </ReaderRail>
     <div className="editorial-body">
      
      <p className="editorial-safety">Field reference, not a substitute for emergency services, local evacuation orders or practical training. Independent specialist review is pending.</p>
-     {g.sections.map((s,i)=><section className="guide-section" id={'guide-section-'+i} key={s.title}><h2>{s.title}</h2><GuideProse body={s.body}/>{inlinePhotos[g.id]?.[s.title]&&<Figure id={inlinePhotos[g.id][s.title]}/>}</section>)}
-     <div id="field-checklist"><Checklist guide={g}/></div>
-     <section id="guide-sources" className="guide-sources"><h2>Sources and further reading</h2><p>Original CyberScout field articles based on public guidance. External sources require connectivity. Editorial revision: 06 Dec 2026. Independent specialist review pending.</p>{g.sources.map(s=><a key={s.url} href={s.url} target="_blank" rel="noopener noreferrer">{s.label} <ArrowUpRight size={14}/></a>)}</section>
+     {g.sections.map((s,i)=><section className="guide-section" id={'guide-section-'+i} tabIndex={-1} key={s.title}><h2>{s.title}</h2><GuideProse body={s.body}/>{inlinePhotos[g.id]?.[s.title]&&<Figure id={inlinePhotos[g.id][s.title]}/>}</section>)}
+     <div id="field-checklist" tabIndex={-1}><Checklist guide={g}/></div>
+     <section id="guide-sources" tabIndex={-1} className="guide-sources"><h2>Sources and further reading</h2><p>Original CyberScout field articles based on public guidance. External sources require connectivity. Editorial revision: 06 Dec 2026. Independent specialist review pending.</p>{g.sources.map(s=><a key={s.url} href={s.url} target="_blank" rel="noopener noreferrer">{s.label} <ArrowUpRight size={14}/></a>)}</section>
     </div>
    </div>
   </article>

@@ -16,14 +16,24 @@ header{height:58px;flex:none;border-bottom:1px solid var(--border);display:flex;
 header>.icon,.drawer-head>.icon{flex:none}
 .status{margin-left:auto;display:flex;align-items:center;gap:6px;font-size:10px;color:var(--muted);letter-spacing:.08em;white-space:nowrap}
 .dot{display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--accent)}
-.scrim{position:fixed;inset:0;z-index:20;background:#0009;backdrop-filter:blur(3px)}
-aside{height:100%;width:min(310px,88vw);background:var(--surface);border-right:1px solid var(--border);display:flex;flex-direction:column;padding:16px}
+.app-workspace{display:flex;flex:1;flex-direction:column;min-width:0;min-height:0}
+.app-sidebar{height:100%;background:var(--surface);border-right:1px solid var(--border);display:flex;flex-direction:column;padding:16px}
+.desktop-sidebar{display:none}
+.app-drawer{inset:0 auto 0 0;margin:0;width:min(310px,88vw);max-width:none;height:100%;max-height:none;padding:0;border:0;color:var(--text);background:var(--surface)}
+.app-drawer::backdrop{background:#0009;backdrop-filter:blur(3px)}
 .drawer-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:24px}
-nav{display:grid;gap:4px;overflow:auto}
-nav button{display:flex;align-items:center;gap:12px;background:none;border:0;padding:12px;border-radius:9px;text-align:left;color:var(--muted)}
-nav button:hover{background:var(--surface-hover);color:var(--text)}
-nav button.selected{background:var(--surface-hover);color:var(--text);box-shadow:inset 2px 0 var(--accent)}
-footer{margin-top:auto;color:var(--subtle);font-size:12px;padding:12px}
+.app-sidebar nav{display:grid;gap:4px;overflow:auto}
+.app-sidebar nav button{display:flex;align-items:center;gap:12px;background:none;border:0;padding:12px;border-radius:9px;text-align:left;color:var(--muted)}
+.app-sidebar nav button svg{flex:none}
+.app-sidebar nav button:hover{background:var(--surface-hover);color:var(--text)}
+.app-sidebar nav button:focus-visible{outline-offset:-2px}
+.app-sidebar nav button.selected{background:var(--surface-hover);color:var(--text);box-shadow:inset 2px 0 var(--accent)}
+.app-sidebar footer{margin-top:auto;color:var(--subtle);font-size:12px;padding:12px}
+@media(min-width:1024px){
+ .app{flex-direction:row}
+ .desktop-sidebar{display:flex;flex:0 0 clamp(184px,17vw,238px)}
+ .app-workspace .app-menu,.app-workspace .brand{display:none}
+}
 .action{display:flex;align-items:center;gap:7px;background:var(--surface-raised);border:1px solid var(--border-strong);color:var(--text);border-radius:8px;padding:9px 12px;margin-top:10px;font-size:12px}
 .muted{color:var(--muted);font-size:12px}
 /* Shared lightweight busy indicators */
