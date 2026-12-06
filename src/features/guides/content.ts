@@ -31,15 +31,15 @@ export const guides:Guide[]=[
       },
       {
         "title": "Selecting a source",
-        "body": "A protected supply is preferable to a stream, pond or runoff. Avoid seawater, floodwater, sources downstream of industry or sewage, and water with suspected fuel, pesticides or other chemicals. Clear appearance and a pleasant smell do not establish safety. Use another supply when chemical or radioactive contamination is plausible; ordinary boiling, tablets and backpacking filters cannot solve that problem."
+        "body": "A protected supply is preferable to a stream, pond or runoff. Avoid seawater, floodwater, sources downstream of industry or sewage, and water with suspected fuel, pesticides or other chemicals. Clear appearance and a pleasant smell do not establish safety. Use another supply when **chemical or radioactive contamination** is plausible; ordinary boiling, tablets and backpacking filters cannot solve that problem."
       },
       {
         "title": "Collecting and settling",
-        "body": "Keep a separate container for untreated water. If water is muddy, allow suspended solids to settle and pour the clearer portion through a clean cloth or coffee filter. This is a pretreatment, not disinfection. Avoid dipping hands or dirty utensils into a treated-water container. Collect from a safe bank without entering moving water."
+        "body": "Keep a separate container for untreated water. If water is muddy, allow suspended solids to settle and pour the clearer portion through a clean cloth or coffee filter. This is a **pretreatment, not disinfection**. Avoid dipping hands or dirty utensils into a treated-water container. Collect from a safe bank without entering moving water."
       },
       {
         "title": "Boiling",
-        "body": "Bring clarified water to a vigorous rolling boil for one minute; above approximately 1,980 metres (6,500 feet), boil for three minutes. Let it cool naturally in a clean covered container. Use a stable stove or other safe heat source outdoors where required. Prevent scalds, especially in crowded evacuation centres."
+        "body": "1. Bring clarified water to a vigorous **rolling boil for one minute**; above approximately 1,980 metres (6,500 feet), **boil for three minutes**.\n2. Let it cool naturally in a clean covered container.\n\n Use a stable stove or other safe heat source outdoors where required. Prevent scalds, especially in crowded evacuation centres."
       },
       {
         "title": "Filters and disinfectants",
@@ -47,19 +47,19 @@ export const guides:Guide[]=[
       },
       {
         "title": "Storage and distribution",
-        "body": "Use clean, food-grade containers with tight lids. Clearly label raw and treated supplies and use separate funnels. Pour rather than scoop. Store away from sunlight, fuels and pesticides. Do not reuse containers that held chemicals. Keep a reserve appropriate for your household and follow local water advisories before resuming normal supply."
+        "body": "Use **clean, food-grade containers** with tight lids. Clearly label raw and treated supplies and use separate funnels. Pour rather than scoop. Store away from sunlight, fuels and pesticides. Do not reuse containers that held chemicals. Keep a reserve appropriate for your household and follow local water advisories before resuming normal supply."
       },
       {
         "title": "When to get help",
-        "body": "Persistent vomiting, bloody diarrhoea, confusion, inability to drink or markedly reduced urination warrant urgent medical assessment. Young children, older people and those with chronic illness may deteriorate quickly. Use oral rehydration solution according to its directions and only with safe water; seek clinical advice for people with fluid or electrolyte restrictions."
+        "body": "Persistent vomiting, bloody diarrhoea, confusion, inability to drink or **markedly reduced urination** warrant **urgent medical assessment**. Young children, older people and those with chronic illness may deteriorate quickly. Use oral rehydration solution according to its directions and only with safe water; seek clinical advice for people with fluid or electrolyte restrictions."
       },
       {
         "title": "A decision tree for unfamiliar water",
-        "body": "Imagine two jars: one contains cloudy water with soil, and the other contains clear water with dissolved fuel. A cloth can remove some soil from the first jar but cannot reliably remove either dissolved fuel or microorganisms. Clarity is not the same as safety. If the contamination is unknown, ask the water supplier or disaster office before treating it. A do-not-drink or do-not-use notice is different from a boil-water notice.\n\nWhen a confirmed drinking supply is available, use it instead of attempting to treat river or floodwater. When authorities confirm that microbial contamination is the concern, boiling or an appropriately validated treatment becomes useful. If the source is suspected of chemical contamination, seek an alternative source even if boiling equipment is available."
+        "body": "Imagine two jars: one contains cloudy water with soil, and the other contains clear water with dissolved fuel. A cloth can remove some soil from the first jar but cannot reliably remove either dissolved fuel or microorganisms. Clarity is not the same as safety. If the contamination is unknown, ask the water supplier or disaster office before treating it. A **do-not-drink or do-not-use notice** is different from a **boil-water notice**.\n\nWhen a confirmed drinking supply is available, use it instead of attempting to treat river or floodwater. When authorities confirm that **microbial contamination** is the concern, boiling or an appropriately validated treatment becomes useful. If the source is suspected of chemical contamination, seek an alternative source even if boiling equipment is available."
       },
       {
         "title": "Equipment and a clean workflow",
-        "body": "Set up a raw-water container, a pot with lid, a clean receiving container, a safe heat source and a timer. A funnel and disposable prefilter can be useful, but keep them on the correct side of the process. Think of this as a one-way kitchen production line: dirty things enter at one end and clean things leave the other. Do not send a used raw-water cup back into the finished batch.\n\nStep 1: Choose the least hazardous source available. Step 2: Clarify suspended particles if necessary. Step 3: Treat the water using the appropriate method and required contact time. Step 4: Let it cool covered, then transfer using clean equipment. Step 5: Mark the container with the date, treatment and intended use. If you are unsure whether a container is clean, do not use it for treated water."
+        "body": "Set up a raw-water container, a pot with lid, a clean receiving container, a safe heat source and a timer. A funnel and disposable prefilter can be useful, but keep them on the correct side of the process. Think of this as a one-way kitchen production line: dirty things enter at one end and clean things leave the other. Do not send a used raw-water cup back into the finished batch.\n\n1. Choose the **least hazardous source** available.\n2. Clarify suspended particles if necessary.\n3. Treat the water using the appropriate method and **required contact time**.\n4. Let it cool covered, then transfer using **clean equipment**.\n5. Mark the container with the date, treatment and intended use.\n\n If you are unsure whether a container is clean, do not use it for treated water."
       },
       {
         "title": "Worked example: a household reserve",
@@ -67,7 +67,7 @@ export const guides:Guide[]=[
       },
       {
         "title": "Field tips, mistakes and troubleshooting",
-        "body": "A filter's stated pore size or organism claims are more useful than advertising terms such as pure or natural. A cloth prefilter is not a replacement for disinfection. Keep treated water away from raw produce and dirty utensils. If the water tastes flat after boiling, cooling it in a protected container is safer than adding untreated water or ice. If a filter freezes, cracks or stops operating as intended, consult its instructions; do not assume it remains effective.\n\nExample: after a typhoon, the tap runs brown and smells of fuel. A neighbour offers chlorine tablets. Do not use tablets as the answer to possible fuel contamination. Find confirmed safe bottled or distributed water and inform the water provider. When the provider later issues a boil-water notice specifically for microbial risk, follow that notice. If anyone develops severe illness, arrange medical evaluation rather than relying on a home water-treatment experiment."
+        "body": "A filter's stated pore size or organism claims are more useful than advertising terms such as pure or natural. A cloth prefilter is not a replacement for disinfection. Keep treated water away from raw produce and dirty utensils. If the water tastes flat after boiling, cooling it in a protected container is safer than adding untreated water or ice. If a filter freezes, cracks or stops operating as intended, consult its instructions; do not assume it remains effective.\n\nExample: after a typhoon, the tap runs brown and smells of fuel. A neighbour offers chlorine tablets. Do not use tablets as the answer to possible fuel contamination. Find confirmed safe bottled or distributed water and inform the water provider. When the provider later issues a **boil-water notice** specifically for microbial risk, follow that notice. If anyone develops severe illness, arrange medical evaluation rather than relying on a home water-treatment experiment."
       }
     ],
     "checklist": [
@@ -93,15 +93,15 @@ export const guides:Guide[]=[
     "sections": [
       {
         "title": "Plan for realistic hazards",
-        "body": "Identify flood, coastal inundation, landslide, earthquake, fire and prolonged utility outage risks at home, school and work. Ask the barangay or local disaster office about evacuation centres and routes. A route that is safe for one hazard may be unsafe for another. Write a primary and alternate plan rather than relying on a single road or relative."
+        "body": "Identify flood, coastal inundation, landslide, earthquake, fire and prolonged utility outage risks at home, school and work. Ask the barangay or local disaster office about evacuation centres and routes. A route that is safe for one hazard may be unsafe for another. Write a **primary and alternate plan** rather than relying on a single road or relative."
       },
       {
         "title": "People and responsibilities",
-        "body": "Agree on meeting points, an out-of-area contact and who assists children, older adults, disabled relatives and pets. Include transport and accessibility needs. Give each household member a paper copy of essential numbers and addresses. Practise how to communicate if phones are unavailable; no one should return to an unsafe building to retrieve supplies."
+        "body": "Agree on **meeting points**, an **out-of-area contact** and who assists children, older adults, disabled relatives and pets. Include transport and accessibility needs. Give each household member a paper copy of essential numbers and addresses. Practise how to communicate if phones are unavailable; no one should return to an unsafe building to retrieve supplies."
       },
       {
         "title": "Go-bag and home reserve",
-        "body": "Keep a portable bag with drinking water, ready-to-eat food, a headlamp, spare batteries, radio, power bank, hygiene items, basic first aid, personal medicines, copies of identification, cash and suitable clothing. Prepare a larger home reserve separately. Consider infant feeding supplies, eyeglasses, menstrual products, pet needs and assistive-device power."
+        "body": "Keep a **portable bag** with drinking water, ready-to-eat food, a headlamp, spare batteries, radio, power bank, hygiene items, basic first aid, personal medicines, copies of identification, cash and suitable clothing. Prepare a larger **home reserve** separately. Consider infant feeding supplies, eyeglasses, menstrual products, pet needs and assistive-device power."
       },
       {
         "title": "Medication and documents",
@@ -109,15 +109,15 @@ export const guides:Guide[]=[
       },
       {
         "title": "Evacuation decisions",
-        "body": "Leave early when instructed. Establish a threshold for leaving before roads flood or winds become dangerous. Bring the portable kit only if it is immediately accessible; saving lives takes priority over belongings. Never use floodwater as a shortcut. Notify the household contact of your destination when safe."
+        "body": "**Leave early when instructed**. Establish a threshold for leaving before roads flood or winds become dangerous. Bring the portable kit only if it is immediately accessible; **saving lives takes priority over belongings**. Never use floodwater as a shortcut. Notify the household contact of your destination when safe."
       },
       {
         "title": "Maintenance and drills",
-        "body": "Check dates, battery charge, leaks and changing household needs on a regular schedule. Rehearse a night-time exit, family contact procedure and transport to a designated safe location. After each drill, record what failed and replace items that were too heavy or hard to find. Keep the written plan available offline."
+        "body": "Check dates, battery charge, leaks and changing household needs on a regular schedule. **Rehearse** a night-time exit, family contact procedure and transport to a designated safe location. After each drill, record what failed and replace items that were too heavy or hard to find. Keep the written plan available offline."
       },
       {
         "title": "Build a household risk profile",
-        "body": "Walk through the home with the household in daylight. Identify two exits if feasible, the nearest open safe area and where everyone sleeps. Outside, note hazards that could block departure, including narrow roads, drainage channels, coastal exposure and unstable slopes. Use the official local hazard information rather than assuming a familiar road is always safe. Discuss where to go if the designated centre is unavailable.\n\nAn emergency plan is like a backup of important data: it is only useful if the restore process actually works. Writing the name of an evacuation centre is not enough if no one knows how to reach it or whether it is accessible to a wheelchair user. Ask local officials about current arrangements and rehearse the route in normal conditions."
+        "body": "Walk through the home with the household in daylight. Identify two exits if feasible, the nearest open safe area and where everyone sleeps. Outside, note hazards that could block departure, including narrow roads, drainage channels, coastal exposure and unstable slopes. Use the official local hazard information rather than assuming a familiar road is always safe. Discuss where to go if the designated centre is unavailable.\n\nAn emergency plan is like a backup of important data: it is only useful if the restore process actually works. Writing the name of an evacuation centre is not enough if no one knows how to reach it or whether it is accessible to a wheelchair user. Ask local officials about current arrangements and **rehearse** the route in normal conditions."
       },
       {
         "title": "Pack by system, not by shopping list",
@@ -125,11 +125,11 @@ export const guides:Guide[]=[
       },
       {
         "title": "A realistic three-day exercise",
-        "body": "On paper, assume the power is off, the usual shop is closed and the family has to leave before dark. Step 1: account for everyone. Step 2: select the confirmed safe destination. Step 3: check essential medicines, water, lights and contact information. Step 4: send a short update to the agreed contact. Step 5: walk through the departure routine under safe conditions and note anything left behind.\n\nFor instance, a family with an older relative may discover their bag is too heavy to carry while assisting that person. Assign a second adult to equipment and arrange appropriate transport before the storm. A household with a pet may need to ask which evacuation centres accept animals. Fix these practical problems in advance rather than expecting a responder to improvise the entire plan."
+        "body": "On paper, assume the power is off, the usual shop is closed and the family has to leave before dark. \n\n1. **Account for everyone**.\n2. Select the confirmed **safe destination**.\n3. Check **essential medicines**, water, lights and contact information.\n4. Send a short update to the agreed contact.\n5. Walk through the departure routine under safe conditions and note anything left behind.\n\nFor instance, a family with an older relative may discover their bag is too heavy to carry while assisting that person. Assign a second adult to equipment and arrange appropriate transport before the storm. A household with a pet may need to ask which evacuation centres accept animals. Fix these practical problems in advance rather than expecting a responder to improvise the entire plan."
       },
       {
         "title": "Budget, rotation and review",
-        "body": "You do not need to purchase every emergency item at once. Begin with existing safe drinking water containers, known foods, working lights, a paper plan and essential medication arrangements. Add items that solve the most likely failures first. Keep a simple inventory with expiration dates, quantities and a responsible person. Store the list inside the kit and a copy on the phone.\n\nUse food and other consumables before their expiry, replacing them with new stock. Test batteries and charging cables under safe conditions. Review the plan whenever household members, medicines, addresses or routes change. After an actual incident, record what was unavailable, what proved unnecessary and which actions took too long. Avoid treating gear ownership as proof of preparedness."
+        "body": "You do not need to purchase every emergency item at once. Begin with existing safe drinking water containers, known foods, working lights, a paper plan and **essential medication** arrangements. Add items that solve the most likely failures first. Keep a simple inventory with expiration dates, quantities and a responsible person. Store the list inside the kit and a copy on the phone.\n\nUse food and other consumables before their expiry, replacing them with new stock. Test batteries and charging cables under safe conditions. Review the plan whenever household members, medicines, addresses or routes change. After an actual incident, record what was unavailable, what proved unnecessary and which actions took too long. Avoid treating gear ownership as proof of preparedness."
       }
     ],
     "checklist": [
@@ -163,7 +163,7 @@ export const guides:Guide[]=[
     "sections": [
       {
         "title": "Understand the hazard",
-        "body": "A tropical cyclone can bring destructive winds, prolonged rain, flooding, landslides and coastal inundation. Storm surge is seawater driven inland by the storm; a home may be exposed even when it is not raining heavily. Local topography, tide and storm characteristics matter. Do not interpret a wind signal as a complete description of flood or surge risk."
+        "body": "A tropical cyclone can bring destructive winds, prolonged rain, flooding, landslides and coastal inundation. **Storm surge** is seawater driven inland by the storm; a home may be exposed even when it is not raining heavily. Local topography, tide and storm characteristics matter. Do not interpret a wind signal as a complete description of flood or surge risk."
       },
       {
         "title": "Before the storm",
@@ -171,31 +171,31 @@ export const guides:Guide[]=[
       },
       {
         "title": "Evacuation",
-        "body": "Know your barangay’s designated evacuation centre and alternate route. Leave low-lying coastal areas or unstable slopes when directed, well before travel becomes dangerous. Bring identification, supplies and assistive equipment if readily available. Tell your contact where you are going and never wait for visible surge as a signal to leave."
+        "body": "Know your barangay’s **designated evacuation centre** and alternate route. Leave low-lying coastal areas or unstable slopes when directed, well before travel becomes dangerous. Bring identification, supplies and assistive equipment if readily available. Tell your contact where you are going and never wait for visible surge as a signal to leave."
       },
       {
         "title": "Sheltering during the cyclone",
-        "body": "Use a sound structure away from known inundation and landslide areas. Stay away from windows and glass; choose an interior area where practical. A brief lull may be the eye of the storm, not the end. Continue monitoring official messages. If floodwater rises, move to a higher safe level or evacuate by a safe route as directed."
+        "body": "Use a sound structure away from known inundation and landslide areas. **Stay away from windows** and glass; choose an interior area where practical. A **brief lull** may be the eye of the storm, not the end. Continue monitoring official messages. If **floodwater** rises, move to a higher safe level or evacuate by a safe route as directed."
       },
       {
         "title": "Floodwater and electricity",
-        "body": "Do not walk or drive through moving or uncertain-depth floodwater. Hidden holes, debris, currents and energized lines can be fatal. Stay away from fallen cables and damaged equipment. Do not touch wet electrical panels. If a structure is unsafe or has exposed utilities, wait for qualified assessment."
+        "body": "**Do not walk or drive through moving or uncertain-depth floodwater**. Hidden holes, debris, currents and energized lines can be fatal. Stay away from fallen cables and damaged equipment. Do not touch wet electrical panels. If a structure is unsafe or has exposed utilities, wait for **qualified assessment**."
       },
       {
         "title": "After passage",
-        "body": "Wait for official clearance before returning to evacuated zones. Inspect from a safe distance for unstable walls, leaning trees, damaged roofs and debris. Discard contaminated food and use a confirmed safe water supply. Photograph losses only when safe; seek assistance for wounds, fever or illness following floodwater exposure."
+        "body": "Wait for **official clearance** before returning to evacuated zones. Inspect from a safe distance for unstable walls, leaning trees, damaged roofs and debris. Discard contaminated food and use a confirmed safe water supply. Photograph losses only when safe; seek assistance for wounds, fever or illness following **floodwater** exposure."
       },
       {
         "title": "Read the warning as several hazards",
-        "body": "Wind warnings describe a wind threat, while rainfall, storm surge and landslide warnings describe different dangers. Think of a cyclone as several hazards travelling together, not a single number. A house that withstands strong wind may still be unsafe if seawater or river water reaches it. Likewise a hillside property may be far inland but vulnerable to saturated ground.\n\nCheck official bulletins for the location named, the issue time and the forecast period. Local officials may issue an evacuation order even when conditions outside still look calm. That lead time is a safety advantage. Do not compare only the cyclone category to an old storm and decide your house is safe because it survived last time."
+        "body": "Wind warnings describe a wind threat, while rainfall, **storm surge** and landslide warnings describe different dangers. Think of a cyclone as several hazards travelling together, not a single number. A house that withstands strong wind may still be unsafe if seawater or river water reaches it. Likewise a hillside property may be far inland but vulnerable to saturated ground.\n\nCheck official bulletins for the location named, the issue time and the forecast period. Local officials may issue an evacuation order even when conditions outside still look calm. That lead time is a safety advantage. Do not compare only the cyclone category to an old storm and decide your house is safe because it survived last time."
       },
       {
         "title": "A practical pre-landfall sequence",
-        "body": "While travel and outdoor work remain safe, contact family members and confirm the evacuation destination. Charge devices, collect medicines and waterproof documents, bring loose outdoor objects inside, prepare safe water and ready-to-eat food, and check lighting. Arrange early transport for people who cannot leave quickly. If you have pets or livestock, make appropriate arrangements before warnings escalate.\n\nAt the point local officials direct evacuation, stop household preparation and leave. Lock or secure the property only if immediately safe. Bring a small portable bag, identification and medication. Communicate where you are going. Do not postpone departure to watch the shoreline, repair a roof, film winds or wait for a preferred vehicle."
+        "body": "1. While travel and outdoor work remain safe, contact family members and confirm the evacuation destination.\n2. Charge devices, collect medicines and waterproof documents, bring loose outdoor objects inside, prepare safe water and ready-to-eat food, and check lighting.\n3. Arrange early transport for people who cannot leave quickly.\n4. If you have pets or livestock, make appropriate arrangements before warnings escalate.\n\nAt the point local officials direct evacuation, **stop household preparation and leave**. Lock or secure the property only if immediately safe. Bring a small portable bag, identification and medication. Communicate where you are going. Do not postpone departure to watch the shoreline, repair a roof, film winds or wait for a preferred vehicle."
       },
       {
         "title": "Coastal example: storm surge versus rainfall",
-        "body": "Consider a coastal barangay where it has rained only lightly but officials warn that seawater could move inland. A household may be tempted to remain because the street is dry. The correct planning question is not whether the current rain is heavy; it is whether the expected surge can inundate the area and whether a safe evacuation route will remain open.\n\nFollow the local designated route toward the approved safe area before access is compromised. A seawall or ordinary second floor does not automatically make a property a designated safe shelter. Do not assume the highest floor of an unfamiliar building is safe from structural damage. If the usual road is blocked, request instructions rather than attempting a floodwater crossing."
+        "body": "Consider a coastal barangay where it has rained only lightly but officials warn that seawater could move inland. A household may be tempted to remain because the street is dry. The correct planning question is not whether the current rain is heavy; it is whether the expected surge can inundate the area and whether a **safe evacuation route** will remain open.\n\nFollow the local designated route toward the approved safe area before access is compromised. A seawall or ordinary second floor does not automatically make a property a designated safe shelter. Do not assume the highest floor of an unfamiliar building is safe from structural damage. If the usual road is blocked, request instructions rather than attempting a **floodwater** crossing."
       },
       {
         "title": "Recovery, electricity and practical records",
@@ -233,11 +233,11 @@ export const guides:Guide[]=[
     "sections": [
       {
         "title": "Prepare your space",
-        "body": "Anchor tall furniture and secure heavy items before an earthquake. Keep exits clear, place shoes and a flashlight where they can be reached in the dark and identify sturdy cover. Learn the local tsunami evacuation zone and practise walking to designated high ground or inland areas."
+        "body": "Anchor tall furniture and secure heavy items before an earthquake. Keep exits clear, place shoes and a flashlight where they can be reached in the dark and identify sturdy cover. Learn the local tsunami evacuation zone and practise walking to designated **high ground** or inland areas."
       },
       {
         "title": "During shaking indoors",
-        "body": "Lower yourself to the floor, shelter your head and neck beneath sturdy furniture if available, and hold on until shaking stops. If no cover is available, protect your head and neck away from glass and falling objects. Do not run down stairs or toward the exit while objects are falling. Do not use elevators."
+        "body": "Lower yourself to the floor, shelter your head and neck beneath sturdy furniture if available, and hold on until shaking stops. If no cover is available, **protect your head and neck** away from glass and falling objects. Do not run down stairs or toward the exit while objects are falling. **Do not use elevators**."
       },
       {
         "title": "Outdoors and in vehicles",
@@ -245,7 +245,7 @@ export const guides:Guide[]=[
       },
       {
         "title": "Tsunami natural warnings",
-        "body": "In a coastal area, strong or prolonged shaking, sudden unusual sea-level change or a loud ocean roar may indicate a tsunami. Once shaking allows safe movement, leave the coast immediately for high ground or farther inland along local evacuation routes. Do not wait for a message, go to the beach to investigate or return after a single wave."
+        "body": "In a coastal area, **strong or prolonged shaking**, sudden unusual sea-level change or a loud ocean roar may indicate a tsunami. Once shaking allows safe movement, leave the coast immediately for **high ground** or farther inland along local evacuation routes. Do not wait for a message, go to the beach to investigate or return after a single wave."
       },
       {
         "title": "After the earthquake",
@@ -253,7 +253,7 @@ export const guides:Guide[]=[
       },
       {
         "title": "Returning and recovery",
-        "body": "A building that looks intact may have hidden structural damage. Do not re-enter a damaged building without clearance. Maintain supplies for aftershocks and interruptions. Remain outside tsunami danger zones until the competent authorities issue an all-clear; later waves can be dangerous."
+        "body": "A building that looks intact may have hidden **structural damage**. Do not re-enter a damaged building without clearance. Maintain supplies for **aftershocks** and interruptions. Remain outside tsunami danger zones until the competent authorities issue an all-clear; later waves can be dangerous."
       },
       {
         "title": "Prepare rooms, not just a bag",
@@ -261,15 +261,15 @@ export const guides:Guide[]=[
       },
       {
         "title": "Actions during shaking: practise in advance",
-        "body": "At the onset of strong shaking, get low so you are less likely to fall. Protect the head and neck, using sturdy nearby furniture for cover when possible. Hold the cover and adjust with it if it moves. When no cover is available, shield the head and neck in a safer nearby position away from glass. Do not cross a room full of falling objects to reach a preferred table.\n\nIf you use a wheelchair or other mobility aid, plan a suitable protective position in advance with local accessibility and disaster guidance. Lock wheels where appropriate, protect the head and neck, and avoid an unsafe transfer during shaking. Once it stops, assess hazards before moving, and assist other people only when you can do so without becoming injured."
+        "body": "1. At the onset of strong shaking, **get low** so you are less likely to fall.\n2. **Protect the head and neck**, using sturdy nearby furniture for cover when possible.\n3. **Hold the cover** and adjust with it if it moves.\n\n When no cover is available, shield the head and neck in a safer nearby position away from glass. Do not cross a room full of falling objects to reach a preferred table.\n\nIf you use a wheelchair or other mobility aid, plan a suitable protective position in advance with local accessibility and disaster guidance. Lock wheels where appropriate, protect the head and neck, and avoid an unsafe transfer during shaking. Once it stops, assess hazards before moving, and assist other people only when you can do so without becoming injured."
       },
       {
         "title": "Coastal decision example",
-        "body": "Suppose a household near the shore experiences strong prolonged shaking and the phone has no signal. This is a situation in which waiting to see an official message or seawater withdrawal could waste precious time. Once the shaking permits safe movement, use the established route inland or uphill. Do not go to the coast to verify a tsunami. Make this decision in advance so it does not depend on everyone agreeing during the emergency.\n\nTsunami evacuation and earthquake protection are different actions at different moments. First protect yourself from shaking; then leave a coastal danger zone if natural warning signs or official instructions indicate danger. A tsunami may involve multiple waves. Remain outside the hazard area until an official all-clear."
+        "body": "Suppose a household near the shore experiences strong prolonged shaking and the phone has no signal. This is a situation in which waiting to see an official message or seawater withdrawal could waste precious time. Once the shaking permits safe movement, use the established route **inland or uphill**. **Do not go to the coast** to verify a tsunami. Make this decision in advance so it does not depend on everyone agreeing during the emergency.\n\nTsunami evacuation and earthquake protection are different actions at different moments. First protect yourself from shaking; then leave a coastal danger zone if **natural warning signs** or official instructions indicate danger. A tsunami may involve multiple waves. Remain outside the hazard area until an **official all-clear**."
       },
       {
         "title": "Aftershock and damage checklist",
-        "body": "Expect aftershocks and remain ready to protect yourself again. Check for injuries, obvious fire or utility hazards, and whether exits are safe. Avoid damaged buildings and keep away from exposed wires, broken glass and unstable walls. If there is a suspected gas leak, leave the area and contact qualified responders from safety; do not operate switches or create a flame.\n\nKeep the family together at an approved safe location, send a concise status message, and follow local instructions on shelter and return. A building can hide structural damage even if doors still open and lights still work. Arrange competent inspection rather than judging safety by appearance alone. Review the household plan after the event and replace used emergency supplies."
+        "body": "Expect **aftershocks** and remain ready to protect yourself again. Check for injuries, obvious fire or utility hazards, and whether exits are safe. Avoid damaged buildings and keep away from exposed wires, broken glass and unstable walls. If there is a suspected gas leak, leave the area and contact qualified responders from safety; do not operate switches or create a flame.\n\nKeep the family together at an approved safe location, send a concise status message, and follow local instructions on shelter and return. A building can hide **structural damage** even if doors still open and lights still work. Arrange competent inspection rather than judging safety by appearance alone. Review the household plan after the event and replace used emergency supplies."
       }
     ],
     "checklist": [
@@ -307,7 +307,7 @@ export const guides:Guide[]=[
       },
       {
         "title": "When you realise you are lost",
-        "body": "Stop unnecessary travel, check for immediate hazards, and take a moment to organise what you know. Determine last confirmed location, time, direction of travel and available resources. Contact rescuers if possible. A safe stationary location is usually easier to find than someone who keeps moving without a reliable plan."
+        "body": "Stop unnecessary travel, check for immediate hazards, and take a moment to organise what you know. Determine **last confirmed location**, time, direction of travel and available resources. Contact rescuers if possible. A **safe stationary location** is usually easier to find than someone who keeps moving without a reliable plan."
       },
       {
         "title": "Assess immediate danger",
@@ -315,11 +315,11 @@ export const guides:Guide[]=[
       },
       {
         "title": "Communicating your location",
-        "body": "Send coordinates, last known landmark, number of people, injuries, clothing colours, remaining supplies and your intention to stay or move. Record the time and preserve battery. Use a whistle, visible fabric or light to signal when appropriate. Keep your location predictable and inform rescuers if you must move."
+        "body": "Send **coordinates**, last known landmark, number of people, injuries, clothing colours, remaining supplies and your intention to stay or move. Record the time and **preserve battery**. Use a whistle, visible fabric or light to signal when appropriate. Keep your location predictable and inform rescuers if you must move."
       },
       {
         "title": "Managing supplies and group safety",
-        "body": "Inventory potable water, food, shelter and first aid. Protect the group from exposure, ration effort rather than withholding necessary drinking water, and avoid experimenting with unfamiliar plants or fungi. Assign one person to monitor weather and another to check group members. Stay together unless a safe, coordinated rescue plan requires otherwise."
+        "body": "Inventory potable water, food, shelter and first aid. Protect the group from exposure, ration effort rather than withholding necessary drinking water, and avoid experimenting with unfamiliar plants or fungi. Assign one person to monitor weather and another to check group members. **Stay together** unless a safe, coordinated rescue plan requires otherwise."
       },
       {
         "title": "Rescue and decisions",
@@ -327,11 +327,11 @@ export const guides:Guide[]=[
       },
       {
         "title": "Trip planning and turnaround rules",
-        "body": "Set a departure time, destination, intended route, turnaround time and expected return. The turnaround time is the latest point at which the group reverses course even if the destination is close. Allow for daylight, the slowest walker, weather, rest breaks and the possibility that the return journey takes longer. Carry a charged phone, independent navigation aids, light, suitable footwear, water and basic protection from the elements.\n\nShare the plan with someone who will notice an overdue return, not merely someone in the hiking group. Specify when they should contact authorities. A beautiful photograph or a social-media trail description is not proof that a route is open or appropriate. Ask local land managers or qualified guides about present access and conditions."
+        "body": "Set a departure time, destination, intended route, **turnaround time** and expected return. The turnaround time is the latest point at which the group reverses course even if the destination is close. Allow for daylight, the slowest walker, weather, rest breaks and the possibility that the return journey takes longer. Carry a charged phone, independent navigation aids, light, suitable footwear, water and basic protection from the elements.\n\nShare the plan with someone who will notice an overdue return, not merely someone in the hiking group. Specify when they should contact authorities. A beautiful photograph or a social-media trail description is not proof that a route is open or appropriate. Ask local land managers or qualified guides about present access and conditions."
       },
       {
         "title": "Stop, think, observe and plan",
-        "body": "If the path disappears or landmarks no longer match your expectations, stop at a safe place. Think about the last point you could identify with confidence and the direction of travel. Observe terrain, weather, time, physical condition and remaining resources. Then plan: can you return along a known safe route without guessing, or is it better to remain visible and request rescue? Avoid making a series of uncertain moves merely to feel productive.\n\nImagine searching for a friend in a mall who keeps walking between floors while you look for them. The same coordination problem becomes much more serious outdoors. A stable, communicated location can simplify rescue. If you must move to avoid immediate danger, tell rescuers if possible and keep a record of the new location and reason."
+        "body": "1. If the path disappears or landmarks no longer match your expectations, **stop at a safe place**.\n2. Think about the **last point you could identify** with confidence and the direction of travel.\n3. **Observe terrain, weather, time**, physical condition and remaining resources.\n4. Then plan: can you return along a **known safe route** without guessing, or is it better to remain visible and **request rescue**?\n\n Avoid making a series of uncertain moves merely to feel productive.\n\nImagine searching for a friend in a mall who keeps walking between floors while you look for them. The same coordination problem becomes much more serious outdoors. A stable, communicated location can simplify rescue. If you must move to avoid immediate danger, tell rescuers if possible and keep a record of the new location and reason."
       },
       {
         "title": "Navigation and signaling equipment",
@@ -369,23 +369,23 @@ export const guides:Guide[]=[
     "sections": [
       {
         "title": "Choose the site before the shelter",
-        "body": "Avoid stream channels, dry gullies, unstable slopes, exposed ridges and damaged trees. Check above for dead branches and below for drainage. A comfortable-looking flat spot may be a flood path. Prefer an established legal site, sound ground and a location where rescuers could find you."
+        "body": "Avoid stream channels, dry gullies, unstable slopes, exposed ridges and damaged trees. Check above for **dead branches** and below for drainage. A comfortable-looking flat spot may be a flood path. Prefer an established legal site, sound ground and a location where rescuers could find you."
       },
       {
         "title": "Select shelter equipment",
-        "body": "A suitable tent, tarp or emergency bivy provides a more reliable starting point than an unfamiliar improvised structure. A groundsheet or insulating pad reduces heat loss to the ground. Use rain protection and ventilation appropriate to conditions. Emergency blankets are temporary protection, not a substitute for a stable shelter."
+        "body": "A suitable tent, tarp or emergency bivy provides a more reliable starting point than an unfamiliar improvised structure. A **groundsheet** or insulating pad reduces heat loss to the ground. Use rain protection and **ventilation** appropriate to conditions. Emergency blankets are temporary protection, not a substitute for a stable shelter."
       },
       {
         "title": "Pitching in ordinary conditions",
-        "body": "Lay out the shelter clear of sharp objects. Attach manufacturer-supplied supports and guy lines to stable anchors, tension evenly and keep fabric clear of sleeping areas where possible. Arrange the entrance away from prevailing wind while preserving ventilation and a safe exit. Recheck anchors as the weather changes."
+        "body": "Lay out the shelter clear of sharp objects. Attach manufacturer-supplied supports and guy lines to stable anchors, tension evenly and keep fabric clear of sleeping areas where possible. Arrange the entrance away from prevailing wind while preserving **ventilation** and a safe exit. Recheck anchors as the weather changes."
       },
       {
         "title": "Rain and ground protection",
-        "body": "Keep a groundsheet within the footprint so it does not collect runoff beneath the shelter. Store dry clothing and bedding in protected bags. Avoid digging trenches that damage the area or divert water onto others. Move if water begins accumulating or the site becomes unsafe."
+        "body": "Keep a **groundsheet** within the footprint so it does not collect runoff beneath the shelter. Store **dry clothing** and bedding in protected bags. Avoid digging trenches that damage the area or divert water onto others. Move if water begins accumulating or the site becomes unsafe."
       },
       {
         "title": "Temperature and ventilation",
-        "body": "In heat, use shade and airflow rather than sealing yourself inside a hot shelter. In cold or persistent rain, replace wet clothing with dry layers when possible, insulate from the ground and protect from wind. Confusion or worsening coordination after exposure requires urgent assessment. Never use charcoal, a stove or a fuel-burning heater inside a tent."
+        "body": "In heat, use shade and airflow rather than sealing yourself inside a hot shelter. In cold or persistent rain, replace wet clothing with dry layers when possible, insulate from the ground and protect from wind. Confusion or worsening coordination after exposure requires urgent assessment. **Never use charcoal**, a stove or a fuel-burning heater inside a tent."
       },
       {
         "title": "When shelter is not enough",
@@ -393,19 +393,19 @@ export const guides:Guide[]=[
       },
       {
         "title": "Shelter as a system of layers",
-        "body": "A shelter is not simply a roof. Think of it as three jobs: keep weather off the person, separate the body from wet or cold ground, and allow safe airflow. A tarp may solve the first job but not the second or third. A waterproof bag protecting spare clothing is another independent layer. If one part fails, the other parts can still help.\n\nFor typical tropical rain, choose breathable clothing, a rain cover, a groundsheet and dry storage. A lightweight insulating pad may be valuable even in a warm climate after a long wet night. For more extreme conditions use equipment designed for the expected exposure and seek suitable permanent shelter rather than attempting a makeshift camp."
+        "body": "A shelter is not simply a roof. Think of it as three jobs: keep weather off the person, separate the body from wet or cold ground, and allow safe airflow. A tarp may solve the first job but not the second or third. A waterproof bag protecting spare clothing is another independent layer. If one part fails, the other parts can still help.\n\nFor typical tropical rain, choose breathable clothing, a rain cover, a **groundsheet** and dry storage. A lightweight insulating pad may be valuable even in a warm climate after a long wet night. For more extreme conditions use equipment designed for the expected exposure and seek suitable permanent shelter rather than attempting a makeshift camp."
       },
       {
         "title": "Setting up a basic tarp safely",
-        "body": "Practise with your own manufacturer's instructions in a benign campsite. First identify firm ground away from drainage lines, dead branches and unstable slopes. Lay out the tarp and check wind direction. Use suitable supplied poles or stable permitted anchors. Tension the supplied lines evenly and ensure water can run away rather than pooling. Keep ventilation and an obvious exit.\n\nPlace the groundsheet entirely beneath the protected area. Keep bags out of drainage paths and dry clothing protected. Walk around the perimeter to identify loose lines, trip hazards or weak anchors. Do not attach equipment to unstable trees, damage vegetation or rely on a tarp for protection against severe storms. Reassess after rain or changing wind."
+        "body": "Practise with your own manufacturer's instructions in a benign campsite. \n\n1. First identify **firm ground** away from **drainage lines**, **dead branches** and unstable slopes.\n2. Lay out the tarp and check wind direction.\n3. Use suitable supplied poles or stable permitted anchors.\n4. Tension the supplied lines evenly and ensure water can run away rather than pooling.\n5. Keep **ventilation** and an **obvious exit**.\n\n1. Place the **groundsheet** entirely beneath the protected area.\n2. Keep bags out of drainage paths and **dry clothing** protected.\n3. Walk around the perimeter to identify loose lines, trip hazards or weak anchors.\n\n Do not attach equipment to unstable trees, damage vegetation or rely on a tarp for protection against **severe storms**. **Reassess after rain** or changing wind."
       },
       {
         "title": "Example: rain entering a campsite",
-        "body": "If rain starts flowing under a sleeping area, the problem is not always the tarp. The ground may be acting like the bottom of a shallow bowl, or the groundsheet may extend beyond the canopy and collect runoff. Do not attempt to divert a stream or dig a channel that worsens flooding for neighbours. Move to an established safe site if the area is becoming wet or hazardous.\n\nIf gear is soaked, protect the remaining dry clothing, seek appropriate shelter and monitor people for cold-related symptoms even in the tropics. Do not use charcoal or a stove inside the tent to dry equipment. Wet clothing, wind and fatigue can combine to create dangerous exposure."
+        "body": "If rain starts flowing under a sleeping area, the problem is not always the tarp. The ground may be acting like the bottom of a shallow bowl, or the **groundsheet** may extend beyond the canopy and collect runoff. Do not attempt to divert a stream or dig a channel that worsens flooding for neighbours. Move to an established safe site if the area is becoming wet or hazardous.\n\nIf gear is soaked, protect the remaining **dry clothing**, seek appropriate shelter and monitor people for cold-related symptoms even in the tropics. Do not use charcoal or a stove inside the tent to dry equipment. Wet clothing, wind and fatigue can combine to create dangerous exposure."
       },
       {
         "title": "Practical mistakes and packing tips",
-        "body": "Test the shelter at home or a suitable campsite before relying on it in an emergency. Pack the matching poles, lines and stakes, and learn how to repair minor fabric damage using manufacturer-recommended materials. Store the sleeping equipment separately from wet tarps. Avoid closing every ventilation opening because condensation can wet the interior even without a leak.\n\nInspect the site whenever conditions change. Lightning, rising water, landslide risk and severe winds require relocation to an appropriate safe place, not a stronger knot. If a person is becoming confused, unusually drowsy or unable to coordinate movement, seek urgent medical help. Never leave a dependent person alone in a hot enclosed tent."
+        "body": "Test the shelter at home or a suitable campsite before relying on it in an emergency. Pack the matching poles, lines and stakes, and learn how to repair minor fabric damage using manufacturer-recommended materials. Store the sleeping equipment separately from wet tarps. Avoid closing every **ventilation** opening because condensation can wet the interior even without a leak.\n\nInspect the site whenever conditions change. Lightning, rising water, landslide risk and severe winds require relocation to an appropriate safe place, not a stronger knot. If a person is becoming confused, unusually drowsy or unable to coordinate movement, seek urgent medical help. Never leave a dependent person alone in a hot enclosed tent."
       }
     ],
     "checklist": [
@@ -439,7 +439,7 @@ export const guides:Guide[]=[
     "sections": [
       {
         "title": "Prepare for interruptions",
-        "body": "Keep flashlights, headlamps and spare batteries in known places. Charge power banks and identify which essential equipment needs electricity. Have a non-electric way to receive local announcements. Arrange a backup plan for medical devices, refrigeration-dependent medicine and household members who need powered assistive equipment."
+        "body": "Keep flashlights, headlamps and spare batteries in known places. Charge power banks and identify which essential equipment needs electricity. Have a non-electric way to receive local announcements. Arrange a backup plan for **medical devices**, refrigeration-dependent medicine and household members who need powered assistive equipment."
       },
       {
         "title": "First actions",
@@ -447,11 +447,11 @@ export const guides:Guide[]=[
       },
       {
         "title": "Generator and carbon monoxide safety",
-        "body": "Operate a fuel-burning generator outdoors, at least about six metres (20 feet) from doors, windows and vents, with exhaust directed away from occupied buildings. Never run it inside a garage, even with its door open. Use working carbon monoxide alarms and manufacturer-approved connections. Do not connect a generator directly to household wiring without a professionally installed transfer system."
+        "body": "Operate a fuel-burning generator **outdoors**, at least about six metres (20 feet) from doors, windows and vents, with exhaust directed away from occupied buildings. **Never run it inside a garage**, even with its door open. Use working **carbon monoxide** alarms and manufacturer-approved connections. Do not connect a generator directly to household wiring without a **professionally installed transfer system**."
       },
       {
         "title": "Food and water",
-        "body": "An unopened refrigerator generally preserves safe temperatures for about four hours; a full freezer about 48 hours and a half-full freezer about 24 hours. These are estimates, not guarantees. A thermometer is preferable. Discard perishable food if safe storage cannot be established. Water pumps and treatment systems may fail; follow official water advisories."
+        "body": "An unopened refrigerator generally preserves safe temperatures for about **four hours**; a full freezer about **48 hours** and a half-full freezer about **24 hours**. These are estimates, not guarantees. A thermometer is preferable. Discard perishable food if safe storage cannot be established. Water pumps and treatment systems may fail; follow official water advisories."
       },
       {
         "title": "Medical and heat planning",
@@ -463,19 +463,19 @@ export const guides:Guide[]=[
       },
       {
         "title": "Work out what must stay powered",
-        "body": "List the actual loads: essential medical devices, communications, lighting, refrigeration and any other critical equipment. Record the rated watts and battery capacity where available. Separate essential items from convenience items. A battery reserve is like a water tank: every extra load drains a finite supply, and the apparent capacity does not guarantee all of it can be delivered to a device.\n\nFor a simple example, a 200 watt-hour portable battery powering a 20-watt light has a theoretical ten-hour runtime. Actual usable time is shorter because of conversion losses, device variability and battery limits. Do not use this estimate to decide whether a life-support device is safe; follow the device manufacturer's approved backup power and clinician or provider plan."
+        "body": "List the actual loads: essential **medical devices**, communications, lighting, refrigeration and any other critical equipment. Record the rated watts and battery capacity where available. Separate essential items from convenience items. A battery reserve is like a water tank: every extra load drains a finite supply, and the apparent capacity does not guarantee all of it can be delivered to a device.\n\nFor a simple example, a 200 watt-hour portable battery powering a 20-watt light has a theoretical ten-hour runtime. Actual usable time is shorter because of conversion losses, device variability and battery limits. Do not use this estimate to decide whether a life-support device is safe; follow the device manufacturer's approved **backup power** and clinician or provider plan."
       },
       {
         "title": "First hour and ongoing routine",
-        "body": "Note the approximate outage start time. Check that everyone is safe, locate battery lights, close refrigerator doors and confirm whether emergency equipment has backup power. Contact the utility or relevant authorities from a safe place if necessary. Unplug sensitive equipment only when this can be done safely. Do not touch electrical installations that are wet, damaged or sparking.\n\nKeep a shared log of restoration notices and battery charge. Prioritize charging the phone used for household contact rather than leaving multiple screens on continuously. Arrange assistance or relocation early if a medical device or safe indoor temperature cannot be maintained. A predicted restoration time may change; do not make safety depend on that estimate."
+        "body": "1. Note the approximate outage start time.\n2. Check that everyone is safe, locate battery lights, close refrigerator doors and confirm whether emergency equipment has **backup power**.\n3. Contact the utility or relevant authorities from a safe place if necessary.\n4. Unplug sensitive equipment only when this can be done safely.\n\n **Do not touch** electrical installations that are wet, damaged or sparking.\n\nKeep a shared log of restoration notices and battery charge. Prioritize charging the phone used for household contact rather than leaving multiple screens on continuously. Arrange assistance or relocation early if a medical device or safe indoor temperature cannot be maintained. A predicted restoration time may change; do not make safety depend on that estimate."
       },
       {
         "title": "Generator placement and common errors",
-        "body": "A generator's exhaust behaves like an invisible contaminant, not like a harmless outdoor smell. Wind can carry gases through openings, so an open garage door does not make indoor operation safe. Locate equipment according to the manufacturer's instructions and the required separation from openings, keep exhaust directed away from occupied areas, and use functioning carbon monoxide alarms. Never use a generator in rain or wet conditions contrary to the manufacturer's safety instructions.\n\nDo not improvise a connection that sends power into household wiring or utility lines. Such backfeeding can endanger residents and utility workers. Use approved connections and a professionally installed transfer arrangement when required. If anyone near combustion equipment becomes dizzy, confused or develops headache or nausea, move to fresh air if safe and request emergency assessment."
+        "body": "A generator's exhaust behaves like an invisible contaminant, not like a harmless outdoor smell. Wind can carry gases through openings, so an open garage door does not make indoor operation safe. Locate equipment according to the manufacturer's instructions and the required separation from openings, keep exhaust directed away from occupied areas, and use functioning **carbon monoxide** alarms. Never use a generator in rain or wet conditions contrary to the manufacturer's safety instructions.\n\nDo not improvise a connection that sends power into household wiring or utility lines. Such backfeeding can endanger residents and utility workers. Use approved connections and a professionally installed transfer arrangement when required. If anyone near combustion equipment becomes dizzy, confused or develops headache or nausea, move to fresh air if safe and request emergency assessment."
       },
       {
         "title": "Food, heat and restoration example",
-        "body": "A refrigerator loses power during an evening storm. The household records the time, avoids unnecessary opening and plans a safe alternative if the outage extends beyond the recommended window. It uses a suitable thermometer if available and discards unsafe perishables rather than tasting them. It contacts the pharmacist separately about medicine stored outside its required temperature range; food rules do not determine medication safety.\n\nWhen service returns, inspect equipment from a safe position and do not energize flood-damaged systems. Recharge backup batteries, replace consumed supplies and review which equipment had insufficient runtime. A second outage or voltage interruption may follow. Maintain a reserve and follow local utility instructions."
+        "body": "A refrigerator loses power during an evening storm. The household records the time, avoids unnecessary opening and plans a safe alternative if the outage extends beyond the recommended window. It uses a suitable thermometer if available and discards unsafe perishables rather than tasting them. It contacts the pharmacist separately about medicine stored outside its required temperature range; food rules do not determine medication safety.\n\nWhen service returns, inspect equipment from a safe position and do not energize **flood-damaged systems**. Recharge backup batteries, replace consumed supplies and review which equipment had insufficient runtime. A second outage or voltage interruption may follow. Maintain a reserve and follow local utility instructions."
       }
     ],
     "checklist": [
@@ -505,27 +505,27 @@ export const guides:Guide[]=[
     "sections": [
       {
         "title": "Plan a usable reserve",
-        "body": "Choose familiar shelf-stable food that can be eaten with minimal water, fuel and preparation. Include dietary requirements, allergies, infant feeding needs and a manual can opener. Rotate supplies using the earliest-expiring items first, and keep food dry, protected from pests and separate from cleaning chemicals."
+        "body": "Choose familiar **shelf-stable food** that can be eaten with minimal water, fuel and preparation. Include dietary requirements, allergies, infant feeding needs and a manual can opener. Rotate supplies using the **earliest-expiring items** first, and keep food dry, protected from pests and separate from cleaning chemicals."
       },
       {
         "title": "Cooking and hygiene",
-        "body": "Wash hands with safe water and soap before preparing food and after using the toilet. Separate raw foods from ready-to-eat items and clean utensils with safe water. Use a food thermometer where possible. Do not cook with a fuel-burning appliance in an enclosed living or sleeping area."
+        "body": "Wash hands with safe water and soap before preparing food and after using the toilet. Separate raw foods from ready-to-eat items and clean utensils with safe water. Use a **food thermometer** where possible. Do not cook with a fuel-burning appliance in an enclosed living or sleeping area."
       },
       {
         "title": "Power outage thresholds",
-        "body": "Keep cold-storage doors closed and track the outage duration. Refrigerated perishables generally require disposal after four hours without cooling unless safe temperatures can be confirmed. A full unopened freezer may stay cold for about 48 hours, half-full about 24. Frozen food that still has ice crystals or is at refrigerator temperature may be safe to refreeze; check official food-specific guidance."
+        "body": "Keep cold-storage doors closed and track the outage duration. Refrigerated perishables generally require disposal after **four hours** without cooling unless **safe temperatures** can be confirmed. A full unopened freezer may stay cold for about **48 hours**, half-full about 24. Frozen food that still has ice crystals or is at refrigerator temperature may be safe to refreeze; check official food-specific guidance."
       },
       {
         "title": "After flooding",
-        "body": "Discard foods touched by floodwater unless authorities explicitly describe a safe recovery procedure for the particular intact commercial container. Do not rely on smell, taste or reheating to establish safety. Discard swollen, leaking or badly damaged cans. Protect clean containers from contaminated hands and surfaces."
+        "body": "Discard foods touched by **floodwater** unless authorities explicitly describe a safe recovery procedure for the particular intact commercial container. Do not rely on smell, taste or reheating to establish safety. Discard swollen, leaking or badly damaged cans. Protect clean containers from contaminated hands and surfaces."
       },
       {
         "title": "Wild food is not a fallback plan",
-        "body": "Do not eat unknown plants, mushrooms or marine organisms based on an app, a single photograph or a supposed universal edibility test. Cooking does not reliably destroy every natural toxin. Prioritize known safe supplies and relief distribution. Learn identification with qualified local experts before relying on foraged foods."
+        "body": "Do not eat unknown plants, mushrooms or marine organisms based on an app, a single photograph or a supposed universal edibility test. Cooking does not reliably destroy every natural toxin. Prioritize **known safe supplies** and relief distribution. Learn identification with qualified local experts before relying on foraged foods."
       },
       {
         "title": "Distribution and illness",
-        "body": "Keep a written count of meals and drinking water and plan resupply before reserves run out. Protect vulnerable people and avoid sharing utensils during gastrointestinal illness. Seek medical help for severe dehydration, bloody diarrhoea, persistent vomiting or neurological symptoms after eating."
+        "body": "Keep a written count of meals and drinking water and plan resupply before reserves run out. Protect vulnerable people and avoid sharing utensils during gastrointestinal illness. Seek medical help for **severe dehydration**, bloody diarrhoea, persistent vomiting or neurological symptoms after eating."
       },
       {
         "title": "Design a reserve around real meals",
@@ -537,11 +537,11 @@ export const guides:Guide[]=[
       },
       {
         "title": "Cold chain example and safe decisions",
-        "body": "The refrigerator is like an insulated box with a limited cold reserve. Opening the door repeatedly lets that reserve escape. Keep the doors shut and note when power failed. Use a food thermometer when available; never taste questionable food to determine safety. If the food has exceeded safe time and temperature conditions, discard it. Reheating cannot reliably eliminate all hazards from improper storage.\n\nFor a prolonged outage, move food into a properly iced cooler only if you can maintain safe temperatures. Follow the food-specific official guidance for frozen items and use a measured temperature rather than relying solely on touch. In tropical heat, food outside temperature control can become unsafe quickly. Make a conservative decision when the storage history is unknown."
+        "body": "The refrigerator is like an insulated box with a limited cold reserve. Opening the door repeatedly lets that reserve escape. \n\n1. Keep the doors shut and note when power failed.\n2. Use a **food thermometer** when available; **never taste questionable food** to determine safety.\n3. If the food has exceeded safe time and temperature conditions, **discard it**.\n\n Reheating cannot reliably eliminate all hazards from improper storage.\n\nFor a prolonged outage, move food into a properly iced cooler only if you can maintain **safe temperatures**. Follow the food-specific official guidance for frozen items and use a measured temperature rather than relying solely on touch. In tropical heat, food outside temperature control can become unsafe quickly. Make a conservative decision when the storage history is unknown."
       },
       {
         "title": "Practical hygiene and mistakes to avoid",
-        "body": "Prepare food on a clean surface with safe water, washed hands and separate utensils for raw and ready-to-eat items. Protect opened items from flies and contaminated surfaces. Never use containers that held chemicals for food storage. If a commercial package is bulging, leaking, damaged or has been in floodwater, follow the appropriate disposal guidance rather than trying to salvage its contents.\n\nDo not experiment with unfamiliar mushrooms, plants, shellfish or homemade preservation methods during a disaster. A person who becomes seriously ill will need water, transport and medical attention when those may already be scarce. Seek medical care for severe symptoms and document which food was eaten and when. Food safety is a prevention strategy, not a challenge to consume every remaining item."
+        "body": "Prepare food on a clean surface with safe water, washed hands and separate utensils for raw and ready-to-eat items. Protect opened items from flies and contaminated surfaces. Never use containers that held chemicals for food storage. If a commercial package is bulging, leaking, damaged or has been in **floodwater**, follow the appropriate disposal guidance rather than trying to salvage its contents.\n\nDo not experiment with unfamiliar mushrooms, plants, shellfish or homemade preservation methods during a disaster. A person who becomes seriously ill will need water, transport and medical attention when those may already be scarce. Seek medical care for severe symptoms and document which food was eaten and when. Food safety is a prevention strategy, not a challenge to consume every remaining item."
       }
     ],
     "checklist": [
@@ -575,15 +575,15 @@ export const guides:Guide[]=[
       },
       {
         "title": "Initial assessment and help",
-        "body": "Check responsiveness, normal breathing and obvious life-threatening bleeding. Ask someone to contact local emergency services and retrieve an AED or first-aid kit. Give a precise location, access instructions, number of casualties and immediate hazards. If the person is unresponsive and not breathing normally, follow dispatcher CPR/AED instructions without delay."
+        "body": "1. Check responsiveness, **normal breathing** and obvious **life-threatening bleeding**.\n2. Ask someone to contact local **emergency services** and retrieve an AED or first-aid kit.\n3. Give a precise location, access instructions, number of casualties and immediate hazards.\n\n If the person is unresponsive and not breathing normally, follow **dispatcher CPR/AED instructions** without delay."
       },
       {
         "title": "Severe external bleeding",
-        "body": "Apply firm continuous direct pressure with a suitable dressing. If trained and equipped, use a commercial tourniquet for life-threatening limb bleeding as indicated by training. Do not remove deeply embedded objects; apply pressure around them and seek urgent care. Avoid repeatedly lifting a dressing to inspect the injury while trying to stop bleeding."
+        "body": "Apply **firm continuous direct pressure** with a suitable dressing. If trained and equipped, use a commercial tourniquet for life-threatening limb bleeding as indicated by training. **Do not remove deeply embedded objects**; apply pressure around them and seek **urgent care**. Avoid repeatedly lifting a dressing to inspect the injury while trying to stop bleeding."
       },
       {
         "title": "Recognise deterioration",
-        "body": "Pale or clammy skin, increasing weakness, confusion, rapid breathing or reduced responsiveness after injury may indicate serious blood loss or shock. Call for urgent care, protect the person from temperature extremes and monitor breathing and responsiveness. Do not give food or drink to a person with impaired consciousness."
+        "body": "Pale or clammy skin, increasing weakness, confusion, rapid breathing or reduced responsiveness after injury may indicate serious blood loss or shock. Call for **urgent care**, protect the person from temperature extremes and monitor breathing and responsiveness. Do not give food or drink to a person with **impaired consciousness**."
       },
       {
         "title": "Suspected fractures and head injury",
@@ -599,7 +599,7 @@ export const guides:Guide[]=[
       },
       {
         "title": "A scene-to-handover example",
-        "body": "Imagine a person injured by a falling object after a storm. First look for ongoing danger: unstable debris, power lines and moving traffic. If the location is safe, approach, check responsiveness and normal breathing, and ask a bystander to contact emergency services. Assign another person to fetch the first aid kit or AED. If there is serious external bleeding, apply firm direct pressure as appropriate and follow dispatcher instructions.\n\nDo not have everyone crowd around the casualty. One person can communicate, one can provide care within training and another can help guide responders to the location. If the patient becomes unresponsive and is not breathing normally, follow the dispatcher and AED prompts immediately. Do not delay lifesaving action to finish a checklist or take a photograph."
+        "body": "Imagine a person injured by a falling object after a storm. \n\n1. First look for ongoing danger: unstable debris, power lines and moving traffic.\n2. If the location is safe, approach, check responsiveness and **normal breathing**, and ask a bystander to contact **emergency services**.\n3. Assign another person to fetch the first aid kit or AED.\n4. If there is **serious external bleeding**, apply **firm direct pressure** as appropriate and follow dispatcher instructions.\n\nDo not have everyone crowd around the casualty. One person can communicate, one can provide care within training and another can help guide responders to the location. If the patient becomes unresponsive and is not breathing normally, follow the dispatcher and **AED prompts immediately**. **Do not delay lifesaving action** to finish a checklist or take a photograph."
       },
       {
         "title": "Burns, wounds and warning signs",
@@ -649,11 +649,11 @@ export const guides:Guide[]=[
       },
       {
         "title": "Recognise heat stroke",
-        "body": "Altered mental status, collapse, seizures or severe overheating can indicate heat stroke, even if the person is sweating. Contact emergency medical services immediately. Begin active cooling at once while arranging transport: move to shade, remove excess clothing and cool with available water and airflow. Follow dispatcher advice."
+        "body": "**Altered mental status**, collapse, seizures or severe overheating can indicate **heat stroke**, even if the person is sweating. Contact emergency medical services immediately. Begin active cooling at once while arranging transport: move to shade, remove excess clothing and cool with available water and airflow. Follow dispatcher advice."
       },
       {
         "title": "Avoid dangerous mistakes",
-        "body": "Do not give oral fluid to a confused or unconscious person. Do not delay cooling while waiting for transport. Do not rely on a fan alone when environmental heat is extreme, or assume the absence of a measured fever rules out heat stroke. Keep children and dependent people out of parked vehicles."
+        "body": "**Do not give oral fluid** to a confused or unconscious person. Do not delay cooling while waiting for transport. Do not rely on a fan alone when environmental heat is extreme, or assume the absence of a measured fever rules out **heat stroke**. Keep children and dependent people out of parked vehicles."
       },
       {
         "title": "Recovery and resumption",
@@ -665,11 +665,11 @@ export const guides:Guide[]=[
       },
       {
         "title": "Recognize the difference and act",
-        "body": "Heat exhaustion can present with weakness, headache, dizziness, nausea and heavy sweating. Stop the activity, move to a cooler place, loosen excess clothing and begin cooling. An alert person who can swallow may take appropriate safe fluids. Monitor closely and seek medical advice if symptoms persist, worsen or there are important underlying health conditions.\n\nHeat stroke is a medical emergency, particularly when confusion, collapse or seizures occur in a hot environment. Call emergency help and start rapid cooling immediately. Where safely available and supervised, cold-water immersion can be effective, but protect the airway and follow dispatcher instructions. If it is not feasible, use wet skin or clothing, airflow and available cooling materials. Do not give oral fluids to a person with impaired consciousness."
+        "body": "**Heat exhaustion** can present with weakness, headache, dizziness, nausea and heavy sweating. \n\n1. Stop the activity, move to a cooler place, loosen excess clothing and begin cooling.\n2. An alert person who can swallow may take appropriate **safe fluids**.\n3. Monitor closely and **seek medical advice** if symptoms persist, worsen or there are important underlying health conditions.\n\n**Heat stroke** is a **medical emergency**, particularly when confusion, collapse or seizures occur in a hot environment. \n\n1. Call emergency help and start **rapid cooling immediately**.\n2. Where safely available and supervised, **cold-water immersion** can be effective, but **protect the airway** and follow dispatcher instructions.\n3. If it is not feasible, use wet skin or clothing, airflow and available cooling materials.\n\n Do not give oral fluids to a person with **impaired consciousness**."
       },
       {
         "title": "Worked example: a midday work group",
-        "body": "A person carrying supplies begins stumbling, responds strangely to simple questions and is very hot. Treat this as a possible heat stroke rather than ordinary tiredness. Stop work, arrange urgent medical transport, move to shade if safe and begin active cooling. Assign one person to communicate with responders while another observes breathing and responsiveness. Do not wait to find a thermometer before acting.\n\nBy contrast, a fully alert person with mild dizziness after exertion should still stop and cool down, and should not be sent back to work merely because a short rest has passed. If there is uncertainty about severity, seek professional assessment. Watch for changes in mental status and worsening symptoms."
+        "body": "A person carrying supplies begins stumbling, responds strangely to simple questions and is very hot. Treat this as a possible **heat stroke** rather than ordinary tiredness. Stop work, arrange urgent medical transport, move to shade if safe and begin active cooling. Assign one person to communicate with responders while another observes breathing and responsiveness. **Do not wait to find a thermometer** before acting.\n\nBy contrast, a fully alert person with mild dizziness after exertion should still stop and cool down, and should not be sent back to work merely because a short rest has passed. If there is uncertainty about severity, seek professional assessment. Watch for changes in mental status and worsening symptoms."
       },
       {
         "title": "Planning fluids and rest safely",
@@ -703,7 +703,7 @@ export const guides:Guide[]=[
     "sections": [
       {
         "title": "Plan before rainfall",
-        "body": "Know whether the home or access roads are in a low-lying area, beside a river, below a dam or near a drainage channel. Learn the local warning system and a route to higher ground that does not require crossing flood-prone bridges. Keep an evacuation bag ready and identify who needs help leaving."
+        "body": "Know whether the home or access roads are in a low-lying area, beside a river, below a dam or near a drainage channel. Learn the local warning system and a route to **higher ground** that does not require crossing flood-prone bridges. Keep an evacuation bag ready and identify who needs help leaving."
       },
       {
         "title": "Early evacuation",
@@ -711,11 +711,11 @@ export const guides:Guide[]=[
       },
       {
         "title": "During a flood",
-        "body": "Never walk, swim or drive through floodwater. Its depth, current and road condition cannot be reliably judged by sight. If trapped in a building, move to a higher level and call for rescue; avoid a closed attic where you could become trapped. Go onto the roof only if necessary and signal for help."
+        "body": "**Never walk, swim or drive through floodwater**. Its depth, current and road condition cannot be reliably judged by sight. If trapped in a building, move to a higher level and call for rescue; avoid a closed attic where you could become trapped. Go onto the roof only if necessary and signal for help."
       },
       {
         "title": "Hidden hazards",
-        "body": "Treat fallen cables, submerged outlets and damaged electrical installations as dangerous. Floodwater may contain sewage, chemicals, sharp debris or animals. Cover existing wounds and avoid unnecessary contact. Do not enter unstable buildings or move debris that may conceal energized equipment."
+        "body": "Treat fallen cables, submerged outlets and damaged electrical installations as dangerous. Floodwater may contain sewage, chemicals, sharp debris or animals. Cover existing wounds and avoid unnecessary contact. Do not enter unstable buildings or move debris that may conceal **energized equipment**."
       },
       {
         "title": "Clean-up and illness",
@@ -727,11 +727,11 @@ export const guides:Guide[]=[
       },
       {
         "title": "Read the landscape and plan a route",
-        "body": "A flood can cover an access road before it reaches the front door. A household's safe exit may depend on a low bridge, roadside canal or river crossing. Identify those choke points while conditions are normal and ask local officials which routes and centres are appropriate. Plan to leave before they become unsafe. Do not treat a remembered road depth from a previous storm as a reliable forecast.\n\nThink of evacuation as leaving a building before the only stairwell fills with smoke: the route matters as much as the starting room. Flooding can develop upstream and travel into an area where rainfall is lighter. Use current official warnings and local observations from safe positions, without approaching water to measure it."
+        "body": "A flood can cover an access road before it reaches the front door. A household's safe exit may depend on a low bridge, roadside canal or river crossing. Identify those choke points while conditions are normal and ask local officials which routes and centres are appropriate. Plan to leave before they become unsafe. Do not treat a remembered road depth from a previous storm as a reliable forecast.\n\nThink of evacuation as leaving a building before the only stairwell fills with smoke: the route matters as much as the starting room. Flooding can develop upstream and travel into an area where rainfall is lighter. Use current **official warnings** and local observations from safe positions, without approaching water to measure it."
       },
       {
         "title": "Early departure and trapped-person actions",
-        "body": "When authorities advise evacuation, account for people, take essential medicines and portable supplies if ready, and use the designated safe route. Tell a contact your intended destination. Do not wait for property damage before leaving, and do not attempt a flooded road or footpath. A familiar vehicle can lose control or become stranded in water of uncertain depth and current.\n\nIf already trapped, contact emergency responders, report your exact location and any injuries, and move to a higher safe part of the building when possible. Avoid a sealed attic without an exit. If the building itself is unstable or fire or electrical danger is present, follow emergency instructions. Do not enter floodwater to retrieve possessions."
+        "body": "1. When authorities advise evacuation, account for people.\n2. Take essential medicines and portable supplies if ready.\n3. Use the **designated safe route**.\n4. Tell a contact your intended destination.\n\n Do not wait for property damage before leaving, and do not attempt a flooded road or footpath. A familiar vehicle can lose control or become stranded in water of uncertain depth and current.\n\nIf already trapped, contact emergency responders, report your **exact location** and any injuries, and move to a **higher safe part** of the building when possible. Avoid a **sealed attic without an exit**. If the building itself is unstable or fire or electrical danger is present, follow emergency instructions. **Do not enter floodwater** to retrieve possessions."
       },
       {
         "title": "Example: a blocked bridge",
@@ -739,7 +739,7 @@ export const guides:Guide[]=[
       },
       {
         "title": "Clean-up and long-term recovery",
-        "body": "Floodwater may contain sewage, chemicals and hidden sharp objects. Keep children away from contaminated rooms and materials. Wear suitable protective gear for authorized clean-up, wash exposed skin with safe water and obtain health advice for contaminated wounds. Discard affected food according to official guidance. If mold or structural damage is extensive, seek qualified assessment rather than attempting all repairs alone.\n\nNever operate a wet electrical panel or enter an unstable structure to rescue belongings. Photograph damage from a safe position only and document expenses and contacts. Check local advice about drinking water and waste disposal. In areas exposed to leptospirosis or other flood-related infections, seek prompt medical advice if fever or other symptoms develop following exposure."
+        "body": "Floodwater may contain sewage, chemicals and hidden sharp objects. Keep children away from contaminated rooms and materials. Wear suitable protective gear for authorized clean-up, wash exposed skin with safe water and obtain health advice for contaminated wounds. Discard affected food according to official guidance. If mold or structural damage is extensive, seek **qualified assessment** rather than attempting all repairs alone.\n\nNever operate a wet electrical panel or enter an unstable structure to rescue belongings. Photograph damage from a safe position only and document expenses and contacts. Check local advice about drinking water and waste disposal. In areas exposed to leptospirosis or other flood-related infections, seek **prompt medical advice** if fever or other symptoms develop following exposure."
       }
     ],
     "checklist": [
@@ -769,11 +769,11 @@ export const guides:Guide[]=[
       },
       {
         "title": "Hand hygiene",
-        "body": "Wash hands with soap and safe water, rubbing all surfaces for at least 20 seconds before rinsing. Prioritize after toilet use, diaper changes, handling waste and before food preparation or eating. If soap and clean water are unavailable, use an alcohol-based sanitizer containing at least 60% alcohol when hands are not visibly dirty."
+        "body": "Wash hands with **soap and safe water**, rubbing all surfaces for **at least 20 seconds** before rinsing. Prioritize after toilet use, diaper changes, handling waste and before food preparation or eating. If soap and clean water are unavailable, use an alcohol-based sanitizer containing **at least 60% alcohol** when hands are not **visibly dirty**."
       },
       {
         "title": "Toilet disruptions",
-        "body": "Use functioning designated toilets or emergency facilities provided by authorities. If sewer service is compromised, follow municipal instructions before flushing. Keep human waste away from drinking water, kitchens and play areas. Provide hand-cleaning supplies at the toilet and arrange disposal through approved local systems."
+        "body": "Use functioning **designated toilets** or emergency facilities provided by authorities. If sewer service is compromised, follow municipal instructions before flushing. Keep human waste away from drinking water, kitchens and play areas. Provide hand-cleaning supplies at the toilet and arrange disposal through approved local systems."
       },
       {
         "title": "Personal care and wounds",
@@ -781,11 +781,11 @@ export const guides:Guide[]=[
       },
       {
         "title": "Cleaning and chemicals",
-        "body": "Remove visible dirt with soap and suitable water before disinfecting surfaces according to the product label. Keep chemicals in their original labelled containers. Never mix bleach with ammonia, acids or other cleaners. Ventilate the space and keep children away from chemicals and contaminated materials."
+        "body": "Remove visible dirt with soap and suitable water before disinfecting surfaces according to the product label. Keep chemicals in their original labelled containers. **Never mix bleach** with ammonia, acids or other cleaners. Ventilate the space and keep children away from chemicals and contaminated materials."
       },
       {
         "title": "Prevent spread in shared shelters",
-        "body": "Report clusters of diarrhoea, vomiting or fever to shelter personnel. Separate sick individuals when advised and clean shared high-touch surfaces appropriately. Avoid preparing food for others while ill. Support access for people who cannot independently reach toilets or wash facilities."
+        "body": "**Report clusters** of diarrhoea, vomiting or fever to shelter personnel. Separate sick individuals when advised and clean shared high-touch surfaces appropriately. Avoid preparing food for others while ill. Support access for people who cannot independently reach toilets or wash facilities."
       },
       {
         "title": "Design a temporary handwashing station",
@@ -793,11 +793,11 @@ export const guides:Guide[]=[
       },
       {
         "title": "Handwashing sequence and supplies",
-        "body": "Wet hands using safe water, apply soap, rub palms, backs of hands, between fingers, fingertips and thumbs, then rinse and dry hygienically. Wash for at least twenty seconds. Prioritize after using the toilet, assisting someone with toileting, handling waste and before preparing or eating food. When hands are visibly dirty, use soap and water rather than assuming sanitizer will remove the dirt.\n\nIf soap and water are temporarily unavailable, use appropriate alcohol-based sanitizer on hands that are not visibly dirty, following the label. Keep sanitizer away from flames and out of children's unsupervised reach. Replace soap and water before the station runs out rather than after an entire group has lost access."
+        "body": "1. Wet hands using safe water.\n2. Apply soap.\n3. Rub palms, backs of hands, between fingers, fingertips and thumbs for **at least twenty seconds**.\n4. Rinse and dry hygienically.\n\n Prioritize after using the toilet, assisting someone with toileting, handling waste and before preparing or eating food. When hands are **visibly dirty**, use **soap and water** rather than assuming sanitizer will remove the dirt.\n\nIf soap and water are temporarily unavailable, use appropriate alcohol-based sanitizer on hands that are not visibly dirty, following the label. Keep sanitizer away from flames and out of children's unsupervised reach. Replace soap and water before the station runs out rather than after an entire group has lost access."
       },
       {
         "title": "Manage waste without contaminating water",
-        "body": "Use designated toilets and approved waste disposal arrangements. Keep clean water containers closed, utensils separated and rubbish collected away from cooking and sleeping areas. If sewer systems are damaged, ask authorities before flushing or using affected facilities. Avoid improvised waste disposal near wells, drainage channels or places where people collect water.\n\nFor diapering or menstrual care, provide privacy, handwashing access, clean supplies and approved disposal containers. Clean surfaces according to appropriate public health guidance. Avoid reusing containers that held waste for food or drinking water. If a household member has vomiting or diarrhoea, prevent contamination of shared food preparation and seek advice if illness is severe."
+        "body": "Use **designated toilets** and **approved waste disposal** arrangements. Keep clean water containers closed, utensils separated and rubbish collected away from cooking and sleeping areas. If sewer systems are damaged, ask authorities before flushing or using affected facilities. Avoid improvised waste disposal near wells, drainage channels or places where people collect water.\n\nFor diapering or menstrual care, provide privacy, handwashing access, clean supplies and approved disposal containers. Clean surfaces according to appropriate public health guidance. Avoid reusing containers that held waste for food or drinking water. If a household member has vomiting or diarrhoea, prevent contamination of shared food preparation and seek advice if illness is severe."
       },
       {
         "title": "Example: a crowded evacuation centre",
@@ -827,11 +827,11 @@ export const guides:Guide[]=[
     "sections": [
       {
         "title": "Create a contact plan",
-        "body": "Keep local emergency numbers, barangay and municipal disaster contacts, household contacts and an out-of-area contact on paper as well as on the phone. Agree on a meeting place outside the home and another outside the neighbourhood. Confirm the plan with schools, workplaces and caregivers."
+        "body": "Keep local emergency numbers, barangay and municipal disaster contacts, household contacts and an **out-of-area contact** on paper as well as on the phone. Agree on a meeting place outside the home and another outside the neighbourhood. Confirm the plan with schools, workplaces and caregivers."
       },
       {
         "title": "Send useful distress information",
-        "body": "Report the nature of the emergency, exact location or last known landmark, number of people, injuries, immediate dangers and callback details. Provide coordinates with their accuracy when available. State whether you are staying put or evacuating and update responders if the plan changes."
+        "body": "Report the nature of the emergency, **exact location** or last known landmark, **number of people**, injuries, immediate dangers and **callback details**. Provide coordinates with their accuracy when available. State whether you are staying put or evacuating and update responders if the plan changes."
       },
       {
         "title": "Network congestion",
@@ -843,27 +843,27 @@ export const guides:Guide[]=[
       },
       {
         "title": "Radio and visual signals",
-        "body": "Listen to official broadcasts on an available battery radio. Use radio transmitters only according to local regulations, licensing and assigned emergency procedures. A whistle, light or high-visibility cloth may help rescuers find a safe stationary group. Avoid signaling from unstable roofs, cliffs or floodwater."
+        "body": "Listen to **official broadcasts** on an available battery radio. Use radio transmitters only according to local regulations, licensing and assigned emergency procedures. A whistle, light or high-visibility cloth may help rescuers find a safe stationary group. Avoid signaling from unstable roofs, cliffs or floodwater."
       },
       {
         "title": "Information reliability",
-        "body": "Distinguish an official alert from a forwarded message. Record the issuing agency, location and time. Do not circulate unverified rescue requests as confirmed facts or post private information unnecessarily. When connectivity returns, notify contacts that you are safe and close outstanding rescue requests."
+        "body": "Distinguish an official alert from a forwarded message. Record the **issuing agency**, location and time. Do not circulate unverified rescue requests as confirmed facts or post private information unnecessarily. When connectivity returns, notify contacts that you are safe and close outstanding rescue requests."
       },
       {
         "title": "Build an offline contact sheet",
-        "body": "Write down local emergency contacts verified for your municipality, the barangay disaster office, household members, care providers and an agreed out-of-area contact. Include meeting places and safe destination details. Store a copy in the go-bag and give appropriate copies to household members. Update the sheet after moves or changes in service providers. Do not rely on a single phone that may lose power or be damaged.\n\nThink of the contact plan as a network with backup routes. If everyone calls one person who is inside the affected area, the whole plan may fail when local service goes down. An agreed contact outside the affected area can help relay safe status updates, but only if household members know the contact details and what to report."
+        "body": "Write down local emergency contacts verified for your municipality, the barangay disaster office, household members, care providers and an agreed **out-of-area contact**. Include meeting places and safe destination details. Store a copy in the go-bag and give appropriate copies to household members. Update the sheet after moves or changes in service providers. Do not rely on a single phone that may lose power or be damaged.\n\nThink of the contact plan as a network with backup routes. If everyone calls one person who is inside the affected area, the whole plan may fail when local service goes down. An agreed contact outside the affected area can help relay safe status updates, but only if household members know the contact details and what to report."
       },
       {
         "title": "A distress message that responders can use",
-        "body": "Use a concise structure: what happened; where you are; how many people are involved; what injuries or immediate hazards exist; and how responders can reach you. Add a recognizable landmark, coordinates with stated accuracy if available and the intended plan to stay or move. Avoid uncertain claims presented as confirmed facts. If you cannot provide an exact address, explain what you know and what you do not.\n\nExample: a fictional hiking group reports that three people are at the signed trail junction, one has an injured ankle, all are staying away from rising water, and the reporting phone has limited battery. This is much more useful than a message saying only help us, because it gives responders a location, number of people, hazard and plan."
+        "body": "1. State what happened.\n2. Report where you are, with a recognizable landmark and **coordinates with stated accuracy** if available.\n3. Report how many people are involved.\n4. Describe injuries or **immediate hazards**.\n5. Explain how responders can reach you and the intended plan to stay or move.\n\n Avoid uncertain claims presented as confirmed facts. If you cannot provide an exact address, explain what you know and what you do not.\n\nExample: a fictional hiking group reports that three people are at the signed trail junction, one has an injured ankle, all are staying away from rising water, and the reporting phone has limited battery. This is much more useful than a message saying only help us, because it gives responders a location, **number of people**, hazard and plan."
       },
       {
         "title": "Battery and communication schedule",
-        "body": "Keep the primary communication device available for urgent calls. Reduce nonessential screen time, turn off unnecessary features if they do not affect emergency communication and use charged power banks with suitable cables. Agree on reasonable check-in times where appropriate, and record whether messages were sent, received or acknowledged. A sent icon is not always proof someone read the message.\n\nIf ordinary calls fail, try appropriate available emergency channels and keep information concise. Listen to official broadcast updates using a battery radio. Radio transmission must comply with applicable licensing and emergency procedures. Do not use distress channels for nonurgent chatter or attempt unsafe travel to get a stronger signal."
+        "body": "Keep the **primary communication device** available for urgent calls. Reduce nonessential screen time, turn off unnecessary features if they do not affect emergency communication and use charged power banks with suitable cables. Agree on reasonable check-in times where appropriate, and record whether messages were sent, received or **acknowledged**. A sent icon is not always proof someone read the message.\n\nIf ordinary calls fail, try appropriate available emergency channels and keep information concise. Listen to official broadcast updates using a battery radio. Radio transmission must comply with applicable licensing and emergency procedures. Do not use distress channels for nonurgent chatter or attempt unsafe travel to get a stronger signal."
       },
       {
         "title": "Verify and close the loop",
-        "body": "For an evacuation notice, check the issuing agency, location, timestamp and whether the message is still current. An old screenshot may be accurate for a previous event but dangerous if applied now. Share confirmed information and label uncertainty. Do not publish a vulnerable person's private medical details or home address in a public group unless necessary and appropriately authorized.\n\nOnce safe, inform the agreed contact and relevant responders of the changed situation. If a rescue request is no longer needed, notify the relevant service directly where possible. A well-managed communication plan avoids sending people toward a location after the group has already moved. Review failed contacts, dead batteries and confusing messages after the incident."
+        "body": "For an evacuation notice, check the **issuing agency**, location, **timestamp** and whether the message is still current. An old screenshot may be accurate for a previous event but dangerous if applied now. Share confirmed information and label uncertainty. Do not publish a vulnerable person's private medical details or home address in a public group unless necessary and appropriately authorized.\n\nOnce safe, inform the agreed contact and relevant responders of the changed situation. If a rescue request is no longer needed, notify the relevant service directly where possible. A well-managed communication plan avoids sending people toward a location after the group has already moved. Review failed contacts, dead batteries and confusing messages after the incident."
       }
     ],
     "checklist": [
@@ -901,19 +901,19 @@ export const guides:Guide[]=[
       },
       {
         "title": "Carbon monoxide prevention",
-        "body": "Fuel-burning stoves, grills and charcoal produce dangerous gases. Never use them inside tents, enclosed rooms or other poorly ventilated spaces. Carbon monoxide cannot be reliably detected by smell. Headache, dizziness or confusion near fuel-burning equipment requires fresh air and emergency assessment."
+        "body": "Fuel-burning stoves, grills and charcoal produce dangerous gases. **Never use them inside tents**, enclosed rooms or other poorly ventilated spaces. **Carbon monoxide** cannot be reliably detected by smell. Headache, dizziness or confusion near fuel-burning equipment requires fresh air and emergency assessment."
       },
       {
         "title": "Extinguish before departure",
-        "body": "Douse campfire embers thoroughly with water, stir the remaining material and add more water until no heat remains. Check the entire fire area, not merely visible flames. Do not bury hot coals and assume they are safe. Never leave an active fire unattended or go to sleep while it is burning."
+        "body": "Douse campfire embers thoroughly with water, stir the remaining material and add more water until **no heat remains**. Check the entire fire area, not merely visible flames. **Do not bury hot coals** and assume they are safe. **Never leave an active fire unattended** or go to sleep while it is burning."
       },
       {
         "title": "If fire escapes control",
-        "body": "Move people to safety, warn others and contact local emergency services. Do not attempt to fight a spreading vegetation fire or an unsafe building fire. Follow evacuation directions and avoid smoke. For a burn or suspected inhalation injury, seek appropriate medical help."
+        "body": "**Move people to safety**, warn others and contact local emergency services. Do not attempt to fight a spreading vegetation fire or an unsafe building fire. Follow evacuation directions and avoid smoke. For a burn or suspected inhalation injury, seek appropriate medical help."
       },
       {
         "title": "Decide whether to use fire at all",
-        "body": "The safest fire is often the one you do not need. Dry clothing, an insulating layer, a suitable sleeping pad and commercially prepared food can reduce dependence on a flame. Check current fire restrictions, the weather and site rules before considering a campfire. If a safe permitted site and reliable extinguishing water are not available, choose a non-fire alternative.\n\nThink of flame as a tool with an ongoing cost: someone must supervise it, protect surrounding material, maintain safe separation and extinguish it completely. A group that is exhausted, distracted or preparing to sleep may not be able to do those tasks safely. Never light a fire merely to imitate a survival demonstration."
+        "body": "The safest fire is often the one you do not need. Dry clothing, an insulating layer, a suitable sleeping pad and commercially prepared food can reduce dependence on a flame. Check current **fire restrictions**, the weather and site rules before considering a campfire. If a safe permitted site and reliable extinguishing water are not available, choose a non-fire alternative.\n\nThink of flame as a tool with an ongoing cost: someone must supervise it, protect surrounding material, maintain safe separation and extinguish it completely. A group that is exhausted, distracted or preparing to sleep may not be able to do those tasks safely. **Never light a fire** merely to imitate a survival demonstration."
       },
       {
         "title": "Safe cooking and heat management",
@@ -921,11 +921,11 @@ export const guides:Guide[]=[
       },
       {
         "title": "An extinguishing routine",
-        "body": "For a permitted ordinary campfire, finish cooking before departure time so there is enough time to put it out. Use water to extinguish embers, stir the material and repeat until no heat remains. Check the perimeter and remaining fuel without touching hot material. Do not bury hot coals or leave because the flames have disappeared. Follow site-specific rules for disposal of cold ash.\n\nIf a fire spreads or cannot safely be controlled, move people away and notify local emergency services. Do not fight a spreading wildfire or enter smoke-filled structures. Do not attempt to extinguish an electrical or fuel fire with water; use appropriate emergency procedures and trained assistance. Keep evacuation routes unobstructed."
+        "body": "For a permitted ordinary campfire, finish cooking before departure time so there is enough time to put it out. \n\n1. Use water to extinguish embers.\n2. Stir the material and repeat until **no heat remains**.\n3. Check the perimeter and remaining fuel without touching hot material.\n\n **Do not bury hot coals** or leave because the flames have disappeared. Follow site-specific rules for disposal of cold ash.\n\nIf a fire spreads or cannot safely be controlled, move people away and notify local emergency services. Do not fight a spreading wildfire or enter smoke-filled structures. **Do not attempt to extinguish an electrical or fuel fire with water**; use appropriate emergency procedures and trained assistance. Keep evacuation routes unobstructed."
       },
       {
         "title": "Example: cold rain and a tent",
-        "body": "A group is wet after a rainy hike and wants to bring a charcoal grill into the tent. This can expose everyone to carbon monoxide and fire. Instead, change into protected dry clothing where available, insulate from the ground and seek suitable shelter. Cook only in a safe outdoor location if conditions and equipment permit. A person with serious exposure symptoms needs medical assessment, not an improvised heater.\n\nCarbon monoxide is colorless and odorless. Opening a small tent vent does not make fuel combustion inside safe. A smoke alarm alone is not a substitute for a carbon monoxide alarm in an appropriate building. If someone becomes dizzy or confused near a combustion source, get to fresh air safely and seek emergency help."
+        "body": "A group is wet after a rainy hike and wants to bring a charcoal grill into the tent. This can expose everyone to **carbon monoxide** and fire. Instead, change into protected dry clothing where available, insulate from the ground and seek suitable shelter. Cook only in a **safe outdoor location** if conditions and equipment permit. A person with serious exposure symptoms needs medical assessment, not an improvised heater.\n\nCarbon monoxide is colorless and odorless. Opening a small tent vent does not make fuel combustion inside safe. A smoke alarm alone is not a substitute for a carbon monoxide alarm in an appropriate building. If someone becomes dizzy or confused near a combustion source, get to fresh air safely and seek emergency help."
       }
     ],
     "checklist": [
@@ -955,43 +955,43 @@ export const guides:Guide[]=[
     "sections": [
       {
         "title": "Immediate protection",
-        "body": "If a nuclear or radiological emergency is announced, seek the nearest suitable substantial building when safe. Do not delay entry to collect possessions or travel a long distance. If there is an immediate blast, protect yourself from flying debris and enter safe shelter once movement is possible."
+        "body": "If a nuclear or radiological emergency is announced, seek the nearest suitable **substantial building** when safe. Do not delay entry to collect possessions or travel a long distance. If there is an immediate blast, protect yourself from flying debris and enter safe shelter once movement is possible."
       },
       {
         "title": "Select a sheltered location",
-        "body": "Prefer a basement or central interior area of a substantial building away from exterior walls and windows where feasible. Keep the group together. Do not enter a building that is structurally unsafe, burning or otherwise presents immediate danger. Follow local emergency advice."
+        "body": "Prefer a basement or **central interior area** of a **substantial building** away from exterior walls and windows where feasible. Keep the group together. Do not enter a building that is structurally unsafe, burning or otherwise presents immediate danger. Follow local emergency advice."
       },
       {
         "title": "Reduce outside contamination",
-        "body": "If you may have been exposed to fallout, remove the outer layer of clothing carefully, keep it away from other people and pets, and wash exposed skin gently when safe water is available. Avoid aggressive scrubbing. Follow official instructions for handling contaminated items and for people who need help decontaminating."
+        "body": "If you may have been exposed to fallout, remove the **outer layer** of clothing carefully, keep it away from other people and pets, and wash exposed skin gently when safe water is available. Avoid aggressive scrubbing. Follow **official instructions** for handling contaminated items and for people who need help decontaminating."
       },
       {
         "title": "Stay informed",
-        "body": "Use available radio or official channels to receive instructions. Do not leave shelter solely because an online message claims the area is clear. The appropriate duration depends on local conditions and official measurements. Evacuate if instructed or when the building poses an immediate life-threatening hazard."
+        "body": "Use available radio or official channels to receive instructions. **Do not leave shelter** solely because an online message claims the area is clear. The appropriate duration depends on local conditions and official measurements. Evacuate if instructed or when the building poses an **immediate life-threatening hazard**."
       },
       {
         "title": "Food, water and medicines",
-        "body": "Prefer sealed supplies that were protected indoors. Do not assume boiling or household filtering removes radioactive contamination. Follow public health instructions regarding water and food. Do not take potassium iodide or other medicines unless appropriate authorities or a clinician specifically advise it."
+        "body": "Prefer sealed supplies that were protected indoors. Do not assume boiling or household filtering removes **radioactive contamination**. Follow public health instructions regarding water and food. **Do not take potassium iodide** or other medicines unless appropriate authorities or a clinician specifically advise it."
       },
       {
         "title": "Medical help and recovery",
-        "body": "Seek urgent care for serious trauma, breathing problems or other life-threatening conditions and follow emergency dispatch instructions. Record possible exposure information for responders. Follow official decontamination, shelter and return guidance; this civilian overview is not a substitute for specialist radiation assessment."
+        "body": "Seek **urgent care** for serious trauma, breathing problems or other life-threatening conditions and follow emergency dispatch instructions. Record possible exposure information for responders. Follow official decontamination, shelter and return guidance; this civilian overview is not a substitute for specialist radiation assessment."
       },
       {
         "title": "Understand exposure and contamination",
-        "body": "Exposure means radiation reaches a person; contamination means radioactive material is present on or in something. Imagine sunlight reaching your skin versus dust sticking to a jacket: the analogy is imperfect, but it helps distinguish being exposed from carrying material that may be spread. Neither can be reliably assessed by smell, taste or appearance. Radiation measurement and incident-specific advice require competent authorities.\n\nSheltering reduces potential exposure and contact with material outdoors. Do not use a historical fallout sign, household detector or informal online map as proof of present safety. Follow current official instructions and use the nearest suitable building rather than spending additional time outside searching for an ideal one."
+        "body": "Exposure means radiation reaches a person; contamination means radioactive material is present on or in something. Imagine sunlight reaching your skin versus dust sticking to a jacket: the analogy is imperfect, but it helps distinguish being exposed from carrying material that may be spread. Neither can be reliably assessed by smell, taste or appearance. Radiation measurement and incident-specific advice require competent authorities.\n\nSheltering reduces potential exposure and contact with material outdoors. Do not use a historical fallout sign, household detector or informal online map as proof of present safety. Follow current **official instructions** and use the nearest suitable building rather than spending additional time outside searching for an ideal one."
       },
       {
         "title": "Practical shelter sequence",
-        "body": "Enter a suitable substantial building as soon as safe. Move away from windows and exterior walls toward the best available interior protection. Close doors and windows and follow official instructions about ventilation when appropriate and safe. Keep an emergency radio and phone available, and account for household members without sending someone back outdoors to collect possessions.\n\nIf someone may have radioactive material on clothing, carefully remove the outer layer when feasible, avoid shaking it, isolate it in a bag away from people and pets, and gently wash exposed skin with safe water. Follow official decontamination guidance. Do not scrub aggressively or use household chemicals on skin. Immediate life-threatening medical needs remain urgent."
+        "body": "1. Enter a suitable **substantial building** as soon as safe.\n2. Move **away from windows** and exterior walls toward the best available interior protection.\n3. Close doors and windows and follow **official instructions** about ventilation when appropriate and safe.\n4. Keep an emergency radio and phone available, and account for household members without sending someone back outdoors to collect possessions.\n\nIf someone may have radioactive material on clothing, carefully remove the **outer layer** when feasible, avoid shaking it, isolate it in a bag away from people and pets, and gently wash exposed skin with safe water. Follow official decontamination guidance. **Do not scrub aggressively** or use household chemicals on skin. Immediate life-threatening medical needs remain urgent."
       },
       {
         "title": "A household decision example",
-        "body": "An emergency announcement instructs residents to shelter. One family member is at a shop and wants to drive home. The safer initial action generally is to enter a suitable nearby building and contact the household from inside when possible. Reuniting immediately can increase exposure if it requires unnecessary travel through the affected area. Follow the specific instructions for the incident and location.\n\nUse protected food, safe water and prescribed medication as directed. Do not take potassium iodide without the relevant authority or medical advice; it has a limited specific purpose and does not protect against all radiation or radioactive material. Boiling water does not remove radioactive contamination. Listen for instructions about supplies and medical screening."
+        "body": "An emergency announcement instructs residents to shelter. One family member is at a shop and wants to drive home. The safer initial action generally is to enter a suitable nearby building and contact the household from inside when possible. Reuniting immediately can increase exposure if it requires unnecessary travel through the affected area. Follow the specific instructions for the incident and location.\n\nUse protected food, safe water and prescribed medication as directed. **Do not take potassium iodide** without the relevant authority or medical advice; it has a limited specific purpose and does not protect against all radiation or radioactive material. Boiling water does not remove **radioactive contamination**. Listen for instructions about supplies and medical screening."
       },
       {
         "title": "Common mistakes and recovery",
-        "body": "Do not interpret a quiet street, absence of visible smoke or a neighbour's decision to leave as proof that the emergency is over. Avoid unnecessary outdoor trips, unverified evacuation routes and sharing rumors. A serious structural, fire or medical danger may require leaving or seeking urgent care; contact responders and follow their instructions rather than staying in an immediately dangerous place.\n\nAuthorities may issue different instructions to different areas based on measurements. Record the location, time and relevant exposure circumstances if requested, and follow authorized screening, food and water advice. Do not attempt to conduct independent cleanup of suspected radioactive material. This is a civilian protection guide, not a radiation measurement or remediation manual."
+        "body": "Do not interpret a quiet street, absence of visible smoke or a neighbour's decision to leave as proof that the emergency is over. Avoid unnecessary outdoor trips, unverified evacuation routes and sharing rumors. A serious structural, fire or medical danger may require leaving or seeking **urgent care**; contact responders and follow their instructions rather than staying in an immediately dangerous place.\n\nAuthorities may issue different instructions to different areas based on measurements. Record the location, time and relevant exposure circumstances if requested, and follow authorized screening, food and water advice. Do not attempt to conduct independent cleanup of suspected radioactive material. This is a civilian protection guide, not a radiation measurement or remediation manual."
       }
     ],
     "checklist": [
@@ -1021,11 +1021,11 @@ export const guides:Guide[]=[
       },
       {
         "title": "If you notice a suspicious object",
-        "body": "Do not touch, move, kick, collect, open or interfere with the object. Do not approach for a closer photograph. Keep other people away without approaching the hazard. If you suspect an area is contaminated, avoid further movement into unknown ground and seek instructions from trained authorities."
+        "body": "**Do not touch, move, kick, collect, open or interfere** with the object. Do not approach for a closer photograph. Keep other people away without approaching the hazard. If you suspect an area is contaminated, avoid further movement into unknown ground and seek instructions from **trained authorities**."
       },
       {
         "title": "Report from safety",
-        "body": "When in a safe location, contact police, local emergency authorities or recognised humanitarian clearance teams. Describe the general location and nearby landmarks from memory. Do not return to the hazard to obtain additional details or place a marker beside it."
+        "body": "When in a safe location, contact police, local emergency authorities or recognised humanitarian clearance teams. Describe the general location and nearby landmarks from memory. **Do not return** to the hazard to obtain additional details or place a marker beside it."
       },
       {
         "title": "Children and community safety",
@@ -1033,7 +1033,7 @@ export const guides:Guide[]=[
       },
       {
         "title": "Injury or suspected contamination",
-        "body": "Do not rush into a suspected contaminated area to retrieve an injured person; additional casualties can result. Contact emergency and qualified clearance personnel and follow their instructions. This article provides risk awareness only, not identification, handling, clearance or disposal procedures."
+        "body": "**Do not rush into** a suspected contaminated area to retrieve an injured person; additional casualties can result. Contact emergency and qualified clearance personnel and follow their instructions. This article provides risk awareness only, not identification, handling, clearance or disposal procedures."
       },
       {
         "title": "Why appearances are misleading",
@@ -1041,15 +1041,15 @@ export const guides:Guide[]=[
       },
       {
         "title": "A safe civilian reporting sequence",
-        "body": "If you notice something suspicious, do not approach or touch it. Warn people nearby from a safe position and avoid moving further into an area of suspected contamination. From safety, contact the appropriate authorities or recognized clearance organization. Describe the general location and familiar landmarks you already know, without going back for measurements or photographs.\n\nFollow instructions from trained authorities about any movement or restriction. Keep the public from entering the suspected area without approaching the object yourself. Do not attempt to move it away from a road, place a marker beside it, dismantle it or otherwise interfere. Clearance is a specialist responsibility."
+        "body": "1. If you notice something suspicious, **do not approach or touch it**.\n2. Warn people nearby from a **safe position** and avoid moving further into an area of **suspected contamination**.\n3. **From safety**, contact the appropriate authorities or **recognized clearance organization**.\n4. Describe the general location and familiar landmarks you already know, without going back for measurements or photographs.\n\nFollow instructions from **trained authorities** about any movement or restriction. Keep the public from entering the suspected area without approaching the object yourself. Do not attempt to move it away from a road, place a marker beside it, dismantle it or otherwise interfere. **Clearance is a specialist responsibility**."
       },
       {
         "title": "Example: children find an unfamiliar object",
-        "body": "A child tells an adult there is an unusual object near an area with a history of conflict. The adult should instruct the child to stay away, alert other people without approaching the location, and contact appropriate local authorities from safety. Do not ask the child to retrieve it, demonstrate what it does or lead someone back into a suspected area to confirm the report.\n\nIf someone has been injured in suspected contaminated ground, do not rush into the area. Request emergency and trained clearance assistance and follow their directions. A well-intentioned rescue attempt can expose additional people. Share clear information with responders and protect the dignity and privacy of those affected."
+        "body": "A child tells an adult there is an unusual object near an area with a history of conflict. The adult should instruct the child to stay away, alert other people without approaching the location, and contact appropriate local authorities **from safety**. Do not ask the child to retrieve it, demonstrate what it does or lead someone back into a suspected area to confirm the report.\n\nIf someone has been injured in suspected contaminated ground, **do not rush into** the area. Request emergency and trained clearance assistance and follow their directions. A well-intentioned rescue attempt can expose additional people. Share clear information with responders and protect the dignity and privacy of those affected."
       },
       {
         "title": "Community preparedness and follow-up",
-        "body": "Teach a simple consistent message: avoid suspicious objects, respect restrictions and tell a trusted adult or authorities from safety. Use official risk education materials appropriate for the community and age group. Do not use real suspicious objects as teaching props. Discuss which authorities to contact and make that information accessible offline.\n\nAfter reporting, do not return to check whether the object has been removed. Wait for competent authorities to communicate that restrictions have changed. If a warning sign has been damaged, report it from safety instead of replacing it yourself. The objective is prevention and safe reporting, never civilian investigation or handling."
+        "body": "Teach a simple consistent message: avoid suspicious objects, respect restrictions and tell a trusted adult or authorities **from safety**. Use official risk education materials appropriate for the community and age group. Do not use real suspicious objects as teaching props. Discuss which authorities to contact and make that information accessible offline.\n\nAfter reporting, **do not return** to check whether the object has been removed. Wait for competent authorities to communicate that restrictions have changed. If a warning sign has been damaged, report it from safety instead of replacing it yourself. The objective is prevention and safe reporting, never civilian investigation or handling."
       }
     ],
     "checklist": [
@@ -1075,7 +1075,7 @@ export const guides:Guide[]=[
     "sections": [
       {
         "title": "Purpose of the exercise",
-        "body": "This is a fictional scenario inspired by a historical CDC preparedness campaign; it does not describe a real zombie disease. The useful lesson is how to organise a household under disrupted services, uncertainty and delayed resupply."
+        "body": "This is a **fictional scenario** inspired by a historical CDC preparedness campaign; it **does not describe a real zombie disease**. The useful lesson is how to organise a household under disrupted services, uncertainty and delayed resupply."
       },
       {
         "title": "Set the exercise conditions",
@@ -1099,15 +1099,15 @@ export const guides:Guide[]=[
       },
       {
         "title": "Run a tabletop exercise",
-        "body": "Step 1: list the people, essential medicines, available water, transport and communication equipment. Step 2: identify two plausible safe destinations and what official instructions would be needed. Step 3: give the group a complication, such as a dead battery or closed store. Step 4: agree on safe alternatives and responsibilities. Step 5: record what was missing and assign a corrective action.\n\nFor example, the primary phone is assumed to be unavailable. Ask the group to find the written contact sheet, identify the backup communication device and formulate a concise status message. Do not actually disable access to emergency communication. Check the answer against the household plan and revise the document if instructions were unclear."
+        "body": "1. List the people, essential medicines, available water, transport and communication equipment.\n2. Identify two plausible safe destinations and what official instructions would be needed.\n3. Give the group a complication, such as a dead battery or closed store.\n4. Agree on **safe alternatives** and responsibilities.\n5. Record what was missing and assign a **corrective action**.\n\nFor example, the primary phone is assumed to be unavailable. Ask the group to find the written contact sheet, identify the backup communication device and formulate a concise status message. **Do not actually disable** access to emergency communication. Check the answer against the **household plan** and revise the document if instructions were unclear."
       },
       {
         "title": "Measure readiness and review",
-        "body": "Use a few observable questions: Can each person find the go-bag? Are the water and food reserves usable? Do people know the confirmed meeting place? Is the plan appropriate for children, older adults, disabled relatives and pets? Are essential medicines and medical device backup arrangements documented? The goal is to identify gaps, not give a household a competitive survival score.\n\nRecord the issue, the person responsible and a realistic corrective action. For instance, if the only flashlight requires unavailable batteries, replace the batteries and test the light. If a planned destination is not accessible to a wheelchair user, confirm a better arrangement with relevant authorities. Repeat safe practice after making changes."
+        "body": "Use a few observable questions: Can each person find the go-bag? Are the water and food reserves usable? Do people know the confirmed meeting place? Is the plan appropriate for children, older adults, disabled relatives and pets? Are essential medicines and medical device backup arrangements documented? The goal is to identify gaps, not give a household a competitive survival score.\n\nRecord the issue, the person responsible and a realistic **corrective action**. For instance, if the only flashlight requires unavailable batteries, replace the batteries and test the light. If a planned destination is not accessible to a wheelchair user, confirm a better arrangement with relevant authorities. Repeat safe practice after making changes."
       },
       {
         "title": "Transfer the exercise to real hazards",
-        "body": "Compare the fictional complications to actual local risks: typhoons may interrupt communications and road access, earthquakes may damage structures, and blackouts may affect refrigeration and medical equipment. In a real emergency, the relevant official hazard guidance overrides the imaginary scenario. Do not describe the fictional premise as an actual disease or public warning.\n\nKeep the final household plan short enough to use under pressure, with detailed backup information available separately. Review it after actual emergencies and whenever household circumstances change. The success of the exercise is a safer, more practical routine in real life, not accumulating specialized equipment or inventing dangerous challenges."
+        "body": "Compare the fictional complications to **actual local risks**: typhoons may interrupt communications and road access, earthquakes may damage structures, and blackouts may affect refrigeration and medical equipment. In a real emergency, the relevant **official hazard guidance** overrides the **imaginary scenario**. Do not describe the fictional premise as an actual disease or public warning.\n\nKeep the final **household plan** short enough to use under pressure, with detailed backup information available separately. Review it after actual emergencies and whenever household circumstances change. The success of the exercise is a safer, more practical routine in real life, not accumulating specialized equipment or inventing dangerous challenges."
       }
     ],
     "checklist": [
