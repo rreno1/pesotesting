@@ -10,13 +10,14 @@ import {Home} from '../features/home/Home';
 const OfflineMap=lazy(()=>import('../features/offline-map/OfflineMap').then(m=>({default:m.OfflineMap})));
 const SurvivalGuides=lazy(()=>import('../features/guides/SurvivalGuides').then(m=>({default:m.SurvivalGuides})));
 const Agriculture=lazy(()=>import('../features/agriculture/Agriculture').then(m=>({default:m.Agriculture})));
-const LibraryModule=lazy(()=>import('../features/library/LibraryModule').then(m=>({default:m.LibraryModule})));
+const FirstAid=lazy(()=>import('../features/first-aid/FirstAid').then(m=>({default:m.FirstAid})));
+const EngineeringRepairs=lazy(()=>import('../features/engineering/EngineeringRepairs').then(m=>({default:m.EngineeringRepairs})));
 const Encyclopedia=lazy(()=>import('../features/encyclopedia/Encyclopedia').then(m=>({default:m.Encyclopedia})));
 const Documents=lazy(()=>import('../features/documents/Documents').then(m=>({default:m.Documents})));
 const Utilities=lazy(()=>import('../features/utilities/Utilities').then(m=>({default:m.Utilities})));
 const SettingsModule=lazy(()=>import('../features/settings/SettingsModule').then(m=>({default:m.SettingsModule})));
 export function App(){
-const {page,guideId,encyclopediaId,agricultureId,go:navigate}=useNavigation();
+const {page,guideId,encyclopediaId,agricultureId,aidId,repairId,go:navigate}=useNavigation();
 const [open,setOpen]=useState(false);
 const drawer=useRef<HTMLDialogElement>(null);
 const menu=useRef<HTMLButtonElement>(null);
@@ -42,6 +43,6 @@ const navigation=<><nav aria-label="Main navigation">{modules.map(({name,icon:Ic
  <header><button ref={menu} className="icon app-menu" aria-label="Open navigation" aria-haspopup="dialog" aria-controls="app-drawer" aria-expanded={open} onClick={()=>{drawer.current?.showModal();setOpen(true)}}><Menu/></button><div className="brand"><img src="/brand-horizontal.png" width={600} height={114} alt="RR: CyberScout Field Deck"/></div><div className="status"><span className="dot"/> WEB PROTOTYPE</div></header><OfflineStatus/>
 
 <ErrorBoundary key={page} onBack={()=>go('AI Chats')}><Suspense fallback={<main className="module-loading"><Spinner label="Loading module"/></main>}>
-{page==='AI Chats'?<Home/>:page==='Maps'?<OfflineMap/>:page==='Survival Guides'?<SurvivalGuides id={guideId}/>:page==='Encyclopedia'?<Encyclopedia id={encyclopediaId}/>:page==='Agriculture'?<Agriculture id={agricultureId}/>:page==='Personal Documents'?<Documents/>:page==='Utilities'?<Utilities/>:page==='Settings'?<SettingsModule/>:<LibraryModule key={page} name={page}/>}
+{page==='AI Chats'?<Home/>:page==='Maps'?<OfflineMap/>:page==='Survival Guides'?<SurvivalGuides id={guideId}/>:page==='Encyclopedia'?<Encyclopedia id={encyclopediaId}/>:page==='Agriculture'?<Agriculture id={agricultureId}/>:page==='Personal Documents'?<Documents/>:page==='Utilities'?<Utilities/>:page==='Settings'?<SettingsModule/>:page==='First Aid'?<FirstAid id={aidId}/>:<EngineeringRepairs id={repairId}/>}
 </Suspense></ErrorBoundary></div></div>;
 }

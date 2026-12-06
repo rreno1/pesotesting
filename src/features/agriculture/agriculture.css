@@ -1,1 +1,6 @@
 .agriculture-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px;padding-bottom:24px}.agriculture-card{display:flex;flex-direction:column;min-width:0;gap:10px;padding:18px;border:1px solid #303030;background:#101010;border-radius:12px;color:#fff;text-decoration:none}.agriculture-card:hover,.agriculture-card:focus-visible{border-color:#71f59c}.agriculture-card h2{font-size:18px;line-height:1.35;margin:0;font-weight:650}.agriculture-card p{font-size:14px;line-height:1.55;color:#b8b8b8;margin:0}.agriculture-category{display:flex;align-items:center;gap:7px;font-size:12px;color:#71f59c}.agriculture-card-end{display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:12px;margin-top:auto;padding-top:10px;color:#d0d0d0}.agriculture .guide-section{scroll-margin-top:16px}.agriculture .guide-section p{overflow-wrap:anywhere}
+.agriculture-cover{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:8px}
+.agriculture-photo{margin:16px 0;max-width:720px}
+.agriculture-photo img{display:block;width:100%;height:auto;border-radius:10px}
+.agriculture-photo figcaption{padding-block:8px;color:#b8b8b8;font-size:.86rem;line-height:1.45}
+.agriculture-photo figcaption span{display:block}
