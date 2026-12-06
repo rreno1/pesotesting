@@ -15,3 +15,7 @@ All 17 articles now contain practical decision examples, analogies, preparation 
 ## Practical field-guide refinement
 
 Added 37 sections to all 17 articles with equipment requirements, concrete procedures, success checks, decision thresholds, alternatives, field examples and recovery actions. Total prose is approximately 18111 words in 206 sections. A short immediate-actions card precedes the table of contents. Adult CPR and thermal burn content links to Red Cross guidance; Philippine tsunami and storm guidance links to PHIVOLCS/PAGASA, and water, food, heat, hygiene and radiation references link to public-health sources. No claim of independent expert validation is made. Civilian ordnance content remains strictly avoidance/reporting, not handling. Existing typography, photography, offline caching and v0.4.0 retained.
+
+## Visual accuracy audit
+
+All 17 guide covers and their inline photographs are required to package successfully. The survival guide regression decodes each figure in airplane mode. Captions distinguish documentary images from safety examples. Updates include a real power station in place of a fixed battery bank, a real handwashing station in place of a drawing, a campfire ring in place of distant smoke, a heat-exposure photograph, and a correctly captioned tsunami evacuation sign. Article photo placements now follow section titles so restructuring articles does not silently attach images to unrelated topics.

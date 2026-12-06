@@ -2,10 +2,10 @@
   {
     "id": "water",
     "file": "Boiling kettle over campfire in forest.jpg",
-    "credit": "Wikimedia Commons contributor",
+    "credit": "Domalchuk",
     "license": "CC0 1.0",
     "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
-    "caption": "A kettle over an outdoor campfire. Heat treatment is only appropriate for microbial contamination."
+    "caption": "An outdoor kettle over a campfire."
   },
   {
     "id": "preparedness",
@@ -18,7 +18,7 @@
   {
     "id": "typhoon",
     "file": "Typhoon Haiyan viewed from International Space Station.jpg",
-    "credit": "NASA",
+    "credit": "NASA / Karen Nyberg",
     "license": "Public domain (US)",
     "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
     "caption": "Typhoon Haiyan (Yolanda) viewed from the International Space Station, November 2013."
@@ -34,7 +34,7 @@
   {
     "id": "wilderness",
     "file": "Forest Hiking Trail.jpg",
-    "credit": "66LordVader66",
+    "credit": "Thomas Metaxas (66LordVader66)",
     "license": "CC BY-SA 4.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
     "caption": "A trail through a forest. Stay on known routes when conditions allow."
@@ -42,7 +42,7 @@
   {
     "id": "shelter",
     "file": "Camping tent on tarp.jpg",
-    "credit": "Edenaviv5",
+    "credit": "Eden Aviv (Edenaviv5)",
     "license": "CC0 1.0",
     "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
     "caption": "A camping tent on a groundsheet; suitable equipment and site selection both matter."
@@ -69,15 +69,15 @@
     "credit": "ABORISADEADETONA",
     "license": "CC0 1.0",
     "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
-    "caption": "An example of first aid supplies. A kit does not replace training."
+    "caption": "An emergency responder carrying a red first-aid backpack."
   },
   {
     "id": "heat",
-    "file": "Blue Water Bottle.jpg",
-    "credit": "Byoung82",
-    "license": "CC0 1.0",
-    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
-    "caption": "A reusable water bottle; plan safe water access during heat exposure."
+    "file": "Heatwave – Don’t get beat by the heat! (7321403).jpg",
+    "credit": "U.S. Army Garrison Wiesbaden / Roland Schedel",
+    "license": "Public domain (US)",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "caption": "A person drinks water in bright sunlight, illustrating hydration during outdoor heat exposure."
   },
   {
     "id": "flood",
@@ -85,7 +85,7 @@
     "credit": "Marconarajos",
     "license": "Public domain",
     "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
-    "caption": "Flooded villages in the Philippines, August 2009."
+    "caption": "Residents wading through floodwater in the Philippines in August 2009. Documentary image, not an evacuation example."
   },
   {
     "id": "hygiene",
@@ -99,17 +99,17 @@
     "id": "communication",
     "file": "Eton FR300 emergency crank radio.jpg",
     "credit": "Morn",
-    "license": "verify",
-    "licenseUrl": "",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
     "caption": "A hand-crank emergency radio."
   },
   {
     "id": "fire",
-    "file": "Campfire in forest.jpg",
-    "credit": "Crusier",
-    "license": "CC BY-SA 3.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
-    "caption": "Smoke from a campfire in a forest; fire restrictions and site safety matter."
+    "file": "Campfire with metal ring.jpg",
+    "credit": "SweetCanadianMullet",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "caption": "A campfire burning inside a metal fire ring."
   },
   {
     "id": "radiological",
@@ -130,7 +130,7 @@
   {
     "id": "scenario",
     "file": "FEMA - 40042 - Student smiles with her student \"starter\" emergency kit.jpg",
-    "credit": "FEMA Photo Library",
+    "credit": "FEMA / Michelle Collins",
     "license": "Public domain (US)",
     "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
     "caption": "An emergency preparedness kit used in education."
@@ -154,18 +154,18 @@
   {
     "id": "trail",
     "file": "Two hikers ascending a stone-stepped forest path.jpg",
-    "credit": "Wikimedia Commons contributor",
+    "credit": "Krishna k. sahh",
     "license": "CC0 1.0",
     "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
     "caption": "Hikers using a defined forest trail."
   },
   {
     "id": "battery",
-    "file": "EmergencyBattery.jpg",
-    "credit": "Skylisan",
-    "license": "CC0 1.0",
-    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
-    "caption": "A portable emergency battery."
+    "file": "Jackery Explorer 100 Plus.jpg",
+    "credit": "TaurusEmerald",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "caption": "A compact rechargeable power station with USB charging ports."
   },
   {
     "id": "aid-supplies",
@@ -173,15 +173,15 @@
     "credit": "ABORISADEADETONA",
     "license": "CC0 1.0",
     "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
-    "caption": "First-aid kit contents."
+    "caption": "An open red first-aid bag with packaged supplies."
   },
   {
     "id": "wash-station",
-    "file": "Handwashingstation.jpg",
-    "credit": "CDC",
-    "license": "Public domain (US)",
-    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
-    "caption": "A handwashing station."
+    "file": "Hand wash station.jpg",
+    "credit": "Jaireeodell",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "caption": "Visitors at a public handwashing station at the Indiana State Fair."
   },
   {
     "id": "haiyan",
@@ -189,6 +189,14 @@
     "credit": "NASA",
     "license": "Public domain (US)",
     "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
-    "caption": "Satellite imagery of Haiyan at Philippine landfall in 2013."
+    "caption": "A false-color satellite view of Typhoon Haiyan at Philippine landfall in 2013."
+  },
+  {
+    "id": "tsunami",
+    "file": "Tsunami evacuation route sign on the road, Kamakura, 2016.jpg",
+    "credit": "DimiTalen",
+    "license": "CC0 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "caption": "A tsunami evacuation route sign toward Hase-dera in Kamakura, Japan. Follow local signs and instructions in your area."
   }
 ]
