@@ -1,0 +1,10 @@
+export type RoutePoint=[number,number];
+export type WalkingData={schema:1;profile:'walk';bounds:[number,number,number,number];name:string;source:string;sourceDate:string;sourceSha256:string;nodes:[number,number,number][];edges:[number,number,number,string,string,number][]};
+export type RouteEdge={u:number;v:number;way:number;name:string;kind:string;meters:number};
+type Endpoint={id:number;at:RoutePoint;distance:number};
+export type WalkingGraph={bounds:WalkingData['bounds'];vertices:Map<number,RoutePoint>;adj:Map<number,RouteEdge[]>};
+export type WalkingResult={status:'ok';points:RoutePoint[];edges:RouteEdge[];sections:{label:string;meters:number}[];meters:number;start:Endpoint;end:Endpoint}|{status:'outside'|'no-access-point'|'same-point'|'no-route'};
+export function inBounds(point:RoutePoint,bounds:WalkingData['bounds']):boolean;
+export function earthDistance(a:RoutePoint,b:RoutePoint):number;
+export function compileWalkingGraph(data:WalkingData):WalkingGraph;
+export function walkingRoute(graph:WalkingGraph,origin:RoutePoint,destination:RoutePoint):WalkingResult;

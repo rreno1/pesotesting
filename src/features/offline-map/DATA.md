@@ -73,3 +73,34 @@ Three bounded windows augment, but do not replace, the previously reviewed town-
 Regenerate with `scripts/package-ph-regional-roads.py` against the [Geofabrik Philippines extract](https://download.geofabrik.de/asia/philippines/) pinned to 2026-12-05 21:22 UTC and SHA-256 `d92c14781dc6ed76326e9b7e895aac8051a9345ce38b89cb5a1681bb289d161d`. © OpenStreetMap contributors, ODbL 1.0. Geometry is WGS84, clipped to the bounds and rounded to six decimal places, not interpreted as a routing graph. Explicit private/no-access ways are omitted; absence of those tags does not establish access. Road classes, original way IDs and selected grade/access tags remain in the data for inspection.
 
 The three windows total about 299 km² of map bounds (not an area of independently verified road coverage), containing 1,304 mapped line parts: 162 main roads, 809 other road parts, and 333 track/footway/path/cycleway/steps parts. For independent checking against the [DPWH National Road Network](https://services1.arcgis.com/IwZZTMxZCmAmFYvF/ArcGIS/rest/services/Road_Classification/FeatureServer/1), 1,572 points sampled about every 40 m across 62.6 km of national roads were compared to the nearest mapped major OSM line. Bontoc/Janiuay/Talakag medians were 1.9/2.0/1.8 m and respective 95th percentiles 13.4/5.6/7.2 m. Maximum differences were 59.0/7.0/58.8 m. This checks nearest-line agreement, not same-road identity, access, routing, or the accuracy of individual local roads and footpaths. Unresolved differences were retained as limitations, never filled with invented connectors. Regenerate the check with `scripts/audit-ph-regional-roads.py` and a dated WGS84 DPWH GeoJSON export for each window.
+
+### Janiuay pedestrian routing preview
+
+This first graph is a bounded, OSM-based **walking** profile, not vehicle or
+marine navigation. Read `data/janiuay-walk-manifest.json` for the exact OSM extract date,
+SHA, WGS84 bounds and asset digests. `scripts/package-ph-pedestrian-graph.py`
+produces a deterministic gzip; `Walking data (ODbL)` exports the graph and
+source receipt from the app. Only matching OSM node IDs connect road edges.
+The recipe omits private/no/conditional/permissive or uncertain modes of access,
+unhandled explicit foot turn restrictions, fords, non-pedestrian trunk roads,
+and certain barriers; existing general vehicle one-way flags are not a walking
+restriction on ordinary shared streets. It does not infer links to remote
+places, from viewpoint proximity, between layers at an overpass, or across
+regional pack boundaries. Routes are shortest permitted distances in the
+provided graph, not guaranteed fastest, safest, accessible, or walkable
+in today's conditions. No GPS, traffic, route alternatives, verified crossings
+or spoken turn-by-turn guidance. The source is not an access or road-safety
+survey. Don't use for marine navigation or as emergency dispatch guidance.
+
+Release checks for this preview: 502 vertices and 976 directed edges across 99
+source ways in a roughly 4.6 km² window; the graph is fragmented and the window
+is not a coverage claim. All graph edges matched consecutive source OSM node
+IDs and coordinates; test routes at 328.8 m, 363.0 m and 910.5 m matched an
+independent shortest-path calculation on that same graph. Philippine public
+records confirm Lutero Street and central public facilities; see the
+[municipality's public market order](https://janiuay.gov.ph/wp-content/uploads/2020/11/eo30-2020-min.pdf)
+and [LANDBANK directory](https://www.landbank.com/storage/uploads/files/library/lbp-freedom-of-information-manual-2026/lbp-freedom-of-information-manual-2026-2026-01-22-8b002219.pdf#page=69).
+The existing DPWH comparisons are only for national roads, **not** a positional
+or walking-access validation of these local route segments. All directions on
+this preview remain advisory community map data, with no verified path
+continuity beyond the included graph.

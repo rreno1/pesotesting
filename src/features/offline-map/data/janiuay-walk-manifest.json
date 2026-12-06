@@ -1,0 +1,17 @@
+{
+  "name": "Central Janiuay, Iloilo",
+  "bounds": [
+    122.492,
+    10.94,
+    122.512,
+    10.959
+  ],
+  "source": "https://api.openstreetmap.org/api/0.6/map?bbox=122.490,10.939,122.514,10.960",
+  "sourceDate": "2026-12-06T20:24Z",
+  "sourceSha256": "d9e27810630f68dc4fb58cf4bc7875a58db82e1010e9800041c78437521bf46b",
+  "bytes": 13007,
+  "decodedBytes": 73525,
+  "sha256": "69157a61a0e3fbb501443d828c2c9afa6afc6e5ec6f4c1354b157ebb9409df62",
+  "nodes": 502,
+  "edges": 976
+}
