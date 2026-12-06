@@ -21,7 +21,8 @@ import './offline-map.css';
 
 type Point=[number,number];
 type View={x:number;y:number;w:number;h:number};
-type City=[string,string,number,number,number,number];
+type City=[string,string,number,number,number,number,string,string];
+const localitySource={source:"Overture Maps Foundation Divisions 2026-11-18.0",license:"ODbL 1.0",licenseUrl:"https://opendatacommons.org/licenses/odbl/1-0/",attribution:"© OpenStreetMap contributors, Overture Maps Foundation; see upstream attribution for geoBoundaries, Esri Community Maps, and LINZ",columns:["name","sourceRegionCode","lon","lat","rank","population","localName","sourceAdminLabel"]};
 type Land=[number,number,number,number,string];
 type Road=[number,string,number,number[]];
 type Pilot=typeof hilongos;
@@ -43,7 +44,7 @@ const CoastPolygon=memo(function CoastPolygon({row}:{row:Land}){return <path d={
 const StaticLine=memo(function StaticLine({d,className}:{d:string;className:string}){return <path d={d} className={className} vectorEffect="non-scaling-stroke"/>});
 const MaritimeLayer=memo(function MaritimeLayer(){return <g data-layer="maritime-boundaries" aria-label="Maritime reference boundaries"><title>Available maritime reference layers; coverage is incomplete</title>{maritimeLines.map(line=><path key={line.id} d={line.path} className={'offline-map-maritime maritime-'+line.kind} vectorEffect="non-scaling-stroke"><title>{line.name+' · '+line.source}</title></path>)}</g>});
 const countryNames=new Intl.DisplayNames(['en'],{type:'region'});
-const placeCountry=(code:string)=>countryNames.of(code)||code;
+const placeCountry=(code:string)=>/^X[A-Z]$/.test(code)?undefined:countryNames.of(code);
 const path=(coords:number[])=>coords.reduce((d,v,i)=>i%2?d+' '+(-v):d+(i===0?'M':'L')+v,'');
 
 function extent(p:Pilot):View{
@@ -125,7 +126,7 @@ export function OfflineMap(){
  useEffect(()=>{
   let active=true;
   const timer=window.setTimeout(()=>{
-   Promise.all([0,1,2,3].map(i=>unpack<{places:City[]}>('geonames-'+i)))
+   Promise.all([0,1,2,3].map(i=>unpack<{places:City[]}>('overture-'+i)))
     .then(parts=>{if(active)setCityList(parts.flatMap(p=>p.places).sort((a,b)=>a[4]-b[4]||b[5]-a[5]));})
     .catch(()=>{}).finally(()=>{if(active)setCityLoading(false)});
    void unpack<LandData>('osm-medium').then(d=>{if(active)setMedium(d)}).catch(()=>{});
@@ -145,8 +146,15 @@ export function OfflineMap(){
  const results=useMemo(()=>term.length>=2?roadCatalog.flatMap(([key,p,r])=>r.named.filter(row=>keyName(row.name).includes(term)).map(row=>({key,p,row}))).slice(0,6):[],[term,roadCatalog]);
  const barangayResults=useMemo(()=>term.length>=2?barangays.anchors.filter(b=>keyName(b.name).includes(term)||b.code===term).sort((a,b)=>Number(keyName(b.name)===term)-Number(keyName(a.name)===term)||Number(keyName(b.name).startsWith(term))-Number(keyName(a.name).startsWith(term))||a.name.localeCompare(b.name,'en-PH')).slice(0,8):[],[term]);
  const areaResults=searchOpen&&term?areas.filter(([key,p])=>keyName(key+' '+p.area).includes(term)):[];
- const cityResults=useMemo(()=>term.length>=2?cityList.filter(([name])=>keyName(name).includes(term))
-  .sort((a,b)=>Number(keyName(b[0])===term)-Number(keyName(a[0])===term)||Number(keyName(b[0]).startsWith(term))-Number(keyName(a[0]).startsWith(term))||Number(b[1]==='PH')-Number(a[1]==='PH')||a[4]-b[4]||b[5]-a[5]).slice(0,6):[],[term,cityList]);
+ const localityKey=(name:string)=>keyName(name.normalize('NFKD').replace(/\p{M}+/gu,''));
+ const localities=useMemo(()=>cityList.map(c=>({c,names:[localityKey(c[0]),localityKey(c[6])].filter(Boolean)})),[cityList]);
+ const cityResults=useMemo(()=>{
+  const q=localityKey(term);
+  if(q.length<2)return [];
+  const score=(a:{names:string[]})=>a.names.includes(q)?2:a.names.some(n=>n.startsWith(q))?1:0;
+  return localities.filter(a=>a.names.some(n=>n.includes(q)))
+    .sort((a,b)=>score(b)-score(a)||Number(b.c[1]==='PH')-Number(a.c[1]==='PH')||a.c[4]-b.c[4]||b.c[5]-a.c[5]).slice(0,6).map(a=>a.c);
+ },[term,localities]);
  const mediumIndex=useMemo(()=>medium?new SpatialIndex(medium.land,landBounds,5):undefined,[medium]);
  const cityIndex=useMemo(()=>new SpatialIndex(cityList,cityBounds,5),[cityList]);
  const bounds:Bounds=[view.x,view.y,view.x+view.w,view.y+view.h];
@@ -223,7 +231,7 @@ export function OfflineMap(){
  }
  function chooseCity(c:City){
   const [name,country,x,lat]=c;
-  finish(country==='PH'?'philippines':'world',{at:[x,-lat],name,detail:'City-level location',address:name+', '+placeCountry(country)}, .32);
+  finish(country==='PH'?'philippines':'world',{at:[x,-lat],name,detail:'Locality reference point'}, .32);
  }
  const coordinate=parseCoordinate(query);
  const matches=[
@@ -232,7 +240,7 @@ export function OfflineMap(){
   ...areaResults.map(([k,p])=>({id:k,title:p.area,detail:'Offline street area',pick:()=>choose(k)})),
   ...barangayResults.map(b=>({id:'psgc:'+b.code,title:b.name,detail:'Barangay · Hilongos, Leyte',pick:()=>finish('hilongos',{at:[b.lon,-b.lat],name:b.name,detail:'Indicative barangay label anchor',address:b.name+', Hilongos, Leyte, Eastern Visayas, Philippines'},.065)})),
   ...results.map(({key,p,row})=>({id:key+':'+row.index,title:row.name,detail:p.area+' · Street',pick:()=>finish(key,{at:row.at,name:row.name,detail:'Mapped street',address:row.name+', '+p.area+', Philippines'},.019,row.index)})),
-  ...cityResults.map((c,i)=>({id:'city:'+i,title:c[0],detail:placeCountry(c[1]),pick:()=>chooseCity(c)}))
+  ...cityResults.map((c,i)=>({id:'city:'+i,title:c[0],detail:['Locality',c[7],placeCountry(c[1])].filter(Boolean).join(' · '),pick:()=>chooseCity(c)}))
  ];
  const coord=useCallback((x:number,y:number):Point|undefined=>{
   const el=svg.current;const m=el?.getScreenCTM();if(!el||!m)return undefined;
@@ -291,9 +299,10 @@ export function OfflineMap(){
   const d=dirs[e.key];if(d){e.preventDefault();{const v=viewRef.current;commitView(limit({...v,x:v.x+v.w*d[0]*.12,y:v.y+v.h*d[1]*.12}))}}
  }
  function download(){
-  const data=pilot??(view.w>48||!medium?world:medium);
+  const localities=target.detail==='Locality reference point'&&cityList.length>0;
+  const data=localities?{...localitySource,places:cityList}:pilot??(view.w>48||!medium?world:medium);
   const url=URL.createObjectURL(new Blob([JSON.stringify(data)],{type:'application/json'}));
-  const a=document.createElement('a');a.href=url;a.download=(pilot?pilotKey+'-streets':'osm-land')+'-odbl.json';a.click();window.setTimeout(()=>URL.revokeObjectURL(url),500);
+  const a=document.createElement('a');a.href=url;a.download=(localities?'overture-localities':pilot?pilotKey+'-streets':'osm-land')+'-odbl.json';a.click();window.setTimeout(()=>URL.revokeObjectURL(url),500);
  }
  const radius=pixel*12;
  const coverage=streetScale?(fullRoads?'Imported roads · partial coverage':pilot?'Local street extract · partial coverage':'Detailed road coverage unavailable'):isPhilippines([cx,cy])?'Philippine overview · limited detail':'World overview · limited detail';
@@ -345,7 +354,7 @@ export function OfflineMap(){
      <div><div className="offline-map-target-title"><Crosshair size={15} aria-hidden="true"/><strong>{target.name}</strong></div><dl><div><dt>Coordinates · WGS84</dt><dd>{coordinates}<small>{precision}</small></dd></div><div><dt>Address</dt><dd>{address??"Not available offline"}{address&&<small>{resolved?.address?"Administrative area only":target.detail==="Indicative barangay label anchor"?"Named administrative reference only":"Partial location only"}</small>}</dd></div><div><dt>Elevation</dt><dd>{elevation!==undefined?`${Math.round(elevation)} m`:"Not available offline"}{elevation!==undefined&&<small>Copernicus DEM · EGM2008 surface height</small>}</dd></div></dl><small className="offline-map-coverage">{coverage}</small></div>
     </aside>
     <div className="offline-map-credit">
-     <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap</a><a href="https://www.geonames.org/about.html">GeoNames</a>
+     <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap</a><a href="https://docs.overturemaps.org/attribution/#divisions" title="Locality reference points, not political, surveyed or address data">Overture Maps Foundation</a>
      <button type="button" onClick={download}>Source data</button><a href={barangays.registrySource} title="PSA registry; map anchors derived from indicative NAMRIA/HDX polygons">PSA · NAMRIA/HDX</a><span className="offline-map-maritime-credit">{maritimeLegend}</span><span className="offline-map-coast-status">{streetScale?(fullCoast?'Imported shoreline · partial coverage':coastDetail.length?'Local OSM shoreline · partial':'Detailed shoreline unavailable'):'Generalized coastline · overview only'}</span><span className="offline-map-safety">Reference map · not for navigation</span>
     </div>
   </div>
