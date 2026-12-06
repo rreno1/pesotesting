@@ -18,4 +18,5 @@ for(let start=0;start<source.length;start+=1){await Promise.all(source.slice(sta
  }catch(e){await rm(new URL(item.id+'.webp',folder),{force:true});console.warn('GUIDE PHOTO unavailable '+item.id+': '+e.message)}}))}
 results.sort((a,b)=>a.id.localeCompare(b.id));await writeFile(new URL('available.json',folder),JSON.stringify(results));
 console.log('GUIDE PHOTO SUMMARY '+results.length+'/'+source.length);
+const guideIds=source.slice(0,17).map(p=>p.id);const coverIds=new Set(results.map(p=>p.id));const missing=guideIds.filter(id=>!coverIds.has(id));if(missing.length)throw Error('Missing required real-photo guide covers: '+missing.join(', '));console.log('GUIDE COVER CHECK '+guideIds.length+'/'+guideIds.length+' real photo covers packaged');
 if(process.env.STRICT_GUIDE_PHOTOS==='1'&&results.length!==source.length)throw Error('Guide photo packaging incomplete');

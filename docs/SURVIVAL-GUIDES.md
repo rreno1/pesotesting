@@ -7,3 +7,7 @@ Editorial scope is not complete: additional dedicated topics include landslides,
 ## Editorial photography revision
 
 Photo source catalogue contains Wikimedia Commons files, with author and license credits. Build-time retrieval and WebP conversion place only successfully acquired images in the Vite asset graph and existing offline precache. The application makes no runtime requests for photographs. SVG cover fallback remains for failed downloads. Use STRICT_GUIDE_PHOTOS=1 to require all photographs to be packaged. Images are not claimed to be bundled until build logs report the count; visual/offline regression remains necessary. Article prose is unchanged, with editorial typography, responsive table of contents, photo captions and topic-specific inline figures.
+
+## Expanded field-manual edition
+
+All 17 articles now contain practical decision examples, analogies, preparation sequences, pitfalls, tips and recovery guidance, for 12760 words in 169 sections. First-line indentation is applied to narrative prose. All 17 primary cover photos are now mandatory build assets: a failed download blocks release instead of silently accepting an illustrated fallback. Optional inline imagery may still be unavailable. Content links are included, but independent clinical, rescue and editorial review is pending. Existing v0.4.0 scope retained.
