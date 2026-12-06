@@ -1,3 +1,4 @@
+import {matchesTerms,searchTerms} from './search';
 import {contentFor} from './offlineContent';
 export type Reference={title:string;publisher:string;category:string;description:string;url:string;module:string};
 const s='Survival Guides',p='Plants & Agriculture',f='First Aid',e='Engineering & Repairs';
@@ -19,4 +20,4 @@ export const references:Reference[]=[
 {title:'Practical Action',publisher:'Practical Action',category:'Appropriate technology',description:'Engineering and sustainable development resources.',url:'https://practicalaction.org/',module:e},
 {title:'Engineering Merit Badge',publisher:'Scouting America',category:'Engineering',description:'Engineering fundamentals and educational resources.',url:'https://www.scouting.org/merit-badges/engineering/',module:e}
 ];
-export function searchReferences(q:string,module?:string){const words=q.toLowerCase().trim().split(/\s+/).filter(Boolean);return references.filter(r=>(!module||r.module===module)&&words.every(w=>(r.title+' '+r.publisher+' '+r.category+' '+r.description+' '+contentFor(r.title).join(' ')).toLowerCase().includes(w)));}
+export function searchReferences(q:string,module?:string){const words=searchTerms(q);return references.filter(r=>(!module||r.module===module)&&matchesTerms(words,r.title+' '+r.publisher+' '+r.category+' '+r.description+' '+contentFor(r.title).join(' ')));}

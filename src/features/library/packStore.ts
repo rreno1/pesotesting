@@ -1,16 +1,12 @@
-import {readLocal,writeLocal} from '../../core/storage/localStorage';
-export type Note={id:string;title:string;category:string;body:string;publisher:string;source:string;reviewed:string};
-export type Pack={id:string;title:string;version:string;notes:Note[]};
-export const starter:Pack={id:'cyberscout-starter',title:'Field preparedness essentials',version:'1.0',notes:[
+import {matchesTerms,searchTerms} from './search';
+import {readLocal} from '../../core/storage/localStorage';
+type Note={id:string;title:string;category:string;body:string;publisher:string;source:string;reviewed:string};
+type Pack={id:string;title:string;version:string;notes:Note[]};
+export const STARTER_PACK_ID='cyberscout-starter';
+const starter:Pack={id:STARTER_PACK_ID,title:'Field preparedness essentials',version:'1.0',notes:[
 {id:'earthquake',title:'During an earthquake',category:'Natural calamities',body:'When shaking begins, get low, protect your head and neck under sturdy cover if available, and hold on until the shaking stops. Afterward, move to a safe area when it is safe to do so. Follow local authorities and be alert for aftershocks.',publisher:'PHIVOLCS',source:'https://www.phivolcs.dost.gov.ph/earthquake-advisory/',reviewed:'2026-12-06'},
 {id:'water',title:'Safe drinking water after a disaster',category:'Food & water',body:'Prefer sealed safe bottled water. If the water is contaminated with germs, boiling is an effective treatment. Follow local boil-water instructions. Boiling or disinfecting water does not remove fuel, toxic chemicals or radioactive contamination; use a different safe supply if these are suspected.',publisher:'CDC',source:'https://www.cdc.gov/water-emergency/about/',reviewed:'2026-12-06'},
 {id:'water-storage',title:'Emergency water storage',category:'Food & water',body:'Prepare a reserve of safe drinking water before emergencies. Use clean food-grade containers, keep them closed, label the storage date and store away from chemicals. Follow local public health advice for safe storage and replacement.',publisher:'CDC',source:'https://www.cdc.gov/water-emergency/about/how-to-create-and-store-an-emergency-water-supply.html',reviewed:'2026-12-06'}
 ]};
 export function getPacks():Pack[]{return [starter,...readLocal<Pack[]>('knowledge-packs',[])]}
-function str(v:unknown,max:number):v is string{return typeof v==='string'&&v.trim().length>0&&v.length<=max}
-function obj(v:unknown):v is Record<string,unknown>{return !!v&&typeof v==='object'&&!Array.isArray(v)}
-function https(v:unknown):v is string{if(!str(v,2048))return false;try{return new URL(v).protocol==='https:'}catch{return false}}
-export function validatePack(v:unknown):Pack{if(!obj(v)||!str(v.id,80)||v.id===starter.id||!str(v.title,160)||!str(v.version,40)||!Array.isArray(v.notes)||!v.notes.length||v.notes.length>200)throw Error('Invalid pack header or note count.');const ids=new Set<string>();const notes=v.notes.map(n=>{if(!obj(n)||!str(n.id,80)||ids.has(n.id)||!str(n.title,160)||!str(n.category,100)||!str(n.body,12000)||!str(n.publisher,160)||!https(n.source)||!str(n.reviewed,40))throw Error('Invalid note, duplicate ID, or missing source.');ids.add(n.id);return {id:n.id,title:n.title,category:n.category,body:n.body,publisher:n.publisher,source:n.source,reviewed:n.reviewed}});return {id:v.id,title:v.title,version:v.version,notes}}
-export function importPack(v:unknown){const p=validatePack(v),old=readLocal<Pack[]>('knowledge-packs',[]);if(old.some(x=>x.id===p.id))throw Error('A pack with this ID already exists. Remove it before replacing.');if(!writeLocal('knowledge-packs',[...old,p]))throw Error('Browser storage unavailable or full.');return p}
-export function removePack(id:string){if(id===starter.id)return false;return writeLocal('knowledge-packs',readLocal<Pack[]>('knowledge-packs',[]).filter(p=>p.id!==id))}
-export function searchNotes(q:string){const words=q.toLowerCase().trim().split(/\s+/).filter(Boolean);return getPacks().flatMap(p=>p.notes.map(n=>({...n,pack:p.title,imported:p.id!==starter.id}))).filter(n=>words.every(w=>(n.title+' '+n.category+' '+n.body).toLowerCase().includes(w)))}
+export function searchNotes(q:string){const words=searchTerms(q);return getPacks().flatMap(p=>p.notes.map(n=>({...n,pack:p.title,packId:p.id,imported:p.id!==starter.id}))).filter(n=>matchesTerms(words,n.title+' '+n.category+' '+n.body))}

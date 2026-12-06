@@ -1,6 +1,6 @@
 // Original concise field summaries, not copies of publishers' manuals.
 // Source URLs are retained on each reference. Use formal training for high-risk tasks.
-export const offlineContent:Record<string,string[]> = {
+const offlineContent:Record<string,string[]> = {
 'Wilderness Survival':[
 'Before travel: leave a route, expected return time and emergency contacts with a trusted person. Carry water, appropriate clothing, first aid, a light and a means of signaling.',
 'If lost: stop moving aimlessly; assess immediate dangers, conserve energy and decide whether staying in a safe visible location is more sensible than attempting a route. Contact rescuers if possible.',

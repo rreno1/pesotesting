@@ -11,19 +11,49 @@ const wait=ms=>new Promise(r=>setTimeout(r,ms));
 async function run(){
  for(let i=0;i<20;i++){try{if((await fetch(url)).ok)break}catch{}await wait(400)}
  profile=await mkdtemp(join(tmpdir(),'cyberscout-regression-'));
- context=await chromium.launchPersistentContext(profile,{headless:true,executablePath:process.env.CHROMIUM_PATH||undefined,args:['--no-sandbox','--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader'],viewport:{width:390,height:844},isMobile:true,hasTouch:true,deviceScaleFactor:1,geolocation:{latitude:10.373,longitude:124.749},permissions:['geolocation']});
+ context=await chromium.launchPersistentContext(profile,{headless:true,executablePath:process.env.CHROMIUM_PATH||undefined,args:['--no-sandbox'],viewport:{width:390,height:844},isMobile:true,hasTouch:true,deviceScaleFactor:1,geolocation:{latitude:10.373,longitude:124.749},permissions:['geolocation']});
  const page=await context.newPage(),errors=[];page.setDefaultTimeout(9000);page.on('pageerror',e=>errors.push(e.message));
  const check=async(label,fn)=>{try{await fn();console.log('PASS '+label)}catch(e){console.error('FAIL '+label+': '+e.message);console.error('URL',page.url(),'BODY',(await page.locator('body').innerText().catch(()=>'' )).slice(0,500));throw e}};
  async function go(name){await page.getByRole('button',{name:'Open navigation'}).click();await page.locator('nav').getByRole('button',{name,exact:true}).click()}
+ await page.goto(new URL('/manifest.webmanifest',url).href);
+ await page.evaluate(async()=>{
+  const stale=await caches.open('cyberscout-shell-legacy-test');
+  await stale.put('/maps/manifest.json',new Response('{}'));
+  await stale.put('/geography/manifest.json',new Response('{}'));
+  const downloads=await caches.open('cyberscout-map-data-legacy-test');
+  await downloads.put('/maps/full/manifest.json',new Response('{}'));
+  const unrelated=await caches.open('unrelated-test-cache');
+  await unrelated.put('/keep',new Response('keep'));
+  localStorage.setItem('cyberscout:articles',JSON.stringify([{pageid:1,title:'Saved article fixture'}]));
+ });
  await page.goto(url,{waitUntil:'load'});
  await check('chat startup',async()=>{await page.getByText('Ready for the field.').waitFor();assert.equal(new URL(page.url()).hash,'#/chat')});
  await check('retired route returns to chat without a navigation entry',async()=>{await page.goto(url+'/#/maps');await page.waitForURL('**/#/chat');await page.getByText('Ready for the field.').waitFor();await page.getByRole('button',{name:'Open navigation'}).click();assert.equal(await page.locator('nav').getByRole('button',{name:'Maps',exact:true}).count(),0);await page.getByRole('button',{name:'Close navigation'}).click()});
  await check('offline shell complete',async()=>{await page.waitForFunction(()=>!!navigator.serviceWorker.controller);const ready=await page.evaluate(()=>new Promise(resolve=>{const c=new MessageChannel();c.port1.onmessage=e=>resolve(e.data);navigator.serviceWorker.controller.postMessage({type:'SHELL_STATUS'},[c.port2]);setTimeout(()=>resolve(null),8000)}));assert.equal(ready?.ready,true);assert.equal(ready.count,ready.total);console.log('Cached '+ready.count+'/'+ready.total+' assets')});
+ await check('obsolete downloads retire without deleting saved data',async()=>{
+  const status=await page.evaluate(async()=>({
+   oldBase:!!(await caches.match('/maps/manifest.json')),
+   oldGeography:!!(await caches.match('/geography/manifest.json')),
+   oldDownload:(await caches.keys()).includes('cyberscout-map-data-legacy-test'),
+   unrelated:await (await caches.match('/keep'))?.text(),
+   article:JSON.parse(localStorage.getItem('cyberscout:articles'))[0]?.title
+  }));
+  assert.deepEqual(status,{oldBase:false,oldGeography:false,oldDownload:false,unrelated:'keep',article:'Saved article fixture'});
+ });
  await check('card and offline reload',async()=>{await go('Survival Guides');await page.getByRole('button',{name:/Wilderness Survival/}).click();await page.getByText(/Before travel: leave a route/).waitFor();await context.setOffline(true);await page.reload();await page.getByRole('button',{name:/Wilderness Survival/}).click();await page.getByText(/Before travel: leave a route/).waitFor();assert.equal(new URL(page.url()).hash,'#/survival-guides')});
  await check('all modules open in airplane mode',async()=>{for(const name of ['Encyclopedia','Plants & Agriculture','First Aid','Engineering & Repairs','Personal Documents','Utilities','Settings']){await go(name);await page.getByRole('heading',{name,exact:true}).waitFor()}});
  await check('offline document import and reader',async()=>{await go('Personal Documents');await page.locator('input[type=file]').setInputFiles({name:'field-test.txt',mimeType:'text/plain',buffer:Buffer.from('Offline test document')});await page.getByRole('button',{name:'Read file'}).click();await page.getByText('Offline test document',{exact:true}).waitFor()});
  await check('offline reference chat',async()=>{await go('AI Chat');await page.getByRole('textbox',{name:'Message'}).fill('earthquake');await page.getByRole('button',{name:'Send message'}).click();await page.getByText(/Relevant references from the local library/).waitFor();assert(await page.getByRole('button',{name:/Earthquake Preparedness/}).count()>0)});
  await check('offline coordinates stay in chat',async()=>{await page.getByRole('textbox',{name:'Message'}).fill('Where are we right now?');await page.getByRole('button',{name:'Send message'}).click();await page.getByText(/Device position: 10.373000/).waitFor();assert.equal(await page.getByRole('button',{name:'View current location'}).count(),0)});
+ await check('historical coordinate messages render without retired instructions',async()=>{
+  await page.evaluate(()=>{
+   const text='Device position: 10.000000°, 125.000000° (accuracy approximately 10 m). Open the map to inspect the location.';
+   localStorage.setItem('cyberscout:chat-history',JSON.stringify([{role:'assistant',text,position:{lat:10,lon:125},tool:true}]));
+  });
+  await page.reload();
+  await page.getByText('Device position: 10.000000°, 125.000000° (accuracy approximately 10 m).',{exact:true}).waitFor();
+  assert.equal(await page.getByText('Open the map',{exact:false}).count(),0);
+ });
  await check('no uncaught page errors',()=>assert.deepEqual(errors,[]));
 }
 try{await run()}finally{await context?.close();if(profile)await rm(profile,{recursive:true,force:true});server?.kill()}
