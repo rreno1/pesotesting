@@ -21,3 +21,7 @@ Added 26 original entries, bringing the library to 64 entries, 206 article secti
 ## Biology fourth edition
 
 Added 15 entries, all eleven major human organ systems now represented, plus separate blood and liver articles, mitosis, meiosis, plant tissues, trophic ecology, gecko and field observation. Added 17 original accessible SVG process schematics rendered locally in the reader and thumbnail when no photograph is available. These are simplified flow diagrams, not anatomical plates. Source references include OpenStax A&P and Biology. All article relationships checked. Offline contract unchanged. Browser execution and expert review remain pending.
+
+## Biodiversity fifth edition
+
+Added 24 entries across birds, mammals, insects, fish, marine invertebrates, native trees, cultivated fruit and vegetable crops, rice and cultivated fungi. Totals: 103 articles, 332 sections, 309 facts. 6 new selected Commons files for build-time metadata verification. Species IDs and related references validated. Educational content is original synthesis; no wild harvesting, medical dosing or food identification from photos. Historical wildlife lists are not current legal advice. No runtime external requests added. Browser tests and individual expert review remain pending.

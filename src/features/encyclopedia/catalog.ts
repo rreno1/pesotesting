@@ -4014,6 +4014,1241 @@ export const entries:Entry[]=[
       "taxonomy",
       "animal-classification"
     ]
+  },
+  {
+    "id": "yellow-vented-bulbul",
+    "title": "Yellow-vented bulbul",
+    "scientific": "Pycnonotus goiavier",
+    "category": "Biology",
+    "group": "Birds",
+    "aliases": [
+      "bulbul",
+      "yellow vent"
+    ],
+    "summary": "A familiar garden bird with a pale eyebrow and yellow feathers beneath the tail.",
+    "classification": "Animalia · Aves · Passeriformes · Pycnonotidae",
+    "food": "not-for-consumption",
+    "safety": "Watch wild birds without capturing them.",
+    "sections": [
+      {
+        "title": "Description and identification",
+        "body": "A brownish bird with pale underparts, a striking white eyebrow, dark face marking and yellow undertail coverts. Lighting, age and distance affect appearance; confirm the complete pattern."
+      },
+      {
+        "title": "Habitat, biology and ecology",
+        "body": "It frequents gardens, scrub and disturbed lowland vegetation, taking fruits and small invertebrates. Its feeding can help move seeds between plants."
+      },
+      {
+        "title": "Practical information and safety",
+        "body": "Watch from a quiet position and record habitat and call as well as color. Keep cats away from nesting birds and do not use playback to repeatedly disturb them."
+      }
+    ],
+    "facts": [
+      "The yellow vent is below the tail, not on the belly.",
+      "Bulbuls are songbirds.",
+      "Fruit-eating birds can disperse seeds."
+    ],
+    "sources": [
+      {
+        "url": "https://avibase.bsc-eoc.org/checklist.jsp?lang=EN&region=PH",
+        "label": "Avibase · Philippine bird checklist"
+      },
+      {
+        "url": "https://www.gbif.org/species/search",
+        "label": "GBIF · Taxonomy and distribution"
+      }
+    ],
+    "photo": "Yellow Vented Bulbul Pycnonotus goiavier.jpg",
+    "related": [
+      "tree-sparrow",
+      "brown-shrike"
+    ]
+  },
+  {
+    "id": "pied-fantail",
+    "title": "Philippine pied fantail",
+    "scientific": "Rhipidura nigritorquis",
+    "category": "Biology",
+    "group": "Birds",
+    "aliases": [
+      "maria capra",
+      "fantail"
+    ],
+    "summary": "A Philippine bird known for its contrasting plumage and frequently spread tail.",
+    "classification": "Animalia · Aves · Passeriformes · Rhipiduridae",
+    "food": "not-for-consumption",
+    "safety": "Observe without approaching nests.",
+    "sections": [
+      {
+        "title": "Description and identification",
+        "body": "Black and white plumage, an active posture and a long tail that often spreads into a fan are helpful clues. Young birds can differ in appearance, and several related species share similar movements."
+      },
+      {
+        "title": "Habitat, biology and ecology",
+        "body": "It pursues insects in vegetation and around open spaces, often making short flights. Active tail and wing movements are characteristic of fantails, though their exact function can depend on behavior."
+      },
+      {
+        "title": "Practical information and safety",
+        "body": "Record the tail shape, breast pattern and feeding movements from a distance. Its apparent boldness around people does not mean nesting birds tolerate disturbance."
+      }
+    ],
+    "facts": [
+      "A fantail is named for its spread tail.",
+      "It is primarily insect-eating.",
+      "Black-and-white plumage is described as pied."
+    ],
+    "sources": [
+      {
+        "url": "https://avibase.bsc-eoc.org/checklist.jsp?lang=EN&region=PH",
+        "label": "Avibase · Philippine bird checklist"
+      },
+      {
+        "url": "https://www.gbif.org/species/search",
+        "label": "GBIF · Taxonomy and distribution"
+      }
+    ],
+    "photo": null,
+    "related": [
+      "yellow-vented-bulbul",
+      "collared-kingfisher"
+    ]
+  },
+  {
+    "id": "philippine-duck",
+    "title": "Philippine duck",
+    "scientific": "Anas luzonica",
+    "category": "Biology",
+    "group": "Birds",
+    "aliases": [
+      "itik",
+      "Philippine mallard"
+    ],
+    "summary": "A Philippine-endemic dabbling duck associated with wetlands.",
+    "classification": "Animalia · Aves · Anseriformes · Anatidae",
+    "food": "not-for-consumption",
+    "safety": "Conservation-sensitive wild duck; do not collect or hunt.",
+    "sections": [
+      {
+        "title": "Description and identification",
+        "body": "Look for a brown body, cinnamon-colored head and a dark eye stripe. A greenish wing patch may be visible in flight. Distinguishing wild ducks from domestic birds requires attention to multiple features."
+      },
+      {
+        "title": "Habitat, biology and ecology",
+        "body": "Dabbling ducks often feed near the surface or tip forward in shallow water. Wetlands provide aquatic vegetation, invertebrates and shelter. Local water conditions and disturbance influence their distribution."
+      },
+      {
+        "title": "Practical information and safety",
+        "body": "Protect freshwater and coastal wetlands. Observe with binoculars from established access points, keep away from nests and report injured wildlife to competent authorities."
+      }
+    ],
+    "facts": [
+      "Dabbling ducks often feed without diving completely underwater.",
+      "This species is endemic to the Philippines.",
+      "The colored patch on a duck wing is called a speculum."
+    ],
+    "sources": [
+      {
+        "url": "https://avibase.bsc-eoc.org/checklist.jsp?lang=EN&region=PH",
+        "label": "Avibase · Philippine bird checklist"
+      },
+      {
+        "url": "https://www.gbif.org/species/search",
+        "label": "GBIF · Taxonomy and distribution"
+      }
+    ],
+    "photo": null,
+    "related": [
+      "mangroves",
+      "animal-classification"
+    ]
+  },
+  {
+    "id": "tamaraw",
+    "title": "Tamaraw",
+    "scientific": "Bubalus mindorensis",
+    "category": "Biology",
+    "group": "Mammals",
+    "aliases": [
+      "Mindoro dwarf buffalo"
+    ],
+    "summary": "A distinctive wild buffalo endemic to Mindoro.",
+    "classification": "Animalia · Mammalia · Artiodactyla · Bovidae",
+    "food": "not-for-consumption",
+    "safety": "Protected wildlife; never approach, capture or consume.",
+    "sections": [
+      {
+        "title": "Description and identification",
+        "body": "A stocky bovine with relatively short, backward-pointing horns and dark coat in adults. It differs from domestic water buffalo in size, horn form and ecology. Never approach a wild buffalo for comparison."
+      },
+      {
+        "title": "Habitat, biology and ecology",
+        "body": "Tamaraw feed on vegetation and use suitable grassland and forest-edge landscapes. Their restricted geographic range makes habitat management particularly important."
+      },
+      {
+        "title": "Practical information and safety",
+        "body": "Conservation programs protect remaining populations and address habitat and human-wildlife pressures. View only through authorized programs and do not share sensitive animal locations."
+      }
+    ],
+    "facts": [
+      "Tamaraw are native to Mindoro, not all Philippine islands.",
+      "Both sexes have horns.",
+      "It is a wild relative of domestic water buffalo."
+    ],
+    "sources": [
+      {
+        "url": "https://elibrary.judiciary.gov.ph/thebookshelf/showdocs/10/46352",
+        "label": "Philippine wildlife list (historical reference; not current legal advice)"
+      },
+      {
+        "url": "https://www.gbif.org/species/search",
+        "label": "GBIF · Taxonomy and distribution"
+      }
+    ],
+    "photo": "The Philippine Tamaraw (Bubalus Mindorensis).jpg",
+    "related": [
+      "palawan-pangolin",
+      "forest-ecosystems"
+    ]
+  },
+  {
+    "id": "philippine-colugo",
+    "title": "Philippine colugo",
+    "scientific": "Cynocephalus volans",
+    "category": "Biology",
+    "group": "Mammals",
+    "aliases": [
+      "kagwang",
+      "flying lemur",
+      "colugo"
+    ],
+    "summary": "A Philippine-endemic mammal that glides between trees using a broad skin membrane.",
+    "classification": "Animalia · Mammalia · Dermoptera · Cynocephalidae",
+    "food": "not-for-consumption",
+    "safety": "Wildlife; observe quietly and never handle.",
+    "sections": [
+      {
+        "title": "Description and identification",
+        "body": "A large membrane links the neck, limbs and tail, forming a gliding surface. When resting against a trunk, the mottled coat can blend with bark. Its common name flying lemur is misleading: it neither flies under power nor belongs to the lemur group."
+      },
+      {
+        "title": "Habitat, biology and ecology",
+        "body": "Colugos feed on plant material and are mostly active at night. Continuous or connected tree cover provides routes for movement without descending to the ground."
+      },
+      {
+        "title": "Practical information and safety",
+        "body": "Avoid flash photography or moving resting individuals. Tree removal and fragmentation can reduce suitable habitat; protect canopy connectivity and do not disclose sensitive resting locations."
+      }
+    ],
+    "facts": [
+      "Colugos glide rather than flap their way through the air.",
+      "Their gliding membrane includes the spaces between digits.",
+      "They belong to the order Dermoptera."
+    ],
+    "sources": [
+      {
+        "url": "https://elibrary.judiciary.gov.ph/thebookshelf/showdocs/10/46352",
+        "label": "Philippine wildlife list (historical reference; not current legal advice)"
+      },
+      {
+        "url": "https://www.gbif.org/species/search",
+        "label": "GBIF · Taxonomy and distribution"
+      }
+    ],
+    "photo": "Philippine flying lemur (Cynocephalus volans) Bohol.jpg",
+    "related": [
+      "philippine-tarsier",
+      "golden-flying-fox"
+    ]
+  },
+  {
+    "id": "visayan-warty-pig",
+    "title": "Visayan warty pig",
+    "scientific": "Sus cebifrons",
+    "category": "Biology",
+    "group": "Mammals",
+    "aliases": [
+      "Visayan wild pig"
+    ],
+    "summary": "A highly threatened wild pig native to the Visayan island region.",
+    "classification": "Animalia · Mammalia · Artiodactyla · Suidae",
+    "food": "not-for-consumption",
+    "safety": "Protected wildlife; do not hunt, feed or handle.",
+    "sections": [
+      {
+        "title": "Description and identification",
+        "body": "Dark coarse hair, a pale facial stripe and conspicuous facial growths in mature males help characterize the species. Appearance varies with age and sex; domestic and hybrid pigs complicate field identification."
+      },
+      {
+        "title": "Habitat, biology and ecology",
+        "body": "It forages for a range of plant and animal foods. Rooting can alter soils and vegetation. Forest fragmentation and hunting have substantially affected its historical range."
+      },
+      {
+        "title": "Practical information and safety",
+        "body": "Conservation breeding and habitat protection contribute to recovery efforts. Do not approach a cornered animal, which may defend itself, or release domestic pigs into wild habitat."
+      }
+    ],
+    "facts": [
+      "The common name refers to fleshy facial structures.",
+      "Males can develop a prominent mane.",
+      "Wild pigs are omnivores."
+    ],
+    "sources": [
+      {
+        "url": "https://elibrary.judiciary.gov.ph/thebookshelf/showdocs/10/46352",
+        "label": "Philippine wildlife list (historical reference; not current legal advice)"
+      },
+      {
+        "url": "https://www.gbif.org/species/search",
+        "label": "GBIF · Taxonomy and distribution"
+      }
+    ],
+    "photo": null,
+    "related": [
+      "tamaraw",
+      "forest-ecosystems"
+    ]
+  },
+  {
+    "id": "atlas-moth",
+    "title": "Atlas moth",
+    "scientific": "Attacus atlas",
+    "category": "Biology",
+    "group": "Insects & Invertebrates",
+    "aliases": [
+      "atlas moth",
+      "giant silk moth"
+    ],
+    "summary": "A very large silk moth of Asian tropical habitats.",
+    "classification": "Animalia · Arthropoda · Insecta · Lepidoptera · Saturniidae",
+    "food": "not-applicable",
+    "safety": "Observe without handling caterpillars or collecting cocoons.",
+    "sections": [
+      {
+        "title": "Description and identification",
+        "body": "Broad reddish-brown wings carry pale window-like markings and curved tips. The markings vary among individuals and related silk moths. Record both wing surfaces only if naturally visible."
+      },
+      {
+        "title": "Habitat, biology and ecology",
+        "body": "Caterpillars feed and grow before spinning cocoons and undergoing metamorphosis. Adult Atlas moths have reduced feeding structures and rely largely on energy accumulated during the larval stage."
+      },
+      {
+        "title": "Practical information and safety",
+        "body": "Preserve host plants and avoid collecting immature stages. If found at a light, allow the moth to leave naturally rather than repeatedly handling it."
+      }
+    ],
+    "facts": [
+      "Atlas moths have exceptionally large wing area.",
+      "The caterpillar is the principal feeding stage.",
+      "A silk cocoon protects the pupal stage."
+    ],
+    "sources": [
+      {
+        "url": "https://www.gbif.org/species/search",
+        "label": "GBIF · Taxonomy and distribution"
+      },
+      {
+        "url": "https://openstax.org/details/books/biology-2e",
+        "label": "OpenStax · Biology 2e"
+      }
+    ],
+    "photo": null,
+    "related": [
+      "asian-honeybee",
+      "animal-classification"
+    ]
+  },
+  {
+    "id": "dragonflies",
+    "title": "Dragonflies",
+    "scientific": "Anisoptera",
+    "category": "Biology",
+    "group": "Insects & Invertebrates",
+    "aliases": [
+      "tutubi",
+      "dragonfly"
+    ],
+    "summary": "Predatory insects with aquatic juvenile stages and agile flying adults.",
+    "classification": "Animalia · Arthropoda · Insecta · Odonata",
+    "food": "not-applicable",
+    "safety": "Observe near water only from a safe position.",
+    "sections": [
+      {
+        "title": "Description and identification",
+        "body": "Adults generally have two pairs of long wings, large compound eyes and elongated abdomens. Many hold their wings out when resting, unlike many damselflies. Exceptions and variation make this a general clue rather than a definitive rule."
+      },
+      {
+        "title": "Habitat, biology and ecology",
+        "body": "Aquatic juveniles prey on small animals. After emergence, adults capture flying insects. Both stages contribute to food webs; clean and structurally diverse aquatic habitats support many species."
+      },
+      {
+        "title": "Practical information and safety",
+        "body": "Observe safely from a bank and avoid disturbing emergent vegetation. A single dragonfly cannot establish water quality; a proper survey considers multiple organisms and environmental conditions."
+      }
+    ],
+    "facts": [
+      "Dragonflies have aquatic juveniles.",
+      "Adults can maneuver with remarkable agility.",
+      "They undergo incomplete metamorphosis, without a pupal stage."
+    ],
+    "sources": [
+      {
+        "url": "https://openstax.org/details/books/biology-2e",
+        "label": "OpenStax · Biology 2e"
+      },
+      {
+        "url": "https://www.gbif.org/species/search",
+        "label": "GBIF · Taxonomy and distribution"
+      }
+    ],
+    "photo": null,
+    "related": [
+      "aedes-mosquito",
+      "food-webs"
+    ]
+  },
+  {
+    "id": "weaver-ants",
+    "title": "Asian weaver ant",
+    "scientific": "Oecophylla smaragdina",
+    "category": "Biology",
+    "group": "Insects & Invertebrates",
+    "aliases": [
+      "hantik",
+      "weaver ant"
+    ],
+    "summary": "A social arboreal ant that makes nests by joining living leaves.",
+    "classification": "Animalia · Arthropoda · Insecta · Hymenoptera · Formicidae",
+    "food": "not-applicable",
+    "safety": "Avoid disturbing nests; workers can bite.",
+    "sections": [
+      {
+        "title": "Description and identification",
+        "body": "Workers are commonly reddish to brown, with long legs and narrow waists. Leaf nests and trails along branches can help recognize the group. Other ants may share similar coloration."
+      },
+      {
+        "title": "Habitat, biology and ecology",
+        "body": "Workers cooperate to draw leaves together and use silk produced by larvae to join them. Colonies can occupy several nests across trees. Ants hunt small animals and also obtain sugary resources."
+      },
+      {
+        "title": "Practical information and safety",
+        "body": "Observe nests without pulling apart leaves. Workers defend colonies actively and can bite. Their role in biological pest control depends on the crop and local conditions; do not introduce colonies without agricultural guidance."
+      }
+    ],
+    "facts": [
+      "The silk used in nest construction comes from larvae.",
+      "A colony can use multiple nests.",
+      "Weaver ants are social insects."
+    ],
+    "sources": [
+      {
+        "url": "https://www.gbif.org/species/search",
+        "label": "GBIF · Taxonomy and distribution"
+      },
+      {
+        "url": "https://openstax.org/details/books/biology-2e",
+        "label": "OpenStax · Biology 2e"
+      }
+    ],
+    "photo": null,
+    "related": [
+      "asian-honeybee",
+      "forest-ecosystems"
+    ]
+  },
+  {
+    "id": "stonefish",
+    "title": "Stonefishes",
+    "scientific": "Synanceia spp.",
+    "category": "Biology",
+    "group": "Fish",
+    "aliases": [
+      "stonefish",
+      "venomous fish"
+    ],
+    "summary": "Camouflaged marine fishes with venomous dorsal spines.",
+    "classification": "Animalia · Actinopterygii · Scorpaeniformes · Synanceiidae (classification varies)",
+    "food": "not-for-consumption",
+    "safety": "Venomous; avoid contact. Suspected sting requires urgent medical care.",
+    "sections": [
+      {
+        "title": "Description and identification",
+        "body": "Their irregular body surface and mottled coloration can resemble rocks or seabed debris. Camouflage makes them difficult to detect; an apparently empty area is not necessarily safe. Do not approach a fish to confirm identity."
+      },
+      {
+        "title": "Habitat, biology and ecology",
+        "body": "Many stonefishes wait on or near the seabed for prey. Their spines serve a defensive function. A sting can occur through accidental contact, especially where a camouflaged fish is stepped on."
+      },
+      {
+        "title": "Practical information and safety",
+        "body": "Keep clear of unknown marine animals and avoid walking on reefs. After a suspected sting, leave the water safely, arrange urgent medical care and follow professional instructions. Do not cut the wound or handle the fish."
+      }
+    ],
+    "facts": [
+      "Stonefishes are ray-finned fishes, not rocks.",
+      "Their dorsal spines can deliver venom.",
+      "Camouflage can conceal an animal even at close range."
+    ],
+    "sources": [
+      {
+        "url": "https://www.cdc.gov/yellow-book/hcp/environmental-hazards-risks/poisonings-envenomations-and-toxic-exposures-during-travel.html",
+        "label": "CDC Yellow Book · Marine and other envenomation"
+      },
+      {
+        "url": "https://www.gbif.org/species/search",
+        "label": "GBIF · Taxonomy and distribution"
+      }
+    ],
+    "photo": null,
+    "related": [
+      "lionfish",
+      "coral-reefs"
+    ]
+  },
+  {
+    "id": "lionfish",
+    "title": "Lionfishes",
+    "scientific": "Pterois spp.",
+    "category": "Biology",
+    "group": "Fish",
+    "aliases": [
+      "lionfish",
+      "firefish"
+    ],
+    "summary": "Marine fishes with striking striped patterns and venomous fin spines.",
+    "classification": "Animalia · Actinopterygii · Scorpaenidae",
+    "food": "not-for-consumption",
+    "safety": "Venomous spines; do not handle or harvest based on this entry.",
+    "sections": [
+      {
+        "title": "Description and identification",
+        "body": "Long radiating fins and bold bands make many lionfishes distinctive. Species differ in markings and fin shape. Do not use visual recognition to decide whether any specimen is safe to touch."
+      },
+      {
+        "title": "Habitat, biology and ecology",
+        "body": "Lionfishes prey on smaller fishes and crustaceans. Species native to the Indo-Pacific participate in local food webs, while introductions elsewhere can cause ecological disruption."
+      },
+      {
+        "title": "Practical information and safety",
+        "body": "Keep distance when snorkeling or diving. Venomous spines can injure even after a fish is dead. Seek urgent medical assessment after suspected envenomation and avoid removing embedded material yourself."
+      }
+    ],
+    "facts": [
+      "Lionfish venom is associated with fin spines.",
+      "They are native to parts of the Indo-Pacific.",
+      "Their enlarged fins can help contain prey during hunting."
+    ],
+    "sources": [
+      {
+        "url": "https://www.cdc.gov/yellow-book/hcp/environmental-hazards-risks/poisonings-envenomations-and-toxic-exposures-during-travel.html",
+        "label": "CDC Yellow Book · Marine and other envenomation"
+      },
+      {
+        "url": "https://www.gbif.org/species/search",
+        "label": "GBIF · Taxonomy and distribution"
+      }
+    ],
+    "photo": null,
+    "related": [
+      "stonefish",
+      "coral-reefs"
+    ]
+  },
+  {
+    "id": "cone-snails",
+    "title": "Cone snails",
+    "scientific": "Conidae",
+    "category": "Biology",
+    "group": "Marine life",
+    "aliases": [
+      "cone shell",
+      "cone snail"
+    ],
+    "summary": "Marine predatory snails with patterned shells and a venom-delivery system.",
+    "classification": "Animalia · Mollusca · Gastropoda · Conidae",
+    "food": "not-for-consumption",
+    "safety": "Potentially life-threatening envenomation; never pick up live or uncertain cone shells.",
+    "sections": [
+      {
+        "title": "Description and identification",
+        "body": "Many have conical shells, varied patterns and a narrow opening. Shell appearance alone cannot establish whether a specimen is alive or medically dangerous. Leave unknown shells undisturbed."
+      },
+      {
+        "title": "Habitat, biology and ecology",
+        "body": "Cone snails are predators; different species prey on worms, mollusks or fish. Their specialized feeding structures and venom are adaptations for capturing prey."
+      },
+      {
+        "title": "Practical information and safety",
+        "body": "Do not handle cone shells, including apparently empty ones, when their condition is uncertain. If stung, seek emergency medical care immediately even if symptoms seem mild. Do not attempt improvised extraction or treatment."
+      }
+    ],
+    "facts": [
+      "Cone snails are gastropods, like many land snails.",
+      "Different species specialize in different prey.",
+      "Some cone snail venoms have been studied for biomedical research."
+    ],
+    "sources": [
+      {
+        "url": "https://www.cdc.gov/yellow-book/hcp/environmental-hazards-risks/poisonings-envenomations-and-toxic-exposures-during-travel.html",
+        "label": "CDC Yellow Book · Marine and other envenomation"
+      },
+      {
+        "url": "https://www.gbif.org/species/search",
+        "label": "GBIF · Taxonomy and distribution"
+      }
+    ],
+    "photo": null,
+    "related": [
+      "octopuses",
+      "giant-clam"
+    ]
+  },
+  {
+    "id": "sea-urchins",
+    "title": "Sea urchins",
+    "scientific": "Echinoidea",
+    "category": "Biology",
+    "group": "Marine life",
+    "aliases": [
+      "tuyom",
+      "sea urchin"
+    ],
+    "summary": "Spiny marine echinoderms that occupy reefs, seagrass beds and other seabed habitats.",
+    "classification": "Animalia · Echinodermata · Echinoidea",
+    "food": "conditional",
+    "safety": "Some regulated food products are edible; avoid unknown specimens and spine injuries.",
+    "sections": [
+      {
+        "title": "Description and identification",
+        "body": "A rigid internal skeleton called a test supports movable spines and tube feet. Body shape, spine length and coloration vary greatly. Some spines can injure or deliver venom."
+      },
+      {
+        "title": "Habitat, biology and ecology",
+        "body": "Many species graze algae, while others consume varied organic material. Their grazing can influence reef and kelp ecosystems. They are related to sea stars and sea cucumbers."
+      },
+      {
+        "title": "Practical information and safety",
+        "body": "Avoid stepping on or handling urchins. Seek medical advice for punctures, retained spines or severe symptoms. Only use safely sourced, legally harvested food-grade seafood; a photograph cannot identify edible species."
+      }
+    ],
+    "facts": [
+      "The hard test lies under the living surface.",
+      "Many sea urchins use tube feet to move.",
+      "A common feeding apparatus is called Aristotle's lantern."
+    ],
+    "sources": [
+      {
+        "url": "https://www.cdc.gov/yellow-book/hcp/environmental-hazards-risks/poisonings-envenomations-and-toxic-exposures-during-travel.html",
+        "label": "CDC Yellow Book · Marine and other envenomation"
+      },
+      {
+        "url": "https://openstax.org/details/books/biology-2e",
+        "label": "OpenStax · Biology 2e"
+      },
+      {
+        "url": "https://www.who.int/news-room/fact-sheets/detail/food-safety",
+        "label": "WHO · Food safety"
+      }
+    ],
+    "photo": null,
+    "related": [
+      "sea-cucumbers",
+      "coral-reefs"
+    ]
+  },
+  {
+    "id": "narra",
+    "title": "Narra",
+    "scientific": "Pterocarpus indicus",
+    "category": "Biology",
+    "group": "Plants",
+    "aliases": [
+      "narra tree",
+      "angsana",
+      "trees"
+    ],
+    "summary": "A large native Philippine tree valued for its shade, ecological functions and timber history.",
+    "classification": "Plantae · Fabales · Fabaceae",
+    "food": "not-applicable",
+    "safety": "Not a food guide; respect tree protection and harvesting restrictions.",
+    "sections": [
+      {
+        "title": "Description and identification",
+        "body": "Narra has compound leaves, clusters of yellow flowers and flattened roundish winged fruits. Bark and canopy shape vary with age and site. Compare leaves, flowers and fruit for a stronger identification."
+      },
+      {
+        "title": "Habitat, biology and ecology",
+        "body": "The species grows in tropical environments and is used in Philippine native-tree planting programs. Its flowers support visiting insects and its canopy provides shade and habitat."
+      },
+      {
+        "title": "Practical information and safety",
+        "body": "Narra is the Philippine national tree. Use locally appropriate planting material and avoid unauthorized felling or collection. Consult forestry experts when selecting trees near buildings or utilities."
+      }
+    ],
+    "facts": [
+      "The fruit has a wing that assists dispersal.",
+      "Narra belongs to the legume family.",
+      "It is the Philippine national tree."
+    ],
+    "sources": [
+      {
+        "url": "https://powo.science.kew.org/",
+        "label": "Kew · Plants of the World Online"
+      },
+      {
+        "url": "https://www.mdpi.com/1999-4907/11/8/885",
+        "label": "Forests · Philippine native tree domestication"
+      },
+      {
+        "url": "https://binhi.ph/tree-info/?tree-name=Narra",
+        "label": "BINHI · Narra"
+      }
+    ],
+    "photo": "Narra tree (Pterocarpus indicus).jpg",
+    "related": [
+      "molave",
+      "forest-ecosystems"
+    ]
+  },
+  {
+    "id": "molave",
+    "title": "Molave",
+    "scientific": "Vitex parviflora",
+    "category": "Biology",
+    "group": "Plants",
+    "aliases": [
+      "tugas",
+      "molave tree",
+      "trees"
+    ],
+    "summary": "A native tropical tree associated with Philippine forest types and historically valued wood.",
+    "classification": "Plantae · Lamiales · Lamiaceae",
+    "food": "not-applicable",
+    "safety": "Conservation-sensitive tree; no collection or medicinal-use recommendation.",
+    "sections": [
+      {
+        "title": "Description and identification",
+        "body": "Molave commonly has compound leaves with three leaflets and small flowers in clusters. Distinguish it from related Vitex species using a reliable botanical description and reproductive structures."
+      },
+      {
+        "title": "Habitat, biology and ecology",
+        "body": "The species occurs in Philippine forest landscapes, including relatively dry sites. Its growth depends on soil, moisture and site conditions. Native mixed-species planting can support habitat restoration."
+      },
+      {
+        "title": "Practical information and safety",
+        "body": "Historical timber use does not establish current permission to harvest. Obtain legal nursery stock for planting and seek forestry guidance rather than removing mature trees or seedlings from natural habitat."
+      }
+    ],
+    "facts": [
+      "Molave belongs to the mint family.",
+      "It is related to lagundi but is a distinct species.",
+      "Native tree restoration requires attention to site suitability."
+    ],
+    "sources": [
+      {
+        "url": "https://powo.science.kew.org/",
+        "label": "Kew · Plants of the World Online"
+      },
+      {
+        "url": "https://www.mdpi.com/1999-4907/11/8/885",
+        "label": "Forests · Philippine native tree domestication"
+      }
+    ],
+    "photo": null,
+    "related": [
+      "narra",
+      "lagundi"
+    ]
+  },
+  {
+    "id": "mango",
+    "title": "Mango",
+    "scientific": "Mangifera indica",
+    "category": "Biology",
+    "group": "Plants",
+    "aliases": [
+      "mangga",
+      "mango",
+      "fruit trees"
+    ],
+    "summary": "A tropical evergreen fruit tree with many cultivated varieties.",
+    "classification": "Plantae · Sapindales · Anacardiaceae",
+    "food": "food",
+    "safety": "Food use: known food-grade ripe or culinary green fruit; sap can irritate.",
+    "sections": [
+      {
+        "title": "Description and identification",
+        "body": "Mango trees have elongated leathery leaves, clusters of small flowers and fleshy fruits surrounding a large hard stone. Cultivars differ in shape, color, fiber and flavor."
+      },
+      {
+        "title": "Habitat, biology and ecology",
+        "body": "Flowers develop in branched clusters and successful fruit production depends on pollination, growing conditions and management. Grafted trees can preserve desirable cultivar characteristics."
+      },
+      {
+        "title": "Practical information and safety",
+        "body": "Wash known food-grade fruit before preparation. Ripe fruit and established culinary uses of green mango are common. Sap and peel can cause contact reactions in susceptible people; do not assume leaves or kernels are safe food."
+      }
+    ],
+    "facts": [
+      "A mango is a drupe.",
+      "Grafting can preserve a selected cultivar.",
+      "Mango and cashew belong to the same plant family."
+    ],
+    "sources": [
+      {
+        "url": "https://powo.science.kew.org/",
+        "label": "Kew · Plants of the World Online"
+      },
+      {
+        "url": "https://ati.da.gov.ph/",
+        "label": "DA · Agricultural Training Institute"
+      },
+      {
+        "url": "https://www.who.int/news-room/fact-sheets/detail/food-safety",
+        "label": "WHO · Food safety"
+      }
+    ],
+    "photo": "Mango Mangifera indica fruit by Raju Kasambe DSCN2626 02.jpg",
+    "related": [
+      "papaya",
+      "jackfruit"
+    ]
+  },
+  {
+    "id": "jackfruit",
+    "title": "Jackfruit",
+    "scientific": "Artocarpus heterophyllus",
+    "category": "Biology",
+    "group": "Plants",
+    "aliases": [
+      "nangka",
+      "langka",
+      "fruit trees"
+    ],
+    "summary": "A tropical tree producing large multiple fruits used in both ripe and cooked forms.",
+    "classification": "Plantae · Rosales · Moraceae",
+    "food": "food",
+    "safety": "Known food-grade ripe flesh, cooked immature fruit and properly cooked seeds.",
+    "sections": [
+      {
+        "title": "Description and identification",
+        "body": "The tree has glossy leaves and large rough-skinned fruits often borne on the trunk or main branches. The edible portions develop from numerous flowers in a single inflorescence."
+      },
+      {
+        "title": "Habitat, biology and ecology",
+        "body": "Jackfruit is cultivated in tropical climates. Ripe flesh is sweet, while immature food-grade fruit can be used in cooked dishes. The seeds also have established culinary uses after cooking."
+      },
+      {
+        "title": "Practical information and safety",
+        "body": "Use known cultivated fruit, clean tools and safe water. Avoid spoiled material; sticky latex can complicate preparation and may cause reactions in susceptible individuals. Do not infer edibility of wild Artocarpus relatives."
+      }
+    ],
+    "facts": [
+      "Jackfruit can grow directly from the trunk, called cauliflory.",
+      "A jackfruit is a multiple fruit.",
+      "Breadfruit belongs to the same genus."
+    ],
+    "sources": [
+      {
+        "url": "https://powo.science.kew.org/",
+        "label": "Kew · Plants of the World Online"
+      },
+      {
+        "url": "https://ati.da.gov.ph/",
+        "label": "DA · Agricultural Training Institute"
+      },
+      {
+        "url": "https://www.who.int/news-room/fact-sheets/detail/food-safety",
+        "label": "WHO · Food safety"
+      }
+    ],
+    "photo": null,
+    "related": [
+      "mango",
+      "banana"
+    ]
+  },
+  {
+    "id": "bitter-gourd",
+    "title": "Bitter gourd",
+    "scientific": "Momordica charantia",
+    "category": "Biology",
+    "group": "Plants",
+    "aliases": [
+      "ampalaya",
+      "paliya",
+      "bitter melon",
+      "vegetables"
+    ],
+    "summary": "A climbing vegetable grown for its characteristically bitter immature fruit.",
+    "classification": "Plantae · Cucurbitales · Cucurbitaceae",
+    "food": "food",
+    "safety": "Food use: known cultivated immature fruit; medicinal extracts and other parts are separate.",
+    "sections": [
+      {
+        "title": "Description and identification",
+        "body": "A climbing vine with tendrils, lobed leaves, yellow flowers and warty elongated fruit. Cultivars vary widely in size and color. Wild bitter gourds and other vines require separate identification."
+      },
+      {
+        "title": "Habitat, biology and ecology",
+        "body": "The plant grows in warm conditions with suitable support. Culinary varieties are commonly harvested while immature; mature fruits can turn orange and split. Pollination is important for fruit set."
+      },
+      {
+        "title": "Practical information and safety",
+        "body": "Prepare known food-grade immature fruit using familiar recipes. Avoid treating bitter gourd as a replacement for diabetes medication. Concentrated products can have different effects from ordinary food; seek professional advice before medicinal use."
+      }
+    ],
+    "facts": [
+      "The fruit is botanically a type of pepo.",
+      "The vine climbs with tendrils.",
+      "Cultivated bitter gourds vary greatly in bitterness and shape."
+    ],
+    "sources": [
+      {
+        "url": "https://powo.science.kew.org/",
+        "label": "Kew · Plants of the World Online"
+      },
+      {
+        "url": "https://ati.da.gov.ph/",
+        "label": "DA · Agricultural Training Institute"
+      },
+      {
+        "url": "https://pitahc.gov.ph/herbs-directory/",
+        "label": "PITAHC · Medicinal herb directory"
+      }
+    ],
+    "photo": "Momordica charantia fruit, cultivated.jpg",
+    "related": [
+      "okra",
+      "lagundi"
+    ]
+  },
+  {
+    "id": "okra",
+    "title": "Okra",
+    "scientific": "Abelmoschus esculentus",
+    "category": "Biology",
+    "group": "Plants",
+    "aliases": [
+      "okra",
+      "lady's fingers",
+      "vegetables"
+    ],
+    "summary": "A warm-season vegetable grown for its tender immature pods.",
+    "classification": "Plantae · Malvales · Malvaceae",
+    "food": "food",
+    "safety": "Known cultivated immature pods; prepare using clean food-safe methods.",
+    "sections": [
+      {
+        "title": "Description and identification",
+        "body": "Okra has large lobed leaves, pale yellow flowers with dark centers and elongated ribbed pods. The pods become fibrous as they mature. Related mallows may look similar."
+      },
+      {
+        "title": "Habitat, biology and ecology",
+        "body": "The plant favors warmth and is grown for pods harvested while tender. Flowers attract pollinating insects, and mature pods dry to release seeds. Cultivar and growing conditions affect size."
+      },
+      {
+        "title": "Practical information and safety",
+        "body": "Wash known food-grade pods and prepare according to familiar culinary practices. The mucilage thickens soups and stews. Do not substitute unknown relatives based solely on leaf shape."
+      }
+    ],
+    "facts": [
+      "Okra is related to hibiscus.",
+      "The edible pod contains developing seeds.",
+      "Its mucilage gives cooked dishes a characteristic texture."
+    ],
+    "sources": [
+      {
+        "url": "https://powo.science.kew.org/",
+        "label": "Kew · Plants of the World Online"
+      },
+      {
+        "url": "https://ati.da.gov.ph/",
+        "label": "DA · Agricultural Training Institute"
+      },
+      {
+        "url": "https://www.who.int/news-room/fact-sheets/detail/food-safety",
+        "label": "WHO · Food safety"
+      }
+    ],
+    "photo": null,
+    "related": [
+      "bitter-gourd",
+      "eggplant"
+    ]
+  },
+  {
+    "id": "eggplant",
+    "title": "Eggplant",
+    "scientific": "Solanum melongena",
+    "category": "Biology",
+    "group": "Plants",
+    "aliases": [
+      "talong",
+      "aubergine",
+      "vegetables"
+    ],
+    "summary": "A cultivated nightshade grown for fruits of many shapes and colors.",
+    "classification": "Plantae · Solanales · Solanaceae",
+    "food": "food",
+    "safety": "Food use limited to known cultivated fruits; do not eat unknown nightshade plants.",
+    "sections": [
+      {
+        "title": "Description and identification",
+        "body": "The plant typically has broad leaves, purple or white flowers and glossy fruits. Purple, green, white and striped cultivars exist. Some plants have prickles on leaves or stems."
+      },
+      {
+        "title": "Habitat, biology and ecology",
+        "body": "Eggplant is grown in warm conditions and harvested at suitable maturity for culinary use. Fruit shape, skin color and flavor vary among cultivars. It is related to tomatoes and potatoes."
+      },
+      {
+        "title": "Practical information and safety",
+        "body": "Use identified food-grade fruit in established cooked dishes. Leaves and unfamiliar wild nightshades are not substitutes. Discard spoiled produce and follow normal kitchen hygiene."
+      }
+    ],
+    "facts": [
+      "Eggplant fruit is botanically a berry.",
+      "Not all cultivars are purple.",
+      "It belongs to the same genus as the potato."
+    ],
+    "sources": [
+      {
+        "url": "https://powo.science.kew.org/",
+        "label": "Kew · Plants of the World Online"
+      },
+      {
+        "url": "https://ati.da.gov.ph/",
+        "label": "DA · Agricultural Training Institute"
+      },
+      {
+        "url": "https://www.who.int/news-room/fact-sheets/detail/food-safety",
+        "label": "WHO · Food safety"
+      }
+    ],
+    "photo": null,
+    "related": [
+      "okra",
+      "bitter-gourd"
+    ]
+  },
+  {
+    "id": "rice",
+    "title": "Asian rice",
+    "scientific": "Oryza sativa",
+    "category": "Biology",
+    "group": "Plants",
+    "aliases": [
+      "palay",
+      "humay",
+      "bugas",
+      "rice",
+      "grains"
+    ],
+    "summary": "A grass cultivated for its grain and a central staple in the Philippines.",
+    "classification": "Plantae · Poales · Poaceae",
+    "food": "food",
+    "safety": "Known food-grade grain; cook and store safely.",
+    "sections": [
+      {
+        "title": "Description and identification",
+        "body": "Rice has narrow leaves, jointed stems and flowering branches called panicles. The grain is enclosed by husk structures before processing. Cultivars differ in height, maturity and grain properties."
+      },
+      {
+        "title": "Habitat, biology and ecology",
+        "body": "Rice is grown in irrigated, rainfed and other systems. Plant development includes vegetative growth, flowering and grain filling. Water and nutrient management vary by variety and site."
+      },
+      {
+        "title": "Practical information and safety",
+        "body": "Milling removes the husk and may remove outer grain layers. Cook with safe water. Refrigerate cooked rice promptly when not served immediately; prolonged warm storage can allow bacterial growth and toxin formation."
+      }
+    ],
+    "facts": [
+      "Rice is a grass.",
+      "Brown rice retains the bran layers.",
+      "Rice straw is used in some cultivated mushroom systems."
+    ],
+    "sources": [
+      {
+        "url": "https://powo.science.kew.org/",
+        "label": "Kew · Plants of the World Online"
+      },
+      {
+        "url": "https://ati.da.gov.ph/",
+        "label": "DA · Agricultural Training Institute"
+      },
+      {
+        "url": "https://www.irri.org/",
+        "label": "International Rice Research Institute"
+      },
+      {
+        "url": "https://www.who.int/news-room/fact-sheets/detail/food-safety",
+        "label": "WHO · Food safety"
+      }
+    ],
+    "photo": null,
+    "related": [
+      "straw-mushroom",
+      "plant-cells"
+    ]
+  },
+  {
+    "id": "straw-mushroom",
+    "title": "Paddy straw mushroom",
+    "scientific": "Volvariella volvacea",
+    "category": "Biology",
+    "group": "Fungi",
+    "aliases": [
+      "kabuteng saging",
+      "straw mushroom"
+    ],
+    "summary": "A tropical cultivated mushroom grown on suitable plant residues.",
+    "classification": "Fungi · Basidiomycota · Agaricales · Pluteaceae",
+    "food": "conditional",
+    "safety": "Only reliably sourced cultivated food-grade mushrooms; never identify wild specimens for eating from images.",
+    "sections": [
+      {
+        "title": "Description and identification",
+        "body": "The fruiting body can have a basal cup called a volva, gills and a cap that changes as it develops. Young stages can resemble dangerous mushrooms. These features do not establish safe identity."
+      },
+      {
+        "title": "Habitat, biology and ecology",
+        "body": "Cultivation uses known spawn and suitable substrates such as prepared agricultural residues. Temperature, cleanliness and substrate conditions affect fruiting. Wild lookalikes cannot be assumed safe."
+      },
+      {
+        "title": "Practical information and safety",
+        "body": "Obtain food-grade mushrooms from a reliable grower or supplier. Do not collect or taste unfamiliar mushrooms, especially unopened forms. Seek urgent medical advice after suspected poisoning even if symptoms are delayed."
+      }
+    ],
+    "facts": [
+      "The name refers to cultivation on straw.",
+      "The visible fruiting body produces spores.",
+      "Some deadly mushrooms also have a volva."
+    ],
+    "sources": [
+      {
+        "url": "https://serp-p.pids.gov.ph/publication/public/view?slug=advances-on-myko-pharming-of-wild-edible-mushrooms-in-the-philippines-for-the-biofunctional-food-ind",
+        "label": "PIDS research portal · Philippine edible mushroom research"
+      },
+      {
+        "url": "https://www.who.int/news-room/fact-sheets/detail/natural-toxins-in-food",
+        "label": "WHO · Natural toxins in food"
+      },
+      {
+        "url": "https://www.gbif.org/species/search",
+        "label": "GBIF · Taxonomy and distribution"
+      }
+    ],
+    "photo": null,
+    "related": [
+      "oyster-mushroom",
+      "rice"
+    ]
+  },
+  {
+    "id": "shiitake",
+    "title": "Shiitake mushroom",
+    "scientific": "Lentinula edodes",
+    "category": "Biology",
+    "group": "Fungi",
+    "aliases": [
+      "shiitake",
+      "shiitake mushroom"
+    ],
+    "summary": "A wood-decomposing fungus widely cultivated for food.",
+    "classification": "Fungi · Basidiomycota · Agaricales · Omphalotaceae",
+    "food": "conditional",
+    "safety": "Use known cultivated food-grade mushrooms and cook thoroughly.",
+    "sections": [
+      {
+        "title": "Description and identification",
+        "body": "Shiitake commonly has a brown cap, pale gills and a fibrous stem. Cap appearance varies with conditions. These features overlap with other fungi and are not a wild mushroom identification method."
+      },
+      {
+        "title": "Habitat, biology and ecology",
+        "body": "The fungus decomposes lignocellulosic material. Commercial production uses known strains on suitable logs or prepared substrates. Temperature, moisture and ventilation influence fruiting."
+      },
+      {
+        "title": "Practical information and safety",
+        "body": "Use reliably sourced cultivated mushrooms and established cooking methods. Raw or undercooked shiitake can cause skin reactions in some people. Avoid unverified medicinal claims and seek advice for suspected poisoning."
+      }
+    ],
+    "facts": [
+      "Shiitake naturally decomposes wood.",
+      "It can be cultivated on logs or prepared substrates.",
+      "Its name is associated with a host tree and the Japanese word for mushroom."
+    ],
+    "sources": [
+      {
+        "url": "https://serp-p.pids.gov.ph/publication/public/view?slug=advances-on-myko-pharming-of-wild-edible-mushrooms-in-the-philippines-for-the-biofunctional-food-ind",
+        "label": "PIDS research portal · Philippine edible mushroom research"
+      },
+      {
+        "url": "https://www.who.int/news-room/fact-sheets/detail/natural-toxins-in-food",
+        "label": "WHO · Natural toxins in food"
+      },
+      {
+        "url": "https://www.gbif.org/species/search",
+        "label": "GBIF · Taxonomy and distribution"
+      }
+    ],
+    "photo": null,
+    "related": [
+      "oyster-mushroom",
+      "straw-mushroom"
+    ]
+  },
+  {
+    "id": "wood-ear",
+    "title": "Wood ear fungi",
+    "scientific": "Auricularia spp.",
+    "category": "Biology",
+    "group": "Fungi",
+    "aliases": [
+      "tengang daga",
+      "wood ear",
+      "black fungus"
+    ],
+    "summary": "A group of jelly-like fungi with several cultivated food species.",
+    "classification": "Fungi · Basidiomycota · Auriculariales · Auriculariaceae",
+    "food": "conditional",
+    "safety": "Known commercial edible species only; do not forage from this description.",
+    "sections": [
+      {
+        "title": "Description and identification",
+        "body": "Fruiting bodies often appear thin, ear-shaped or irregularly folded and gelatinous when moist. Several species and other jelly fungi can resemble one another; common names do not establish identity."
+      },
+      {
+        "title": "Habitat, biology and ecology",
+        "body": "Many wood ears grow on woody material and help decompose it. Their texture changes with hydration. Cultivated strains can be produced under controlled conditions using prepared substrates."
+      },
+      {
+        "title": "Practical information and safety",
+        "body": "Use packaged food-grade mushrooms following storage, rehydration and cooking directions. Discard spoiled or improperly stored material. Never assume that a wild ear-shaped fungus is safe to eat."
+      }
+    ],
+    "facts": [
+      "Wood ears become more flexible when hydrated.",
+      "They are fungi rather than plants.",
+      "Several different species are sold under the name wood ear."
+    ],
+    "sources": [
+      {
+        "url": "https://serp-p.pids.gov.ph/publication/public/view?slug=advances-on-myko-pharming-of-wild-edible-mushrooms-in-the-philippines-for-the-biofunctional-food-ind",
+        "label": "PIDS research portal · Philippine edible mushroom research"
+      },
+      {
+        "url": "https://www.who.int/news-room/fact-sheets/detail/natural-toxins-in-food",
+        "label": "WHO · Natural toxins in food"
+      },
+      {
+        "url": "https://www.gbif.org/species/search",
+        "label": "GBIF · Taxonomy and distribution"
+      }
+    ],
+    "photo": null,
+    "related": [
+      "shiitake",
+      "bread-mold"
+    ]
   }
 ];
 export const entryPath=(id:string)=>'#/encyclopedia/'+id;

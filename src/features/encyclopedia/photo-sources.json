@@ -121,5 +121,29 @@
   {
     "id": "tyrannosaurus",
     "file": "Tyrannosaurus rex from above.jpg"
+  },
+  {
+    "id": "yellow-vented-bulbul",
+    "file": "Yellow Vented Bulbul Pycnonotus goiavier.jpg"
+  },
+  {
+    "id": "tamaraw",
+    "file": "The Philippine Tamaraw (Bubalus Mindorensis).jpg"
+  },
+  {
+    "id": "philippine-colugo",
+    "file": "Philippine flying lemur (Cynocephalus volans) Bohol.jpg"
+  },
+  {
+    "id": "narra",
+    "file": "Narra tree (Pterocarpus indicus).jpg"
+  },
+  {
+    "id": "mango",
+    "file": "Mango Mangifera indica fruit by Raju Kasambe DSCN2626 02.jpg"
+  },
+  {
+    "id": "bitter-gourd",
+    "file": "Momordica charantia fruit, cultivated.jpg"
   }
 ]
