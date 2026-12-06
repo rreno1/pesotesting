@@ -114,6 +114,7 @@ async function run(){
    await input.press('ArrowDown');await input.press('Enter');
    await card.getByText('Hilongos town center, Leyte',{exact:true}).waitFor();
    await page.getByRole('img',{name:/Hilongos town center.* offline streets/}).waitFor();
+   await page.waitForFunction(()=>{const v=document.querySelector('.offline-map-canvas').getAttribute('viewBox').split(' ').map(Number);return Math.abs(v[0]+v[2]/2-124.745)<1e-7&&Math.abs(v[1]+v[3]/2+10.373)<1e-7});
    // A tap is a geographic selection, not a snap to a nearby street or city.
    const point=await map.evaluate(el=>{const box=el.getBoundingClientRect(),p=el.createSVGPoint();p.x=Math.round(box.left+box.width*.50);p.y=Math.round(box.top+box.height*.60);const q=p.matrixTransform(el.getScreenCTM().inverse());return {screenX:p.x,screenY:p.y,lon:q.x,lat:-q.y};});
    await page.mouse.click(point.screenX,point.screenY);
@@ -130,6 +131,12 @@ async function run(){
    await zoomTo(.04);
    assert.equal(await page.locator('.offline-map-world').count(),0);
    assert.equal(await page.locator('[data-layer=local-coastline]').count(),1);
+   await page.waitForFunction(()=>{const v=document.querySelector('.offline-map-canvas').getAttribute('viewBox').split(' ').map(Number);return Math.abs(v[0]+v[2]/2-124.748456)<1e-7&&Math.abs(v[1]+v[3]/2+10.375123)<1e-7});
+   const beforeDrag=await map.getAttribute('viewBox');
+   const drag=await map.boundingBox();
+   await page.mouse.move(drag.x+drag.width*.35,drag.y+drag.height*.65);
+   await page.mouse.down();await page.mouse.move(drag.x+drag.width*.45,drag.y+drag.height*.65,{steps:12});await page.mouse.up();
+   assert.notEqual(await map.getAttribute('viewBox'),beforeDrag);
    await input.fill('zz-no-such-location');
    await page.getByText('No matching place in the offline map.').waitFor();
    await input.press('Escape');assert.equal(await input.getAttribute('aria-expanded'),'false');

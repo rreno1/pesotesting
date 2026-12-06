@@ -12,6 +12,7 @@ import {lookupLocation, type LocationDetails} from './location-details';
 import {maritimeLines, maritimeLegend} from './maritime';
 import {parseCoordinate} from './coordinates';
 import {SpatialIndex,type Bounds} from './spatial-index';
+import {useDetailedCoastline} from './coastline';
 import './offline-map.css';
 
 type Point=[number,number];
@@ -146,7 +147,8 @@ export function OfflineMap(){
  const bounds:Bounds=[view.x,view.y,view.x+view.w,view.y+view.h];
  // Never magnify kilometre-generalized coastline into a street-level shoreline.
  const streetScale=pixel<.0002;
- const coastDetail=streetScale?roadCatalog.filter(([,p,r])=>{const [w,s,e,n]=p.bounds;return !!r.layers[3]&&w<=bounds[2]&&e>=bounds[0]&&-n<=bounds[3]&&-s>=bounds[1]}):[];
+ const fullCoast=useDetailedCoastline(bounds,streetScale);
+ const coastDetail=streetScale&&!fullCoast?roadCatalog.filter(([,p,r])=>{const [w,s,e,n]=p.bounds;return !!r.layers[3]&&w<=bounds[2]&&e>=bounds[0]&&-n<=bounds[3]&&-s>=bounds[1]}):[];
  const land=useMemo(()=>streetScale?[]:(view.w>48||!mediumIndex?worldIndex:mediumIndex).query([view.x,view.y,view.x+view.w,view.y+view.h]),[view,mediumIndex,streetScale]);
  const cities=useMemo(()=>{
   if(pilot||view.w>115)return [] as City[];
@@ -300,7 +302,7 @@ export function OfflineMap(){
       </g>)}
      </g>
      <MaritimeLayer/>
-     {streetScale&&<g data-layer="local-coastline">{coastDetail.map(([key,,r])=><StaticLine key={key} d={r.layers[3]} className="offline-map-coast-detail"/>)}</g>}
+     {streetScale&&<g data-layer="local-coastline">{fullCoast?fullCoast.paths.map(row=><StaticLine key={row.id} d={row.path} className="offline-map-coast-detail"/>):coastDetail.map(([key,,r])=><StaticLine key={key} d={r.layers[3]} className="offline-map-coast-detail"/>)}</g>}
      {pilot&&<g data-layer="philippine-streets">
       {[2,1,0].map(k=><StaticLine key={k} d={roads.layers[k]} className={'offline-map-road road-'+k}/>)}
       {details&&<path d={details.d} className="offline-map-highlight" vectorEffect="non-scaling-stroke"/>}
@@ -326,7 +328,7 @@ export function OfflineMap(){
     </aside>
     <div className="offline-map-credit">
      <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap</a><a href="https://www.geonames.org/about.html">GeoNames</a>
-     <button type="button" onClick={download}>Source data</button><span className="offline-map-maritime-credit">{maritimeLegend}</span><span className="offline-map-coast-status">{streetScale?(coastDetail.length?'Local OSM shoreline · partial':'Detailed shoreline unavailable'):'Generalized coastline · overview only'}</span><span className="offline-map-safety">Reference map · not for navigation</span>
+     <button type="button" onClick={download}>Source data</button><span className="offline-map-maritime-credit">{maritimeLegend}</span><span className="offline-map-coast-status">{streetScale?(fullCoast?'Full source resolution · '+fullCoast.source:coastDetail.length?'Local OSM shoreline · partial':'Detailed shoreline unavailable'):'Generalized coastline · overview only'}</span><span className="offline-map-safety">Reference map · not for navigation</span>
     </div>
   </div>
  </main>;
