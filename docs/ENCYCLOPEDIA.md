@@ -17,3 +17,7 @@ Added 22 entries across birds, mammals, reptiles, fish, amphibians, insects, pla
 ## Biology expansion — third edition
 
 Added 26 original entries, bringing the library to 64 entries, 206 article sections and 192 fun facts. Includes Samar/Leyte reptiles, marine ecology, Philippine medicinal plants, cellular biology, inheritance, evolution, human organ systems and prehistoric life. Medical and wildlife content is educational, with conservative encounter precautions; no harvesting, snake handling, herbal dosing, or diagnosis instructions. 7 new Commons filenames were selected for build-time attribution and license checks. All related article IDs validated. Runtime remains offline-only; no reader API or external navigation added. Specialist validation and browser tests remain pending.
+
+## Biology fourth edition
+
+Added 15 entries, all eleven major human organ systems now represented, plus separate blood and liver articles, mitosis, meiosis, plant tissues, trophic ecology, gecko and field observation. Added 17 original accessible SVG process schematics rendered locally in the reader and thumbnail when no photograph is available. These are simplified flow diagrams, not anatomical plates. Source references include OpenStax A&P and Biology. All article relationships checked. Offline contract unchanged. Browser execution and expert review remain pending.

@@ -3254,6 +3254,766 @@ export const entries:Entry[]=[
       "tyrannosaurus",
       "dinosaurs"
     ]
+  },
+  {
+    "id": "human-digestion",
+    "title": "Human digestive system",
+    "scientific": "Gastrointestinal physiology",
+    "category": "Biology",
+    "group": "Human anatomy",
+    "aliases": [
+      "stomach",
+      "intestines",
+      "liver",
+      "pancreas",
+      "digestion"
+    ],
+    "summary": "Transforms food into absorbable nutrients and removes unabsorbed material.",
+    "classification": "Human anatomy · Digestive physiology",
+    "food": "not-applicable",
+    "safety": "Educational reference, not individualized medical or identification advice.",
+    "sections": [
+      {
+        "title": "Anatomical pathway",
+        "body": "Food passes from the mouth through the pharynx and esophagus to the stomach, small intestine and large intestine, then exits through the rectum and anus. Accessory organs include salivary glands, liver, gallbladder and pancreas. Food does not pass through these accessory organs."
+      },
+      {
+        "title": "Mechanical and chemical digestion",
+        "body": "Chewing breaks food into smaller pieces. Stomach muscles mix it with acidic secretions, while enzymes break down particular molecules. In the small intestine, pancreatic secretions and bile support digestion. Bile helps disperse fats; it is not itself a digestive enzyme."
+      },
+      {
+        "title": "Absorption and elimination",
+        "body": "The small intestine has folds, villi and microvilli that increase surface area. Many absorbed nutrients enter blood, while much absorbed dietary fat enters lymphatic vessels first. The large intestine absorbs remaining water and electrolytes and contains diverse microbes."
+      },
+      {
+        "title": "Coordination",
+        "body": "Smooth muscle contractions move and mix contents. Hormonal and neural signals coordinate secretion and movement. Think of the system as a processing line with separate stations rather than a single stomach that performs every task. Severe abdominal pain, persistent vomiting or bleeding warrant medical assessment."
+      }
+    ],
+    "facts": [
+      "Most nutrient absorption occurs in the small intestine.",
+      "The liver makes bile; the gallbladder stores and concentrates it.",
+      "The small intestine is longer than the large intestine."
+    ],
+    "sources": [
+      {
+        "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/23-1-overview-of-the-digestive-system",
+        "label": "OpenStax · Anatomy and Physiology 2e"
+      }
+    ],
+    "photo": null,
+    "related": [
+      "human-liver",
+      "human-endocrine",
+      "human-heart"
+    ]
+  },
+  {
+    "id": "human-skeleton",
+    "title": "Human skeletal system",
+    "scientific": "Osteology",
+    "category": "Biology",
+    "group": "Human anatomy",
+    "aliases": [
+      "bones",
+      "skeleton",
+      "joints",
+      "marrow"
+    ],
+    "summary": "Living bones and associated structures support the body, protect organs and enable movement.",
+    "classification": "Human anatomy · Skeletal physiology",
+    "food": "not-applicable",
+    "safety": "Educational reference, not individualized medical or identification advice.",
+    "sections": [
+      {
+        "title": "Organization",
+        "body": "The axial skeleton includes the skull, vertebral column and thoracic cage. The appendicular skeleton includes the limbs and their girdles. Bones vary in form, from long limb bones to flat plates of the skull."
+      },
+      {
+        "title": "Living tissue",
+        "body": "Bone contains a mineralized extracellular matrix and living cells. Compact and trabecular bone have different architecture, balancing support and mass. Remodeling continually replaces tissue in response to physiological conditions."
+      },
+      {
+        "title": "Joints and protection",
+        "body": "Joints connect skeletal elements; mobility varies with their structure. Cartilage can reduce friction at articular surfaces. Ligaments connect bones, while tendons attach muscle to bone. The skeleton protects delicate organs and provides leverage for movement."
+      },
+      {
+        "title": "Marrow and minerals",
+        "body": "Red marrow produces blood cells. Bone also participates in mineral storage and regulation. A suspected fracture should be assessed professionally; do not attempt to straighten a deformed limb yourself."
+      }
+    ],
+    "facts": [
+      "A typical adult skeleton has 206 bones, with individual variation.",
+      "Bone is living tissue that remodels.",
+      "The smallest bones are found in the middle ear."
+    ],
+    "sources": [
+      {
+        "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/6-1-the-functions-of-the-skeletal-system",
+        "label": "OpenStax · Anatomy and Physiology 2e"
+      }
+    ],
+    "photo": null,
+    "related": [
+      "human-muscles",
+      "human-blood"
+    ]
+  },
+  {
+    "id": "human-muscles",
+    "title": "Human muscular system",
+    "scientific": "Muscle physiology",
+    "category": "Biology",
+    "group": "Human anatomy",
+    "aliases": [
+      "muscle",
+      "tendon",
+      "actin",
+      "myosin"
+    ],
+    "summary": "Contractile tissues generate movement, maintain posture and contribute to heat production.",
+    "classification": "Human anatomy · Muscle physiology",
+    "food": "not-applicable",
+    "safety": "Educational reference, not individualized medical or identification advice.",
+    "sections": [
+      {
+        "title": "Three muscle types",
+        "body": "Skeletal muscle usually moves the skeleton under voluntary control. Cardiac muscle forms the contractile tissue of the heart. Smooth muscle occurs in structures such as blood vessels and the digestive tract, where contraction is usually involuntary."
+      },
+      {
+        "title": "How contraction occurs",
+        "body": "In skeletal muscle, actin and myosin filaments interact using energy from ATP, shortening sarcomeres. Calcium signals regulate the interaction. Motor neurons activate groups of muscle fibers called motor units. Different muscles recruit these units to produce suitable force."
+      },
+      {
+        "title": "Movement and cooperation",
+        "body": "Muscles pull through tendons and work across joints. A muscle does not push a bone directly; opposing muscle groups and external forces contribute to reverse movement. The biceps and triceps illustrate this cooperation at the elbow."
+      },
+      {
+        "title": "Function and adaptation",
+        "body": "Muscle activity contributes to heat generation. Training and inactivity influence strength and endurance over time. Recovery, nutrition and medical conditions affect adaptation. Persistent weakness or severe muscle pain requires appropriate medical evaluation."
+      }
+    ],
+    "facts": [
+      "Cardiac muscle has specialized connections coordinating contractions.",
+      "A tendon is connective tissue, not muscle.",
+      "Muscles can generate force without visibly changing length."
+    ],
+    "sources": [
+      {
+        "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/10-1-overview-of-muscle-tissues",
+        "label": "OpenStax · Anatomy and Physiology 2e"
+      }
+    ],
+    "photo": null,
+    "related": [
+      "human-skeleton",
+      "human-nervous-system",
+      "cell-biology"
+    ]
+  },
+  {
+    "id": "human-endocrine",
+    "title": "Human endocrine system",
+    "scientific": "Hormonal regulation",
+    "category": "Biology",
+    "group": "Human anatomy",
+    "aliases": [
+      "hormones",
+      "thyroid",
+      "insulin",
+      "pituitary",
+      "adrenal"
+    ],
+    "summary": "Hormone-producing tissues coordinate metabolism, growth, reproduction and internal balance.",
+    "classification": "Human anatomy · Endocrine physiology",
+    "food": "not-applicable",
+    "safety": "Educational reference, not individualized medical or identification advice.",
+    "sections": [
+      {
+        "title": "Chemical communication",
+        "body": "Endocrine cells release hormones into surrounding fluid and circulation. Target cells respond through compatible receptors. Hormonal effects can be rapid or prolonged, depending on the signal and mechanism."
+      },
+      {
+        "title": "Major organs",
+        "body": "The pituitary, thyroid, parathyroids, adrenal glands, pancreatic islets and gonads participate in endocrine regulation. Other organs also release signaling substances. The hypothalamus connects neural and endocrine regulation."
+      },
+      {
+        "title": "Feedback regulation",
+        "body": "A negative feedback loop can reduce a stimulus after a regulated variable changes. For example, after a meal, rising blood glucose stimulates insulin secretion; insulin supports glucose uptake in many tissues and storage. Glucagon contributes to maintaining glucose availability between meals."
+      },
+      {
+        "title": "Why context matters",
+        "body": "Hormones act within interacting networks rather than as independent on-off switches. Symptoms alone cannot identify a hormonal imbalance. Medical diagnosis may require history, examination and appropriately timed laboratory tests."
+      }
+    ],
+    "facts": [
+      "The pancreas has both endocrine and digestive functions.",
+      "Hormones act on cells with suitable receptors.",
+      "Feedback loops help stabilize internal conditions."
+    ],
+    "sources": [
+      {
+        "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/17-1-an-overview-of-the-endocrine-system",
+        "label": "OpenStax · Anatomy and Physiology 2e"
+      }
+    ],
+    "photo": null,
+    "related": [
+      "human-digestion",
+      "human-kidneys",
+      "human-reproduction"
+    ]
+  },
+  {
+    "id": "human-immune",
+    "title": "Lymphatic and immune systems",
+    "scientific": "Immunology",
+    "category": "Biology",
+    "group": "Human anatomy",
+    "aliases": [
+      "lymph",
+      "immune",
+      "antibodies",
+      "spleen",
+      "lymph nodes"
+    ],
+    "summary": "A network of vessels, organs and cells that returns tissue fluid and supports defense.",
+    "classification": "Human anatomy · Lymphatic and immune physiology",
+    "food": "not-applicable",
+    "safety": "Educational reference, not individualized medical or identification advice.",
+    "sections": [
+      {
+        "title": "Lymphatic drainage",
+        "body": "Fluid leaving blood capillaries enters tissue spaces. Lymphatic capillaries collect excess interstitial fluid and return it to the circulation through vessels and ducts. Valves and body movement help lymph flow."
+      },
+      {
+        "title": "Organs and immune cells",
+        "body": "Lymph nodes filter lymph and provide environments for immune-cell interactions. The spleen monitors blood, while the thymus supports T-cell maturation. Bone marrow produces blood cells, including precursors of immune cells."
+      },
+      {
+        "title": "Innate and adaptive immunity",
+        "body": "Innate defenses include barriers and rapid responses to threats. Adaptive responses involve B and T lymphocytes recognizing particular targets. Some B cells produce antibodies, and memory responses can improve protection during later encounters."
+      },
+      {
+        "title": "Health and prevention",
+        "body": "Inflammation is a coordinated response, not synonymous with infection. Vaccination can prepare adaptive immunity against specific pathogens. Immune function is complex; no single food or supplement can guarantee protection. Severe allergic reactions or rapidly worsening illness require urgent care."
+      }
+    ],
+    "facts": [
+      "The spleen filters blood rather than lymph.",
+      "Lymphatic vessels absorb much dietary fat from the intestine.",
+      "Adaptive immunity can generate memory cells."
+    ],
+    "sources": [
+      {
+        "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/21-1-anatomy-of-the-lymphatic-and-immune-systems",
+        "label": "OpenStax · Anatomy and Physiology 2e"
+      }
+    ],
+    "photo": null,
+    "related": [
+      "human-blood",
+      "bacteria",
+      "viruses"
+    ]
+  },
+  {
+    "id": "human-skin",
+    "title": "Human skin and integumentary system",
+    "scientific": "Integumentary physiology",
+    "category": "Biology",
+    "group": "Human anatomy",
+    "aliases": [
+      "skin",
+      "hair",
+      "nails",
+      "sweat",
+      "epidermis"
+    ],
+    "summary": "The body's outer covering protects tissues, senses the environment and helps regulate temperature.",
+    "classification": "Human anatomy · Integumentary physiology",
+    "food": "not-applicable",
+    "safety": "Educational reference, not individualized medical or identification advice.",
+    "sections": [
+      {
+        "title": "Layers",
+        "body": "The epidermis forms the outer barrier and lacks blood vessels. The dermis underneath contains vessels, nerves, hair follicles and glands. Subcutaneous tissue beneath the skin helps cushion and insulate the body but is not strictly part of the skin itself."
+      },
+      {
+        "title": "Barrier and sensation",
+        "body": "Keratin-rich outer cells and lipids limit water loss and entry of harmful substances. Sensory receptors and nerve endings respond to touch, pressure, temperature and potentially damaging stimuli. Skin pigmentation involves melanin, which provides some ultraviolet protection but does not eliminate sun damage."
+      },
+      {
+        "title": "Temperature regulation",
+        "body": "Sweat evaporation can remove heat. Changes in skin blood flow influence heat transfer. High humidity reduces evaporation efficiency, which helps explain why humid weather can increase heat stress."
+      },
+      {
+        "title": "Care and repair",
+        "body": "After injury, coordinated cellular processes restore the barrier to varying degrees. Clean minor wounds appropriately and seek medical care for deep wounds, extensive burns or signs of infection. Do not diagnose a rash solely from a photograph."
+      }
+    ],
+    "facts": [
+      "The epidermis has no blood vessels.",
+      "Sweat cooling depends on evaporation.",
+      "Hair and nails contain keratin."
+    ],
+    "sources": [
+      {
+        "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/5-1-layers-of-the-skin",
+        "label": "OpenStax · Anatomy and Physiology 2e"
+      }
+    ],
+    "photo": null,
+    "related": [
+      "human-immune",
+      "human-nervous-system",
+      "human-blood"
+    ]
+  },
+  {
+    "id": "human-reproduction",
+    "title": "Human reproductive system",
+    "scientific": "Reproductive physiology",
+    "category": "Biology",
+    "group": "Human anatomy",
+    "aliases": [
+      "ovary",
+      "testis",
+      "uterus",
+      "gametes",
+      "fertilization"
+    ],
+    "summary": "Organ systems that produce gametes and support reproduction and development.",
+    "classification": "Human anatomy · Reproductive physiology",
+    "food": "not-applicable",
+    "safety": "Educational reference, not individualized medical or identification advice.",
+    "sections": [
+      {
+        "title": "Gametes and reproductive anatomy",
+        "body": "Testes produce sperm and hormones; ovaries produce oocytes and hormones. Reproductive ducts and associated organs support transport and reproductive function. The uterus supports pregnancy, while other reproductive structures have distinct roles. Anatomical and developmental variation exists."
+      },
+      {
+        "title": "Hormonal coordination",
+        "body": "The hypothalamus, pituitary and gonads exchange hormonal signals. Ovarian cycles involve follicle development, possible ovulation and changes in the uterine lining. Sperm production also depends on hormonal regulation and local testicular conditions."
+      },
+      {
+        "title": "Fertilization and development",
+        "body": "Fertilization combines genetic material from gametes to form a zygote. Early cell divisions produce an embryo that may implant in the uterine lining. During pregnancy, the placenta supports exchange between maternal and fetal circulations without ordinary direct mixing of their blood."
+      },
+      {
+        "title": "Health literacy",
+        "body": "Anatomical education does not substitute for reproductive health care, contraception counseling or assessment of fertility. Persistent pain, unusual bleeding or concerns during pregnancy warrant appropriate medical guidance."
+      }
+    ],
+    "facts": [
+      "Gametes normally carry one chromosome set.",
+      "The placenta is a temporary organ.",
+      "Reproductive and endocrine systems are closely coordinated."
+    ],
+    "sources": [
+      {
+        "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/27-1-anatomy-and-physiology-of-the-male-reproductive-system",
+        "label": "OpenStax · Anatomy and Physiology 2e"
+      },
+      {
+        "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/27-2-anatomy-and-physiology-of-the-female-reproductive-system",
+        "label": "OpenStax · Reproductive anatomy"
+      }
+    ],
+    "photo": null,
+    "related": [
+      "human-endocrine",
+      "meiosis",
+      "inheritance"
+    ]
+  },
+  {
+    "id": "human-blood",
+    "title": "Human blood and its components",
+    "scientific": "Hematology",
+    "category": "Biology",
+    "group": "Human anatomy",
+    "aliases": [
+      "plasma",
+      "red blood cells",
+      "platelets",
+      "hemoglobin"
+    ],
+    "summary": "A circulating connective tissue that transports substances and contributes to defense and clotting.",
+    "classification": "Human anatomy · Blood physiology",
+    "food": "not-applicable",
+    "safety": "Educational reference, not individualized medical or identification advice.",
+    "sections": [
+      {
+        "title": "Components",
+        "body": "Plasma is the liquid portion containing water, proteins and dissolved substances. Formed elements include red blood cells, white blood cells and platelets. Their proportions and concentrations are measured in clinical blood tests."
+      },
+      {
+        "title": "Oxygen transport",
+        "body": "Red blood cells contain hemoglobin, a protein that binds oxygen. Mature human red cells lack nuclei, which helps accommodate hemoglobin but limits their ability to repair themselves. They are replaced continually from marrow."
+      },
+      {
+        "title": "Defense and clotting",
+        "body": "White blood cells include multiple types with distinct immune functions. Platelets and coagulation proteins participate in limiting blood loss after vessel injury. Clot formation is regulated because inappropriate clotting can also cause harm."
+      },
+      {
+        "title": "Blood groups",
+        "body": "ABO and Rh antigens matter in transfusion and some pregnancy-related situations. Compatibility involves laboratory testing and more than a simple donor-recipient chart. Never attempt unsupervised blood transfusion."
+      }
+    ],
+    "facts": [
+      "Mature human red blood cells usually lack nuclei.",
+      "Platelets are cell fragments.",
+      "Plasma is mostly water."
+    ],
+    "sources": [
+      {
+        "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/18-1-an-overview-of-blood",
+        "label": "OpenStax · Anatomy and Physiology 2e"
+      }
+    ],
+    "photo": null,
+    "related": [
+      "human-heart",
+      "human-immune",
+      "human-skeleton"
+    ]
+  },
+  {
+    "id": "human-liver",
+    "title": "Human liver and bile",
+    "scientific": "Hepatic physiology",
+    "category": "Biology",
+    "group": "Human anatomy",
+    "aliases": [
+      "liver",
+      "bile",
+      "gallbladder",
+      "metabolism"
+    ],
+    "summary": "An organ that processes absorbed substances, synthesizes proteins and produces bile.",
+    "classification": "Human anatomy · Digestive and metabolic physiology",
+    "food": "not-applicable",
+    "safety": "Educational reference, not individualized medical or identification advice.",
+    "sections": [
+      {
+        "title": "Location and circulation",
+        "body": "The liver lies mainly in the upper right abdomen. It receives blood from the hepatic artery and the portal vein, which carries absorbed substances from digestive organs. Blood passes through specialized microscopic channels before leaving through hepatic veins."
+      },
+      {
+        "title": "Metabolic roles",
+        "body": "Liver cells help regulate nutrient storage and availability, process many substances and synthesize important plasma proteins. They convert nitrogen-containing waste into urea, which the kidneys can excrete. These coordinated processes are more complex than a generic detox filter."
+      },
+      {
+        "title": "Bile and digestion",
+        "body": "Bile made by the liver travels through ducts; the gallbladder stores and concentrates it. Bile salts help disperse fats into small droplets, increasing access for digestive enzymes. Bile also carries certain waste products."
+      },
+      {
+        "title": "Health context",
+        "body": "Liver function cannot be assessed by symptoms alone. Jaundice, severe abdominal pain or confusion may need prompt evaluation. Avoid unverified detox remedies or excessive doses of medications and supplements."
+      }
+    ],
+    "facts": [
+      "The liver produces bile.",
+      "Portal blood carries nutrients absorbed from the gut.",
+      "The liver makes many circulating proteins."
+    ],
+    "sources": [
+      {
+        "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/23-6-accessory-organs-in-digestion-the-liver-pancreas-and-gallbladder",
+        "label": "OpenStax · Anatomy and Physiology 2e"
+      }
+    ],
+    "photo": null,
+    "related": [
+      "human-digestion",
+      "human-kidneys",
+      "human-blood"
+    ]
+  },
+  {
+    "id": "mitosis",
+    "title": "Mitosis and the cell cycle",
+    "scientific": "Cell division",
+    "category": "Biology",
+    "group": "Cellular biology & Genetics",
+    "aliases": [
+      "mitosis",
+      "cell cycle",
+      "chromatid",
+      "cytokinesis"
+    ],
+    "summary": "A process that separates duplicated chromosomes during eukaryotic cell division.",
+    "classification": "Biology · Cell cycle",
+    "food": "not-applicable",
+    "safety": "Educational reference, not individualized medical or identification advice.",
+    "sections": [
+      {
+        "title": "Before division",
+        "body": "During interphase a cell grows and performs its functions. DNA is duplicated during S phase, creating paired sister chromatids. Regulatory checkpoints help coordinate progression and detect problems."
+      },
+      {
+        "title": "Stages",
+        "body": "Prophase organizes condensed chromosomes and spindle structures. During metaphase, chromosomes align; in anaphase, sister chromatids separate toward opposite poles. Telophase reorganizes daughter nuclei. Cytokinesis divides the cytoplasm, commonly overlapping late mitosis."
+      },
+      {
+        "title": "Purpose and limitations",
+        "body": "Mitosis normally maintains chromosome-set number in daughter nuclei, supporting growth and tissue renewal. It differs from meiosis, which reduces chromosome-set number. A diagram often shows only a few chromosomes to make movement clear; actual cells may have many."
+      }
+    ],
+    "facts": [
+      "DNA replication happens before mitosis.",
+      "Mitosis separates sister chromatids.",
+      "Cytokinesis divides the cytoplasm."
+    ],
+    "sources": [
+      {
+        "url": "https://openstax.org/books/biology-2e/pages/10-2-the-cell-cycle",
+        "label": "OpenStax · Biology 2e"
+      }
+    ],
+    "photo": null,
+    "related": [
+      "cell-biology",
+      "dna",
+      "meiosis"
+    ]
+  },
+  {
+    "id": "meiosis",
+    "title": "Meiosis and genetic diversity",
+    "scientific": "Reduction division",
+    "category": "Biology",
+    "group": "Cellular biology & Genetics",
+    "aliases": [
+      "meiosis",
+      "crossing over",
+      "haploid",
+      "gamete"
+    ],
+    "summary": "Two nuclear divisions following one DNA replication reduce chromosome-set number.",
+    "classification": "Biology · Sexual reproduction",
+    "food": "not-applicable",
+    "safety": "Educational reference, not individualized medical or identification advice.",
+    "sections": [
+      {
+        "title": "Starting condition",
+        "body": "A typical diploid cell has two homologous sets of chromosomes. DNA replicates once before meiosis. Homologous chromosomes pair during prophase I, and crossing over can exchange DNA between them."
+      },
+      {
+        "title": "Two divisions",
+        "body": "In meiosis I homologous chromosomes separate, reducing the number of chromosome sets. In meiosis II sister chromatids separate. There is no second round of DNA replication between these divisions."
+      },
+      {
+        "title": "Variation and reproduction",
+        "body": "Independent assortment and recombination generate new combinations of inherited material. In many textbook models, one diploid cell produces four haploid products, but the products need not all become functional gametes. Fertilization combines chromosome sets from gametes."
+      }
+    ],
+    "facts": [
+      "Meiosis involves two divisions after one DNA replication.",
+      "Crossing over can create new allele combinations.",
+      "Human gametes normally contain 23 chromosomes."
+    ],
+    "sources": [
+      {
+        "url": "https://openstax.org/books/biology-2e/pages/11-1-the-process-of-meiosis",
+        "label": "OpenStax · Biology 2e"
+      }
+    ],
+    "photo": null,
+    "related": [
+      "mitosis",
+      "inheritance",
+      "human-reproduction"
+    ]
+  },
+  {
+    "id": "plant-cells",
+    "title": "Plant cells and tissues",
+    "scientific": "Plant anatomy",
+    "category": "Biology",
+    "group": "Foundations",
+    "aliases": [
+      "chloroplast",
+      "xylem",
+      "phloem",
+      "vacuole",
+      "cell wall"
+    ],
+    "summary": "Specialized plant cells and tissue networks support growth, transport and photosynthesis.",
+    "classification": "Biology · Plant structure",
+    "food": "not-applicable",
+    "safety": "Educational reference, not individualized medical or identification advice.",
+    "sections": [
+      {
+        "title": "Cell features",
+        "body": "Many plant cells have a cellulose-rich wall outside the cell membrane. A large central vacuole helps regulate water and internal pressure. Photosynthetic cells often contain chloroplasts; not every plant cell contains them."
+      },
+      {
+        "title": "Tissues",
+        "body": "Dermal tissues provide protection, ground tissues carry out functions such as photosynthesis and storage, and vascular tissues transport substances. Xylem conducts water and dissolved minerals; phloem transports organic compounds between sources and sinks."
+      },
+      {
+        "title": "Growth",
+        "body": "Meristems contain dividing cells that contribute to growth. Cells then differentiate according to position and developmental signals. Plant structures integrate environmental responses with transport and energy capture."
+      }
+    ],
+    "facts": [
+      "Roots generally do not need chloroplasts to function.",
+      "Xylem and phloem have different transport roles.",
+      "A plant cell wall is outside the plasma membrane."
+    ],
+    "sources": [
+      {
+        "url": "https://openstax.org/books/biology-2e/pages/30-1-the-plant-body",
+        "label": "OpenStax · Biology 2e"
+      }
+    ],
+    "photo": null,
+    "related": [
+      "cell-biology",
+      "photosynthesis",
+      "malunggay"
+    ]
+  },
+  {
+    "id": "food-webs",
+    "title": "Food chains and food webs",
+    "scientific": "Trophic ecology",
+    "category": "Biology",
+    "group": "Foundations",
+    "aliases": [
+      "food chain",
+      "producer",
+      "consumer",
+      "decomposer"
+    ],
+    "summary": "Models of feeding relationships and energy movement through ecosystems.",
+    "classification": "Biology · Ecology",
+    "food": "not-applicable",
+    "safety": "Educational reference, not individualized medical or identification advice.",
+    "sections": [
+      {
+        "title": "Producers and consumers",
+        "body": "Primary producers capture energy to build organic compounds. Consumers obtain organic material by eating other organisms. A decomposer obtains resources from dead organic matter and helps recycle nutrients."
+      },
+      {
+        "title": "From chain to network",
+        "body": "A chain illustrates one route of energy transfer; a web contains multiple interconnected routes. An omnivore may occupy different trophic positions depending on the food consumed. Energy is lost as heat during metabolism, so less energy is available for successive trophic levels."
+      },
+      {
+        "title": "Philippine example",
+        "body": "In a mangrove ecosystem, organic material and photosynthetic organisms support invertebrates and fish, which in turn support larger predators. Decomposers process organic matter. Actual food webs vary by season, place and species; the simple diagram is not a complete local survey."
+      }
+    ],
+    "facts": [
+      "Energy flows through ecosystems while nutrients can cycle.",
+      "Omnivores can feed at several trophic levels.",
+      "Decomposers operate throughout food webs."
+    ],
+    "sources": [
+      {
+        "url": "https://openstax.org/books/biology-2e/pages/46-2-energy-flow-through-ecosystems",
+        "label": "OpenStax · Biology 2e"
+      }
+    ],
+    "photo": null,
+    "related": [
+      "mangroves",
+      "forest-ecosystems",
+      "photosynthesis"
+    ]
+  },
+  {
+    "id": "tokay-gecko",
+    "title": "Tokay gecko",
+    "scientific": "Gekko gecko",
+    "category": "Biology",
+    "group": "Reptiles",
+    "aliases": [
+      "tuko",
+      "gecko"
+    ],
+    "summary": "A large nocturnal gecko known for its distinctive call and climbing ability.",
+    "classification": "Animalia · Reptilia · Squamata · Gekkonidae",
+    "food": "not-for-consumption",
+    "safety": "Observe without handling; bites can injure.",
+    "sections": [
+      {
+        "title": "Identification",
+        "body": "Often a robust gecko with a broad head, expanded toe pads and orange or reddish spots on a gray-blue background. Color and markings vary. The loud repeated call is a useful clue, but other geckos require separate identification."
+      },
+      {
+        "title": "Ecology",
+        "body": "Tokay geckos hunt insects and other small prey, often at night. Their toe pads have microscopic structures enabling adhesion to many surfaces. They may occur near buildings as well as natural habitats."
+      },
+      {
+        "title": "Human interaction",
+        "body": "Leave wild geckos undisturbed. They can bite strongly when restrained. Claims that wild geckos cure serious diseases are not reliable medical evidence. Do not collect or trade animals unlawfully."
+      }
+    ],
+    "facts": [
+      "Microscopic structures contribute to toe-pad adhesion.",
+      "The common name imitates its call.",
+      "Geckos help consume insects."
+    ],
+    "sources": [
+      {
+        "url": "https://www.gbif.org/species/search",
+        "label": "GBIF · Taxonomy and biodiversity records"
+      }
+    ],
+    "photo": null,
+    "related": [
+      "sailfin-lizard",
+      "waray-monitor"
+    ]
+  },
+  {
+    "id": "monitoring-biodiversity",
+    "title": "Observing and recording biodiversity",
+    "scientific": "Field natural history",
+    "category": "Biology",
+    "group": "Foundations",
+    "aliases": [
+      "field observation",
+      "species identification",
+      "naturalist"
+    ],
+    "summary": "A systematic way to record nature without disturbing organisms or habitat.",
+    "classification": "Biology · Field ecology",
+    "food": "not-applicable",
+    "safety": "Educational reference, not individualized medical or identification advice.",
+    "sections": [
+      {
+        "title": "Record what you can observe",
+        "body": "Note date, general locality, habitat, weather and visible features. Record the number of individuals when possible and describe behavior without assuming its cause. Use binoculars or photographs taken from safe positions."
+      },
+      {
+        "title": "Compare evidence",
+        "body": "Compare several independent features against trusted references. Mark uncertain observations as uncertain, and seek knowledgeable confirmation. Common names can describe different species; scientific names and taxonomic revisions improve precision."
+      },
+      {
+        "title": "Protect the subject",
+        "body": "Never collect unknown plants or animals for identification, enter unsafe terrain or share sensitive nest and roost locations. Observe applicable conservation rules. Field observations are not evidence that a specimen is edible, medicinally useful or safe to handle."
+      }
+    ],
+    "facts": [
+      "A photograph can preserve a feature for later comparison.",
+      "Observations can contribute to biodiversity records.",
+      "An uncertain identification is more useful than a confidently incorrect one."
+    ],
+    "sources": [
+      {
+        "url": "https://www.gbif.org/species/search",
+        "label": "GBIF · Taxonomy and biodiversity records"
+      }
+    ],
+    "photo": null,
+    "related": [
+      "taxonomy",
+      "animal-classification"
+    ]
   }
 ];
 export const entryPath=(id:string)=>'#/encyclopedia/'+id;
