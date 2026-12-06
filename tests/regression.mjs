@@ -28,18 +28,16 @@ async function run(){
  });
  await page.goto(url,{waitUntil:'load'});
  await check('home shows unavailable chat on startup',async()=>{await page.getByRole('heading',{name:'AI Chat is in development'}).waitFor();assert.equal(new URL(page.url()).hash,'#/home');assert.equal(await page.getByRole('textbox',{name:'Message'}).isDisabled(),true);assert.equal(await page.getByRole('button',{name:'Send message'}).isDisabled(),true)});
- await check('Maps is a status page, immediately below AI Chats',async()=>{
-  await page.goto(url+'/#/maps');await page.getByRole('heading',{name:'Maps are currently unavailable'}).waitFor();
-  assert.equal(await page.locator('canvas').count(),0);
-  assert.equal(await page.locator('.maps-preview-art[aria-hidden=true]').count(),1);
+ await check('Maps opens on the Philippines under AI Chats',async()=>{
+  await page.goto(url+'/#/maps');await page.getByRole('heading',{name:'Offline map',exact:true}).waitFor();
+  assert.equal(await page.locator('[data-layer=philippines-overview]').count(),1);
+  assert.equal(await page.locator('[data-layer=philippine-streets]').count(),0);
   assert.equal(await page.locator('header button').count(),1);
   await page.getByRole('button',{name:'Open navigation'}).click();
   const nav=page.locator('nav');
   assert.deepEqual((await nav.getByRole('button').allTextContents()).slice(0,2),['AI Chats','Maps']);
   assert.equal(await nav.getByRole('button',{name:'Maps',exact:true}).getAttribute('aria-current'),'page');
   await page.getByRole('button',{name:'Close navigation'}).click();
-  await page.getByRole('link',{name:'Browse Survival Guides'}).click();
-  await page.getByRole('heading',{name:'Survival Guides',exact:true}).waitFor();
   await page.goto(url+'/#/maps/full');await page.waitForURL('**/#/home');
  });
  await check('offline shell complete',async()=>{await page.waitForFunction(()=>!!navigator.serviceWorker.controller);const ready=await page.evaluate(()=>new Promise(resolve=>{const c=new MessageChannel();c.port1.onmessage=e=>resolve(e.data);navigator.serviceWorker.controller.postMessage({type:'SHELL_STATUS'},[c.port2]);setTimeout(()=>resolve(null),8000)}));assert.equal(ready?.ready,true);assert.equal(ready.count,ready.total);console.log('Cached '+ready.count+'/'+ready.total+' assets')});
@@ -82,11 +80,28 @@ async function run(){
   assert(photos.size>=25,'Missing bundled survival visuals');
   console.log(photos.size+' unique guide photographs decoded offline across '+links.length+' articles');
  });
- await check('Maps status reloads offline without map resources',async()=>{
+ await check('Philippine map and street pilots run offline without external requests',async()=>{
   const external=[];const observe=req=>{if(new URL(req.url()).origin!==new URL(url).origin||/\/(tiles|geography|maps)\//.test(new URL(req.url()).pathname))external.push(req.url())};
   page.on('request',observe);
-  try{await go('Maps');await page.reload();await page.getByRole('heading',{name:'Maps are currently unavailable'}).waitFor();
-  await page.getByRole('link',{name:'Browse Survival Guides'}).click();await page.getByRole('heading',{name:'Survival Guides',exact:true}).waitFor();assert.deepEqual(external,[])}finally{page.off('request',observe)}
+  try{
+   await go('Maps');await page.reload();await page.getByRole('heading',{name:'Offline map',exact:true}).waitFor();
+   const overview=page.getByRole('img',{name:'Philippines offline overview'});
+   await overview.waitFor();
+   const initial=await overview.getAttribute('viewBox');
+   await page.getByRole('button',{name:'Zoom in'}).click();assert.notEqual(await overview.getAttribute('viewBox'),initial);
+   await page.getByRole('button',{name:'Reset map view'}).click();assert.equal(await overview.getAttribute('viewBox'),initial);
+   await page.getByRole('button',{name:'Tacloban',exact:true}).click();
+   await page.getByRole('textbox',{name:'Find a mapped street'}).fill('Veteranos');
+   await page.getByRole('button',{name:'Avenida Veteranos',exact:true}).click();
+   assert.equal(await page.locator('.offline-map-highlight').count(),1);
+   await page.getByRole('button',{name:'Hilongos',exact:true}).click();
+   await page.getByRole('textbox',{name:'Find a mapped street'}).fill('Rizal');
+   await page.getByRole('button',{name:'J.P. Rizal Street',exact:true}).click();
+   assert.equal(await page.locator('.offline-map-highlight').count(),1);
+   await page.reload();await overview.waitFor();
+   assert.equal(await overview.getAttribute('viewBox'),initial);
+   assert.deepEqual(external,[]);
+  }finally{page.off('request',observe)}
  });
  await check('all modules open in airplane mode',async()=>{for(const name of ['Encyclopedia','Agriculture','First Aid','Engineering & Repairs','Personal Documents','Utilities','Settings']){await go(name);await page.getByRole('heading',{name,exact:true}).waitFor()}});
  await check('agriculture works offline with search, deep links and saved articles',async()=>{await go('Agriculture');await page.getByRole('heading',{name:'Agriculture',exact:true}).waitFor();await page.getByRole('textbox',{name:'Search agriculture'}).fill('pechay');await page.getByRole('link',{name:/Growing pechay/}).click();await page.getByRole('heading',{name:'Growing pechay (bok choy)',exact:true}).waitFor();assert.equal(new URL(page.url()).hash,'#/agriculture/pechay');assert.equal(await page.locator('.agriculture a[href^="http"]').count(),0);await page.getByRole('button',{name:'Bookmark article'}).click();await page.reload();await page.getByRole('heading',{name:'Growing pechay (bok choy)',exact:true}).waitFor();assert.equal(await page.getByRole('button',{name:'Remove bookmark'}).getAttribute('aria-pressed'),'true');await page.getByRole('link',{name:'Agriculture',exact:true}).click();await page.getByRole('textbox',{name:'Search agriculture'}).fill('');await page.getByRole('button',{name:'Show bookmarked agriculture articles'}).click();assert.equal(await page.locator('.agriculture-card').count(),1);await page.goto(url+'/#/plants-agriculture');await page.waitForURL('**/#/agriculture');});

@@ -1,0 +1,7 @@
+# Philippines offline preview
+
+Overview only: Natural Earth 1:10m v5.1.2, public-domain country polygons and populated place anchors. Filtered to the Philippines, generalized, and rounded. City labels are orientation anchors, not surveyed coordinates. No legal or maritime boundaries are inferred. In the pilot views this coarse coastline is not reused at street scale.
+
+Street browsing only: two Philippines extracts, one in central Hilongos (Leyte) and one in central Tacloban. Source is the OpenStreetMap map API, retrieved December 6, 2026 UTC. Each packaged JSON includes the request bounds, upstream checksum, modification note and ODbL 1.0 license. © OpenStreetMap contributors. The downloadable JSON is the same derived database included in the app, with OSM way IDs. Current closures, access and routing are not verified; no directions are offered. The dashed outline is the extract rectangle, not a municipal boundary. DPWH public documents independently list the Ormoc–Baybay–Southern Leyte boundary road and Tacloban's Avenida Veteranos and Justice Romualdez Street; this cross-check confirms named corridors exist, not their complete geometry, access, precise alignment or positional accuracy.
+
+Refresh using scripts/package-philippines-preview.py with the documented downloads. No OSM API is contacted at runtime. The map is included in the existing first-load offline provisioning. No GPS, online basemap, background traffic requests, or street layer outside the two Philippine previews.
