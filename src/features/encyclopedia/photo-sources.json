@@ -597,5 +597,32 @@
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
     "description": "A separatory funnel showing clearly separated upper oil and lower green-dyed water layers.",
     "pinnedSha256": "65f115ce8ef180cfe93c9f8975cb35e2ae5d70285f34c8a786913cf2177ea0c4"
+  },
+  {
+    "id": "loggerhead-turtle",
+    "file": "Loggerhead Sea Turtle.jpg",
+    "credit": "Mike Gonzalez (TheCoffee)",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "description": "Loggerhead sea turtle swimming in the Georgia Aquarium, with its broad head and front flippers visible.",
+    "pinnedSha256": "c247df31a81410b8b34906895aeaf878ddc59e8bbbf9d06f82cdc640d61916c6"
+  },
+  {
+    "id": "humpback-whale",
+    "file": "Megaptera novaeangliae underwater NOAA.jpg",
+    "credit": "R. Wicklund, NOAA Photo Library",
+    "license": "Public domain",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "description": "Humpback whale underwater, head tilted upward and long pectoral flippers spread.",
+    "pinnedSha256": "eb57de3978430d668c25f913541e430ea9bc52348504c9c6967b5b38a042d482"
+  },
+  {
+    "id": "sperm-whale",
+    "file": "Mother and baby sperm whale.jpg",
+    "credit": "Gabriel Barathieu",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+    "description": "Adult sperm whale and calf swimming near the surface, with the adult’s block-shaped head visible.",
+    "pinnedSha256": "65b88c4189d6571851e2c8b8d320832fc7e013fb0257a470b7e56a4aa0b82e27"
   }
 ]
