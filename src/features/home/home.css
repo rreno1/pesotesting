@@ -1,0 +1,13 @@
+.field-home{width:min(100%,960px);margin-inline:auto;padding:clamp(20px,5vw,56px)}
+.home-status{display:flex;align-items:flex-start;gap:16px;background:var(--surface);border:1px solid var(--border);border-radius:18px;padding:clamp(18px,4vw,32px);margin-bottom:clamp(28px,5vw,48px)}
+.home-status>svg{flex:none;color:var(--accent);margin-top:4px}
+.field-home .home-status h1{font-size:clamp(25px,4vw,38px);line-height:1.13;letter-spacing:-.035em;margin:0 0 9px}
+.home-status p,.home-reference span span{color:var(--muted);margin:0;line-height:1.5}
+.field-home section>h2{font-size:20px;line-height:1.2;margin:0 0 14px}
+.home-references{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(245px,100%),1fr));gap:12px}
+.home-reference{position:relative;display:flex;align-items:flex-start;gap:12px;min-width:0;min-height:84px;padding:16px 36px 16px 16px;color:var(--text);text-decoration:none;border:1px solid var(--border);border-radius:13px;background:var(--surface)}
+.home-reference:hover{background:var(--surface-hover);border-color:var(--border-strong)}
+.home-reference>svg{flex:none;color:var(--accent)}
+.home-reference strong,.home-reference span span{display:block}
+.home-reference span span{margin-top:4px;font-size:.9rem}
+.home-reference .home-arrow{position:absolute;right:14px;top:16px;color:var(--muted)}

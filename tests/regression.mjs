@@ -27,10 +27,10 @@ async function run(){
   localStorage.setItem('cyberscout:articles',JSON.stringify([{pageid:1,title:'Saved article fixture'}]));
  });
  await page.goto(url,{waitUntil:'load'});
- await check('chat startup',async()=>{await page.getByText('Ready for the field.').waitFor();assert.equal(new URL(page.url()).hash,'#/chat')});
- await check('retired route returns to chat without a navigation entry',async()=>{await page.goto(url+'/#/maps');await page.waitForURL('**/#/chat');await page.getByText('Ready for the field.').waitFor();await page.getByRole('button',{name:'Open navigation'}).click();assert.equal(await page.locator('nav').getByRole('button',{name:'Maps',exact:true}).count(),0);await page.getByRole('button',{name:'Close navigation'}).click()});
+ await check('home shows unavailable chat on startup',async()=>{await page.getByRole('heading',{name:'AI Chat is in development'}).waitFor();assert.equal(new URL(page.url()).hash,'#/home');assert.equal(await page.getByRole('textbox',{name:'Message'}).count(),0);assert.equal(await page.getByRole('button',{name:'Send message'}).count(),0)});
+ await check('retired route returns to home without a navigation entry',async()=>{await page.goto(url+'/#/maps');await page.waitForURL('**/#/home');await page.getByRole('heading',{name:'AI Chat is in development'}).waitFor();await page.getByRole('button',{name:'Open navigation'}).click();assert.equal(await page.locator('nav').getByRole('button',{name:'Maps',exact:true}).count(),0);await page.getByRole('button',{name:'Close navigation'}).click()});
  await check('offline shell complete',async()=>{await page.waitForFunction(()=>!!navigator.serviceWorker.controller);const ready=await page.evaluate(()=>new Promise(resolve=>{const c=new MessageChannel();c.port1.onmessage=e=>resolve(e.data);navigator.serviceWorker.controller.postMessage({type:'SHELL_STATUS'},[c.port2]);setTimeout(()=>resolve(null),8000)}));assert.equal(ready?.ready,true);assert.equal(ready.count,ready.total);console.log('Cached '+ready.count+'/'+ready.total+' assets')});
- await check('official branding is available offline',async()=>{await context.setOffline(true);try{await page.reload();await page.getByText('Ready for the field.').waitFor();const logos=await page.evaluate(async()=>{const files=['/icon-192.png','/icon-512.png','/brand-horizontal.png','/brand-stacked.png'];return Promise.all(files.map(async src=>{const img=new Image();img.src=src;await img.decode();return img.naturalWidth>0}))});assert(logos.every(Boolean));}finally{await context.setOffline(false)}});
+ await check('official branding is available offline',async()=>{await context.setOffline(true);try{await page.reload();await page.getByRole('heading',{name:'AI Chat is in development'}).waitFor();const logos=await page.evaluate(async()=>{const files=['/icon-192.png','/icon-512.png','/brand-horizontal.png','/brand-stacked.png'];return Promise.all(files.map(async src=>{const img=new Image();img.src=src;await img.decode();return img.naturalWidth>0}))});assert(logos.every(Boolean));}finally{await context.setOffline(false)}});
  await check('obsolete downloads retire without deleting saved data',async()=>{
   const status=await page.evaluate(async()=>({
    oldBase:!!(await caches.match('/maps/manifest.json')),
@@ -78,16 +78,21 @@ async function run(){
  await check('biodiversity expansion offline',async()=>{await page.goto(url+'/#/encyclopedia/mango');await page.getByRole('heading',{name:'Mango',exact:true}).waitFor();assert.equal(await page.locator('.ency-facts li').count(),3);assert.equal(await page.locator('.ency-safety.food').count(),1);await page.goto(url+'/#/encyclopedia/cone-snails');await page.getByRole('heading',{name:'Cone snails',exact:true}).waitFor();await page.getByText(/Potentially life-threatening envenomation/).waitFor();await page.goto(url+'/#/encyclopedia');await page.getByRole('textbox',{name:'Search offline encyclopedia'}).fill('kagwang');await page.getByRole('link',{name:/Philippine colugo/}).waitFor()});
  await check('encyclopedia never queries external services even online',async()=>{await context.setOffline(false);const external=[];const observe=req=>{const u=new URL(req.url());if(['http:','https:'].includes(u.protocol)&&u.origin!==new URL(url).origin)external.push(req.url())};page.on('request',observe);try{await go('Encyclopedia');await page.getByRole('heading',{name:'Encyclopedia',exact:true}).waitFor();await page.getByRole('textbox',{name:'Search offline encyclopedia'}).fill('nonexistent-encyclopedia-test-phrase');await page.getByText(/No bundled entries match/).waitFor();assert.equal(await page.locator('.ency-library a[href^="http"]').count(),0);await page.getByRole('textbox',{name:'Search offline encyclopedia'}).fill('kalamunggay');await page.getByRole('link',{name:/Malunggay/}).click();await page.getByRole('heading',{name:'Malunggay',exact:true}).waitFor();assert.equal(await page.locator('.ency-reader a[href^="http"]').count(),0);await page.evaluate(()=>{location.hash='#/encyclopedia/wikipedia'});await page.waitForURL('**/#/encyclopedia');await page.getByRole('heading',{name:'Encyclopedia',exact:true}).waitFor();assert.deepEqual(external,[])}finally{page.off('request',observe);await context.setOffline(true)}});
  await check('offline document import and reader',async()=>{await go('Personal Documents');await page.locator('input[type=file]').setInputFiles({name:'field-test.txt',mimeType:'text/plain',buffer:Buffer.from('Offline test document')});await page.getByRole('button',{name:'Read file'}).click();await page.getByText('Offline test document',{exact:true}).waitFor()});
- await check('offline reference chat',async()=>{await go('AI Chat');await page.getByRole('textbox',{name:'Message'}).fill('earthquake');await page.getByRole('button',{name:'Send message'}).click();await page.getByText(/Relevant references from the local library/).waitFor();assert(await page.getByRole('link',{name:/Earthquake Preparedness/}).count()>0)});
- await check('offline coordinates stay in chat',async()=>{await page.getByRole('textbox',{name:'Message'}).fill('Where are we right now?');await page.getByRole('button',{name:'Send message'}).click();await page.getByText(/Device position: 10.373000/).waitFor();assert.equal(await page.getByRole('button',{name:'View current location'}).count(),0)});
- await check('historical coordinate messages render without retired instructions',async()=>{
-  await page.evaluate(()=>{
-   const text='Device position: 10.000000°, 125.000000° (accuracy approximately 10 m). Open the map to inspect the location.';
-   localStorage.setItem('cyberscout:chat-history',JSON.stringify([{role:'assistant',text,position:{lat:10,lon:125},tool:true}]));
-  });
-  await page.reload();
-  await page.getByText('Device position: 10.000000°, 125.000000° (accuracy approximately 10 m).',{exact:true}).waitFor();
-  assert.equal(await page.getByText('Open the map',{exact:false}).count(),0);
+ await check('legacy chat URL and offline library links work without starting chat',async()=>{
+  await page.evaluate(()=>localStorage.setItem('cyberscout:chat-history',JSON.stringify([{role:'user',text:'Previously saved conversation'}])));
+  await page.goto(url+'/#/chat');
+  await page.waitForURL('**/#/home');
+  await page.getByRole('heading',{name:'AI Chat is in development'}).waitFor();
+  assert.equal(await page.getByRole('textbox',{name:'Message'}).count(),0);
+  assert.equal(await page.getByText('Previously saved conversation').count(),0);
+  assert.equal(await page.evaluate(()=>JSON.parse(localStorage.getItem('cyberscout:chat-history'))[0].text),'Previously saved conversation');
+  const references=page.getByRole('region',{name:'Offline library'});
+  for(const name of ['Survival Guides','Encyclopedia','Agriculture','First Aid','Engineering & Repairs']){
+   await references.getByRole('link',{name:new RegExp(name)}).click();
+   await page.getByRole('heading',{name,exact:true}).waitFor();
+   await page.getByRole('button',{name:'Back to home'}).click();
+   await page.getByRole('heading',{name:'AI Chat is in development'}).waitFor();
+  }
  });
  await check('no uncaught page errors',()=>assert.deepEqual(errors,[]));
 }
