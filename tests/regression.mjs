@@ -28,9 +28,12 @@ async function run(){
  });
  await page.goto(url,{waitUntil:'load'});
  await check('home shows unavailable chat on startup',async()=>{await page.getByRole('heading',{name:'AI Chat is in development'}).waitFor();assert.equal(new URL(page.url()).hash,'#/home');assert.equal(await page.getByRole('textbox',{name:'Message'}).isDisabled(),true);assert.equal(await page.getByRole('button',{name:'Send message'}).isDisabled(),true)});
- await check('Maps opens on the world with the Philippines selected',async()=>{
+ await check('Maps initially fits the Philippines',async()=>{
   await page.goto(url+'/#/maps');await page.getByRole('main',{name:'Offline map',exact:true}).waitFor();
-  assert.equal(await page.locator('[data-layer=world-overview]').count(),1);
+  assert.equal(await page.locator('[data-layer=philippines-overview]').count(),1);
+  await page.waitForFunction(()=>{const [x,y,w,h]=document.querySelector('.offline-map-canvas').getAttribute('viewBox').split(' ').map(Number);return Math.abs(x+w/2-122.3)<.01&&Math.abs(y+h/2+12.35)<.01&&h>=17});
+  assert.equal(await page.locator('.offline-map-reticle circle').count(),1);
+  assert.equal(await page.getByText('Elevation',{exact:true}).count(),1);
   assert.equal(await page.locator('.offline-map h1').count(),0);
   assert.equal(await page.locator('.offline-map-reticle').count(),1);
   assert.equal(await page.locator('[data-layer=philippine-streets]').count(),0);
