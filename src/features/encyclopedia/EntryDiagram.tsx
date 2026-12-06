@@ -1,9 +1,11 @@
+import {coreSubjectDiagrams} from './core-subjects';
 import {scienceHistoryDiagrams} from './science-history';
 import {coastalDiagrams} from './coastal-ecology';
 import type {Entry} from './catalog';
 const diagrams:Record<string,{title:string;caption:string;nodes:string[];colors:number[];comparison?:boolean}>={
   ...coastalDiagrams,
   ...scienceHistoryDiagrams,
+  ...coreSubjectDiagrams,
   "human-heart": {
     "title": "Two connected circulation loops",
     "caption": "Simplified flow; the lungs and body are separate capillary beds. Blue and red indicate relative oxygenation, not literal blood colors.",
@@ -325,5 +327,4 @@ const diagrams:Record<string,{title:string;caption:string;nodes:string[];colors:
     ]
   }
 };
-export function hasDiagram(id:string){return Object.hasOwn(diagrams,id)}
-export function EntryDiagram({entry,compact=false}:{entry:Entry;compact?:boolean}){const d=diagrams[entry.id];if(!d)return null;const height=d.nodes.length*47+12;return <figure className={'ency-diagram'+(compact?' compact':'')}><svg viewBox={'0 0 360 '+height} role="img" aria-label={d.title+': '+d.nodes.join(d.comparison?'; ':' → ')}><title>{d.title}</title>{d.nodes.map((n,i)=>{const y=8+i*47;const c=d.colors[i]===0?'#80b5e5':d.colors[i]===2?'#e79c9c':'#8bcea0';return <g key={i}><rect x="16" y={y} width="328" height="32" rx="7" fill="#151b18" stroke={c} strokeOpacity=".72"/><text x="180" y={y+20} fill="#e8eee9" textAnchor="middle" fontSize="12" fontFamily="inherit">{n}</text>{!d.comparison&&i<d.nodes.length-1&&<path d={'M180 '+(y+32)+' v10 m-4 -4 l4 4 4 -4'} fill="none" stroke={c} strokeWidth="1.5"/>}</g>})}</svg>{!compact&&<figcaption><strong>{d.title}</strong><span>{d.caption} Original CyberScout schematic; educational, not to scale.</span></figcaption>}</figure>}
+export function EntryDiagram({entry}:{entry:Entry}){const d=diagrams[entry.id];if(!d)return null;const height=d.nodes.length*47+12;return <figure className="ency-diagram"><svg viewBox={'0 0 360 '+height} role="img" aria-label={d.title+': '+d.nodes.join(d.comparison?'; ':' → ')}><title>{d.title}</title>{d.nodes.map((n,i)=>{const y=8+i*47;const c=d.colors[i]===0?'#80b5e5':d.colors[i]===2?'#e79c9c':'#8bcea0';return <g key={i}><rect x="16" y={y} width="328" height="32" rx="7" fill="#151b18" stroke={c} strokeOpacity=".72"/><text x="180" y={y+20} fill="#e8eee9" textAnchor="middle" fontSize="12" fontFamily="inherit">{n}</text>{!d.comparison&&i<d.nodes.length-1&&<path d={'M180 '+(y+32)+' v10 m-4 -4 l4 4 4 -4'} fill="none" stroke={c} strokeWidth="1.5"/>}</g>})}</svg><figcaption><strong>{d.title}</strong><span>{d.caption} Original CyberScout schematic; educational, not to scale.</span></figcaption></figure>}

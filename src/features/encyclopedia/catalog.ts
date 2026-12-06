@@ -1,3 +1,4 @@
+import {coreSubjects} from './core-subjects';
 import { scienceHistory } from './science-history';
 import { coastalEcology } from './coastal-ecology';
 import { marineAnimals } from './marine-animals';
@@ -5961,6 +5962,7 @@ export const entries:Entry[]=[
   ...marineAnimals,
   ...coastalEcology,
   ...scienceHistory,
+  ...coreSubjects,
 ];
 export const entryPath=(id:string)=>'#/encyclopedia/'+id;
 export const entryFor=(id:string)=>entries.find(e=>e.id===id);
