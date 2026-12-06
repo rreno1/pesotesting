@@ -8,6 +8,7 @@ import davao from './data/davao-streets.json';
 import hilongos from './data/hilongos-streets.json';
 import tacloban from './data/tacloban-streets.json';
 import {unpack} from './local-data';
+import {lookupLocation, type LocationDetails} from './location-details';
 import './offline-map.css';
 
 type Point=[number,number];
@@ -90,6 +91,7 @@ export function OfflineMap(){
  const [option,setOption]=useState(-1);
  const [target,setTarget]=useState<Target>(philippinesTarget);
  const [selected,setSelected]=useState<number>();
+ const [location,setLocation]=useState<{key:string;details:LocationDetails}>();
  const svg=useRef<SVGSVGElement>(null);
  const pointers=useRef(new Map<number,Point>());
  const tap=useRef<{id:number;p:Point}|null>(null);
@@ -247,7 +249,7 @@ export function OfflineMap(){
     const near=cities.find(([, ,lon,lat])=>Math.hypot(lon-at[0],-lat-at[1])<pixel*12);
     const nearest=(pilot?.lines as Road[]|undefined)?.reduce<{name:string;index:number;point:Point;distance:number}|undefined>((best,[kind,name,,coords],index)=>{if(kind===3||!name)return best;const hit=closestOnLine(at,coords);return hit.distance<Math.min(pixel*8,best?.distance??Infinity)?{name,index,...hit}:best},undefined);
     const namedRoad=nearest?{name:nearest.name,index:nearest.index,at:nearest.point}:undefined;
-    setSelected(namedRoad?.index);
+    setSelected(namedRoad?.index);if(namedRoad&&pilotKey)setArea(pilotKey);
     setTarget(namedRoad?{at:namedRoad.at,name:namedRoad.name,detail:'Mapped street',address:namedRoad.name+', '+(pilot?.area?pilot.area+', ':'')+'Philippines'}:near?{at:[near[2],-near[3]],name:near[0],detail:'City-level location',address:near[0]+', '+placeCountry(near[1])}:{at,name:'Selected point',detail:pilot?pilot.area:'Map coordinates'});
    }
   }
@@ -268,7 +270,11 @@ export function OfflineMap(){
  const radius=pixel*12;
  const coverage=pilot?'Mapped streets':isPhilippines([cx,cy])?'Philippine overview':'City-level overview';
  const [tx,ty]=target.at;
- const address=target.address;
+ const locationKey=tx+','+ty;
+ useEffect(()=>{let active=true;void lookupLocation(tx,-ty).then(details=>{if(active)setLocation({key:locationKey,details})});return()=>{active=false}},[tx,ty,locationKey]);
+ const resolved=location?.key===locationKey?location.details:undefined;
+ const address=resolved?.address??target.address;
+ const elevation=resolved?.elevation;
  const coordinates=Math.abs(ty).toFixed(5)+'°'+(ty>0?'S':'N')+'  '+Math.abs(tx).toFixed(5)+'°'+(tx<0?'W':'E');
  return <main className="offline-map" aria-label="Offline map">
   <div className="offline-map-stage">
@@ -303,7 +309,7 @@ export function OfflineMap(){
      </div>
     </form>
     <aside className="offline-map-target" aria-label="Selected location" aria-live="polite">
-     <div><div className="offline-map-target-title"><Crosshair size={15} aria-hidden="true"/><strong>{target.name}</strong></div><dl><div><dt>Coordinates</dt><dd>{coordinates}</dd></div><div><dt>Address</dt><dd>{address??"Not available offline"}{address&&<small>Partial location only</small>}</dd></div><div><dt>Elevation</dt><dd>Not available offline</dd></div></dl><small className="offline-map-coverage">{coverage}</small></div>
+     <div><div className="offline-map-target-title"><Crosshair size={15} aria-hidden="true"/><strong>{target.name}</strong></div><dl><div><dt>Coordinates</dt><dd>{coordinates}</dd></div><div><dt>Address</dt><dd>{address??"Not available offline"}{address&&<small>{resolved?.address?"Administrative area only":"Partial location only"}</small>}</dd></div><div><dt>Elevation</dt><dd>{elevation!==undefined?`${Math.round(elevation)} m`:"Not available offline"}{elevation!==undefined&&<small>Copernicus DEM · EGM2008 surface height</small>}</dd></div></dl><small className="offline-map-coverage">{coverage}</small></div>
     </aside>
     <div className="offline-map-credit">
      <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap</a><a href="https://www.geonames.org/about.html">GeoNames</a>
