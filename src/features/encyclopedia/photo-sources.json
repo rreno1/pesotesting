@@ -1182,5 +1182,32 @@
     "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
     "description": "A sling psychrometer with side-by-side wet- and dry-bulb thermometers.",
     "pinnedSha256": "7d5ae7064e24f1d7211cbafe35deb714f916ff8417c7efb6a4eb228e9461295b"
+  },
+  {
+    "id": "lagundi",
+    "file": "JfVitex9049negundofvf 05.JPG",
+    "credit": "Judgefloro",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "description": "Compound leaves on a cultivated lagundi (Vitex negundo) displayed in Baliuag, Bulacan.",
+    "pinnedSha256": "2e593451c93e65f815be37410baa82fcd35d09c11199b385bb1edbddddcaa6e6"
+  },
+  {
+    "id": "mangrove-pneumatophores",
+    "file": "Pneumatophores.jpg",
+    "credit": "pinay06",
+    "license": "CC BY 2.5",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.5/",
+    "description": "Upright breathing roots projecting from exposed sediment in a mangrove area in Bohol.",
+    "pinnedSha256": "38caf14cd2c5e5968f6404fbd1e56cf2e41ef0141fa7eb330603e4106466bb43"
+  },
+  {
+    "id": "mangrove-prop-roots",
+    "file": "Mangroves and channel at Bakhawan Eco-park and Research Centre.jpg",
+    "credit": "Paolobon140",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "description": "Slanting mangrove prop roots along a tidal channel at Bakhawan Eco-Park in Kalibo, Aklan.",
+    "pinnedSha256": "57335dd284404b9478822acbd0aa75a1c8146d428ee1814c42121d9fc04ed916"
   }
 ]
