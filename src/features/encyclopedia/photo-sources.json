@@ -141,7 +141,13 @@
   },
   {
     "id": "tyrannosaurus",
-    "file": "Tyrannosaurus rex from above.jpg"
+    "file": "FMNH PR 2081 Skull.jpg",
+    "credit": "Tkracinski",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "description": "Original fossil skull and jaws of SUE (Tyrannosaurus rex, FMNH PR 2081), in a separate display case at the Field Museum.",
+    "pinnedSha256": "2285f3d7889a5321f3c0073ae8d0e36381df250f8040308453d2b559bc3af331",
+    "edit": "resized"
   },
   {
     "id": "yellow-vented-bulbul",
@@ -2088,5 +2094,15 @@
     "description": "A living chambered nautilus (Nautilus pompilius) at Pairi Daiza in Belgium, with a striped shell, a visible eye and protruding tentacles.",
     "pinnedSha256": "fcaba1784336630d513b2c6ebe04620461c95f18d2262430f39c2fa8490c122c",
     "edit": "color adjustment by Togabi; resized"
+  },
+  {
+    "id": "seahorses",
+    "file": "Caballito de mar pigmeo (Hippocampus bargibanti), Anilao, Filipinas, 2023-08-25, DD 27.jpg",
+    "credit": "Diego Delso, delso.photo",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "description": "A Bargibant’s pygmy seahorse (Hippocampus bargibanti) photographed in Anilao, Philippines, camouflaged among yellow-tipped sea fan branches.",
+    "pinnedSha256": "f61eb48c23362c9d831db12b2d4132d8c836f9aeecb5351c130a75671bc5dab9",
+    "edit": "resized"
   }
 ]
