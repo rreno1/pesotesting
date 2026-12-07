@@ -1,0 +1,84 @@
+import {useEffect,useRef,useState} from 'react';
+import maplibregl from 'maplibre-gl';
+import type {Map as LibreMap,StyleSpecification} from 'maplibre-gl';
+import {Crosshair,Search} from 'lucide-react';
+import 'maplibre-gl/dist/maplibre-gl.css';
+import './maps.css';
+
+type Point={lat:number;lon:number};
+type Place={geometry?:{coordinates?:number[]};properties?:Record<string,unknown>};
+type Result={features?:Place[]};
+const STYLE=import.meta.env.VITE_MAP_STYLE_URL||'https://tiles.openfreemap.org/styles/liberty';
+const GEOCODER=(import.meta.env.VITE_MAP_GEOCODER_URL||'https://photon.komoot.io').replace(/\/$/,'');
+const ELEVATION=import.meta.env.VITE_MAP_ELEVATION_URL||'https://api.open-meteo.com/v1/elevation';
+const start={lat:12.35,lon:122.3};
+const display=(v:unknown)=>typeof v==='string'&&v.trim()?v:'Not available';
+async function json<T>(url:string,signal:AbortSignal):Promise<T>{const response=await fetch(url,{signal,cache:'no-store',credentials:'omit'});if(!response.ok)throw new Error('Provider unavailable');return response.json() as Promise<T>}
+function tactical(style:StyleSpecification){
+ for(const l of style.layers){
+  if(l.type==='background')l.paint={'background-color':'#000'};
+  if(l.type==='fill'){const s='source-layer' in l?l['source-layer']:'';l.paint={'fill-color':s==='water'?'#050505':s==='building'?'#202020':'#0b0b0b','fill-outline-color':s==='water'?'#dedede':s==='building'?'#626262':'#161616'};}
+  if(l.type==='line'){const paint={...l.paint};delete paint['line-pattern'];l.paint={...paint,'line-color':'#dedede'};l.layout={...l.layout,'line-join':'round','line-cap':'round'};}
+  if(l.type==='symbol')l.paint={...l.paint,'text-color':'#fff','text-halo-color':'#000','text-halo-width':1.3};
+  if(l.type==='fill-extrusion')l.paint={...l.paint,'fill-extrusion-color':'#252525'};
+ }
+ return style;
+}
+export function OnlineMap(){
+ const host=useRef<HTMLDivElement>(null),map=useRef<LibreMap|null>(null),requests=useRef<AbortController|null>(null),watch=useRef<number|null>(null),marker=useRef<maplibregl.Marker|null>(null);
+ const [online,setOnline]=useState(navigator.onLine),[retry,setRetry]=useState(0),[ready,setReady]=useState(false),[error,setError]=useState(''),[point,setPoint]=useState(start),[query,setQuery]=useState(''),[places,setPlaces]=useState<Place[]>([]),[address,setAddress]=useState<Record<string,unknown>|null>(null),[height,setHeight]=useState<number|null>(null),[details,setDetails]=useState('Select Look up location for address and elevation.'),[gps,setGps]=useState(''),[tracking,setTracking]=useState(false),[busy,setBusy]=useState(false);
+ function stopGps(){if(watch.current!==null){navigator.geolocation.clearWatch(watch.current);watch.current=null}marker.current?.remove();marker.current=null}
+ useEffect(()=>{const update=()=>setOnline(navigator.onLine);window.addEventListener('online',update);window.addEventListener('offline',update);return()=>{window.removeEventListener('online',update);window.removeEventListener('offline',update)}},[]);
+ useEffect(()=>{
+  setReady(false);setError('');setAddress(null);setHeight(null);setTracking(false);setGps('');setBusy(false);setPlaces([]);setPoint(start);
+  if(!online||!host.current)return;
+  const controller=new AbortController();let active=true,instance:LibreMap|undefined;
+  void json<StyleSpecification>(STYLE,controller.signal).then(style=>{
+   if(!active||!host.current)return;
+   const m=new maplibregl.Map({container:host.current,style:tactical(style),center:[start.lon,start.lat],zoom:5,maxZoom:20,maxTileCacheSize:96,renderWorldCopies:false,pitchWithRotate:false,dragRotate:false,touchPitch:false,attributionControl:{compact:true}});
+   instance=m;map.current=m;m.addControl(new maplibregl.NavigationControl({showCompass:false}),'bottom-left');
+   m.on('load',()=>{if(active)setReady(true)});
+   m.on('error',()=>{if(active)setError('Some map data could not load. Check connection or retry.')});
+   m.on('moveend',()=>{if(!active)return;requests.current?.abort();setBusy(false);const c=m.getCenter();setPoint({lat:c.lat,lon:c.lng});setAddress(null);setHeight(null);setDetails('Select Look up location for this point.');});
+  }).catch(()=>{if(active)setError('Online map unavailable. Check connection or retry.')});
+  return()=>{active=false;controller.abort();requests.current?.abort();stopGps();instance?.remove();map.current=null};
+ },[online,retry]);
+ function begin(){requests.current?.abort();const c=new AbortController();requests.current=c;setBusy(true);return c}
+ async function lookup(){
+  if(!ready||busy)return;const c=begin();setAddress(null);setHeight(null);setDetails('Looking up location…');
+  const params=new URLSearchParams({lat:String(point.lat),lon:String(point.lon),limit:'1'});
+  const dem=new URL(ELEVATION);dem.searchParams.set('latitude',String(point.lat));dem.searchParams.set('longitude',String(point.lon));
+  const [a,e]=await Promise.allSettled([json<Result>(GEOCODER+'/reverse?'+params,c.signal),json<{elevation?:number[]}>(dem.href,c.signal)]);
+  if(c.signal.aborted)return;
+  const props=a.status==='fulfilled'?a.value.features?.[0]?.properties:null;
+  const h=e.status==='fulfilled'?e.value.elevation?.[0]:null;
+  setAddress(props||null);setHeight(typeof h==='number'&&Number.isFinite(h)?h:null);setDetails('Address is a nearby mapped feature, not verified containment or an exact address. Elevation is a DEM estimate.');setBusy(false);
+ }
+ async function search(){
+  if(!ready||busy||!query.trim())return;const c=begin();setPlaces([]);setDetails('Searching…');
+  try{const r=await json<Result>(GEOCODER+'/api?'+new URLSearchParams({q:query.trim(),limit:'5'}),c.signal);if(!c.signal.aborted){setPlaces(r.features||[]);setDetails(r.features?.length?'Choose a search result.':'No mapped results.');}}
+  catch{if(!c.signal.aborted)setDetails('Search provider unavailable.')}finally{if(!c.signal.aborted)setBusy(false);}
+ }
+ function choose(p:Place){const [lon,lat]=p.geometry?.coordinates||[];if(Number.isFinite(lon)&&Number.isFinite(lat)&&Math.abs(lat)<=85&&Math.abs(lon)<=180){map.current?.jumpTo({center:[lon,lat],zoom:16});setPlaces([])}}
+ function toggleGps(){
+  if(tracking){stopGps();setTracking(false);setGps('GPS stopped');return}
+  if(!navigator.geolocation){setGps('Device location unavailable.');return}
+  setTracking(true);setGps('Acquiring device location…');let first=true;
+  watch.current=navigator.geolocation.watchPosition(position=>{
+   if(!map.current)return;const {latitude,longitude,accuracy}=position.coords;
+   if(!Number.isFinite(latitude)||!Number.isFinite(longitude)||Math.abs(latitude)>85)return;
+   setGps('Device location · reported accuracy ±'+Math.round(accuracy)+' m');
+   if(!marker.current)marker.current=new maplibregl.Marker({color:'#71f59c'}).setLngLat([longitude,latitude]).addTo(map.current);else marker.current.setLngLat([longitude,latitude]);
+   if(first){first=false;map.current.jumpTo({center:[longitude,latitude],zoom:16})}
+  },err=>{stopGps();setTracking(false);setGps('Device location unavailable: '+(err.code===1?'permission denied':'no fix'));},{enableHighAccuracy:true,maximumAge:0,timeout:15000});
+ }
+ const p=address||{};
+ const fields=[['Coordinates',point.lat.toFixed(6)+', '+point.lon.toFixed(6)],['Country',display(p.country)],['Region / State',display(p.state)],['Province / County',display(p.county)],['Municipality / City',display(p.city)],['Barangay / Locality',display(p.district||p.locality)],['Street',display(p.street)],['ZIP / Postal code',display(p.postcode)],['Elevation',height===null?'Not available':Math.round(height)+' m · DEM']];
+ return <main className="online-map" aria-label="Online map">
+ <div ref={host} className="online-map-canvas" aria-label="Interactive world map"/>
+ {online&&ready&&<span className="online-map-reticle" aria-hidden="true"/>}
+ {(!online||!ready)&&<div className="online-map-message" role="status">{!online?'Maps require an internet connection. Other Field Deck modules remain available offline.':error||'Loading online map…'}{online&&error&&<button onClick={()=>setRetry(n=>n+1)}>Retry</button>}</div>}
+ <div className="online-map-tools"><form onSubmit={e=>{e.preventDefault();void search()}}><input aria-label="Search places" value={query} onChange={e=>setQuery(e.target.value)} placeholder="Search places" disabled={!online||!ready}/><button aria-label="Search" disabled={!online||!ready||busy}><Search size={18}/></button></form><button aria-label={tracking?'Stop GPS':'Start GPS'} aria-pressed={tracking} disabled={!online||!ready} onClick={toggleGps}><Crosshair size={18}/></button>{places.length>0&&<div className="online-map-results">{places.map((place,i)=><button key={i} onClick={()=>choose(place)}>{['name','street','city','state','country'].map(k=>place.properties?.[k]).filter(v=>typeof v==='string').join(', ')||'Unnamed mapped feature'}</button>)}</div>}</div>
+ <aside className="online-map-card" aria-label="Location information"><details open><summary>Location information</summary><dl>{fields.map(([label,value])=><div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}</dl><button disabled={!online||!ready||busy} onClick={()=>void lookup()}>Look up location</button><p role="status">{details}</p>{gps&&<p role="status">{gps}</p>}<details><summary>Survival information</summary><p>Medical facilities, evacuation centres, water safety and emergency routes are not verified here. Confirm with local authorities. Not for marine navigation or sole emergency navigation.</p></details><small>Address: Photon / OpenStreetMap · Elevation: <a href="https://open-meteo.com/en/docs/elevation-api">Open-Meteo / Copernicus GLO-90</a>. Selected coordinates may be sent to map services.</small></details>{ready&&error&&<p className="state-warning">{error} <button onClick={()=>setRetry(n=>n+1)}>Retry</button></p>}</aside>
+ </main>
+}

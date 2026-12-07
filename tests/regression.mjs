@@ -28,23 +28,7 @@ async function run(){
  });
  await page.goto(url,{waitUntil:'load'});
  await check('home shows unavailable chat on startup',async()=>{await page.getByRole('heading',{name:'AI Chat is in development'}).waitFor();assert.equal(new URL(page.url()).hash,'#/home');assert.equal(await page.getByRole('textbox',{name:'Message'}).isDisabled(),true);assert.equal(await page.getByRole('button',{name:'Send message'}).isDisabled(),true)});
- await check('Maps initially fits the Philippines',async()=>{
-  await page.goto(url+'/#/maps');await page.getByRole('main',{name:'Offline map',exact:true}).waitFor();
-  assert.equal(await page.locator('[data-layer=philippines-overview]').count(),1);
-  await page.waitForFunction(()=>{const [x,y,w,h]=document.querySelector('.offline-map-canvas').getAttribute('viewBox').split(' ').map(Number);return Math.abs(x+w/2-122.3)<.01&&Math.abs(y+h/2+12.35)<.01&&h>=17});
-  assert.equal(await page.locator('.offline-map-reticle circle').count(),1);
-  assert.equal(await page.getByText('Elevation',{exact:true}).count(),1);
-  assert.equal(await page.locator('.offline-map h1').count(),0);
-  assert.equal(await page.locator('.offline-map-reticle').count(),1);
-  assert.equal(await page.locator('[data-layer=philippine-streets]').count(),0);
-  assert.equal(await page.locator('header button').count(),1);
-  await page.getByRole('button',{name:'Open navigation'}).click();
-  const nav=page.locator('nav');
-  assert.deepEqual((await nav.getByRole('button').allTextContents()).slice(0,2),['AI Chats','Maps']);
-  assert.equal(await nav.getByRole('button',{name:'Maps',exact:true}).getAttribute('aria-current'),'page');
-  await page.getByRole('button',{name:'Close navigation'}).click();
-  await page.goto(url+'/#/maps/full');await page.waitForURL('**/#/home');
- });
+ await check('Online map interface and navigation',async()=>{await page.goto(url+'/#/maps');await page.getByRole('main',{name:'Online map',exact:true}).waitFor();await page.getByRole('button',{name:'Start GPS'}).waitFor();assert.equal(await page.getByText('Elevation',{exact:true}).count(),1);await page.goto(url+'/#/maps/full');await page.waitForURL('**/#/home');});
  await check('offline shell complete',async()=>{await page.waitForFunction(()=>!!navigator.serviceWorker.controller);const ready=await page.evaluate(()=>new Promise(resolve=>{const c=new MessageChannel();c.port1.onmessage=e=>resolve(e.data);navigator.serviceWorker.controller.postMessage({type:'SHELL_STATUS'},[c.port2]);setTimeout(()=>resolve(null),8000)}));assert.equal(ready?.ready,true);assert.equal(ready.count,ready.total);console.log('Cached '+ready.count+'/'+ready.total+' assets')});
  await check('official branding is available offline',async()=>{await context.setOffline(true);try{await page.reload();await page.getByRole('heading',{name:'AI Chat is in development'}).waitFor();const logos=await page.evaluate(async()=>{const files=['/icon-192.png','/icon-512.png','/brand-horizontal.png','/brand-stacked.png'];return Promise.all(files.map(async src=>{const img=new Image();img.src=src;await img.decode();return img.naturalWidth>0}))});assert(logos.every(Boolean));}finally{await context.setOffline(false)}});
  await check('obsolete downloads retire without deleting saved data',async()=>{
@@ -85,90 +69,7 @@ async function run(){
   assert(photos.size>=25,'Missing bundled survival visuals');
   console.log(photos.size+' unique guide photographs decoded offline across '+links.length+' articles');
  });
- await check('Map zooms offline to worldwide cities and Philippine streets only',async()=>{
-  const external=[];const observe=req=>{if(new URL(req.url()).origin!==new URL(url).origin||/\/(tiles|geography|maps)\//.test(new URL(req.url()).pathname))external.push(req.url())};
-  page.on('request',observe);
-  try{
-   await go('Maps');await page.reload();
-   const map=page.locator('.offline-map-canvas');
-   await map.waitFor();
-   const card=page.getByRole('complementary',{name:'Selected location'});
-   const input=page.getByRole('combobox',{name:'Find a city or mapped street'});
-   const zoomTo=width=>page.waitForFunction(w=>parseFloat(document.querySelector('.offline-map-canvas').getAttribute('viewBox').split(' ')[2])<w,width);
-   await card.getByText('Philippines',{exact:true}).waitFor();
-   assert.equal(await page.getByRole('group',{name:'Map controls'}).count(),0);
-   assert.equal(await page.locator('.offline-map-stage').evaluate(el=>getComputedStyle(el).backgroundColor),'rgb(0, 0, 0)');
-   await input.fill('Tokyo');
-   await page.getByRole('option',{name:'Tokyo Locality · Japan',exact:true}).first().click();
-   await page.waitForFunction(()=>Math.abs(parseFloat(document.querySelector('.offline-map-canvas').getAttribute('viewBox').split(' ')[2])-.32)<1e-8);
-   await card.getByText('Tokyo',{exact:true}).waitFor();
-   assert.equal(await page.locator('[data-layer=philippine-streets]').count(),0);
-   await card.getByText('Not available offline',{exact:true}).first().waitFor();
-   await input.fill('東京都');
-   await page.getByRole('option',{name:'Tokyo Locality · Japan',exact:true}).waitFor();
-   await input.fill('Sao Paulo');
-   await page.getByRole('option',{name:'São Paulo Locality · Brazil',exact:true}).waitFor();
-   await input.fill('Bontoc');
-   await page.getByRole('option',{name:'Bontoc Locality · Mountain Province · Philippines',exact:true}).waitFor();
-   await page.getByRole('option',{name:'Bontoc Locality · Southern Leyte · Philippines',exact:true}).waitFor();
-   await input.press('Escape');
-   const tokyo=await map.getAttribute('viewBox');
-   await map.focus();await page.keyboard.press('ArrowLeft');
-   assert.notEqual(await map.getAttribute('viewBox'),tokyo);
-   for(const [name,coordinates] of [['Atabay',/10\.37422°N\s+124\.74226°E/],['Marangog',/10\.43707°N\s+124\.82308°E/]]){
-    await input.fill(name);
-    await page.getByRole('option',{name:new RegExp('^'+name+' Barangay · Hilongos, Leyte$')}).click();
-    await card.getByText(name,{exact:true}).waitFor();
-    await card.getByText(coordinates).waitFor();
-    await card.getByText('Indicative barangay anchor · not GPS').waitFor();
-   }
-   await input.fill('Veteranos');
-   await page.getByRole('option',{name:/Avenida Veteranos.*Tacloban/}).click();
-   await page.locator('.offline-map-highlight').waitFor();
-   await card.getByText('Avenida Veteranos',{exact:true}).waitFor();
-   await input.fill('Hilongos');
-   await input.press('ArrowDown');await input.press('Enter');
-   await card.getByText('Hilongos town center, Leyte',{exact:true}).waitFor();
-   await page.getByRole('img',{name:/Hilongos town center.* offline streets/}).waitFor();
-   await page.waitForFunction(()=>{const v=document.querySelector('.offline-map-canvas').getAttribute('viewBox').split(' ').map(Number);return Math.abs(v[0]+v[2]/2-124.745)<1e-7&&Math.abs(v[1]+v[3]/2+10.373)<1e-7});
-   // A tap is a geographic selection, not a snap to a nearby street or city.
-   const point=await map.evaluate(el=>{const box=el.getBoundingClientRect(),p=el.createSVGPoint();p.x=Math.round(box.left+box.width*.50);p.y=Math.round(box.top+box.height*.60);const q=p.matrixTransform(el.getScreenCTM().inverse());return {screenX:p.x,screenY:p.y,lon:q.x,lat:-q.y};});
-   await page.mouse.click(point.screenX,point.screenY);
-   await card.getByText('Selected point',{exact:true}).waitFor();
-   const expected=Math.abs(point.lat).toFixed(5)+'°'+(point.lat<0?'S':'N')+'  '+Math.abs(point.lon).toFixed(5)+'°'+(point.lon<0?'W':'E');
-   const actual=await card.locator('dd').first().innerText();
-   assert(actual.replace(/\s+/g,' ').includes(expected.replace(/\s+/g,' ')));
-   assert.equal(await page.locator('[data-layer=maritime-boundaries] path').count(),1);
-   assert.equal(await page.locator('.offline-map-safety').textContent(),'Reference map · not for navigation');
-   await input.fill('10.375123, 124.748456');
-   await page.getByRole('option',{name:/10\.375123, 124\.748456/}).click();
-   await card.getByText('Selected point',{exact:true}).waitFor();
-   await card.getByText(/10\.37512°N\s+124\.74846°E/).waitFor();
-   await zoomTo(.04);
-   assert.equal(await page.locator('.offline-map-world').count(),0);
-   assert.equal(await page.locator('[data-layer=local-coastline]').count(),1);
-   await page.waitForFunction(()=>{const v=document.querySelector('.offline-map-canvas').getAttribute('viewBox').split(' ').map(Number);return Math.abs(v[0]+v[2]/2-124.748456)<1e-7&&Math.abs(v[1]+v[3]/2+10.375123)<1e-7});
-   const beforeDrag=await map.getAttribute('viewBox');
-   const drag=await map.boundingBox();
-   await page.mouse.move(drag.x+drag.width*.35,drag.y+drag.height*.65);
-   await page.mouse.down();await page.mouse.move(drag.x+drag.width*.45,drag.y+drag.height*.65,{steps:12});await page.mouse.up();
-   assert.notEqual(await map.getAttribute('viewBox'),beforeDrag);
-   // Bounded reference extracts in Luzon, Visayas and Mindanao.
-   for(const [term,title] of [['Bontoc','Bontoc town center, Mountain Province'],['Janiuay','Janiuay town center, Iloilo'],['Talakag','Talakag town center, Bukidnon']]){
-    await input.fill(term);
-    await page.getByRole('option',{name:title+' Offline street area',exact:true}).click();
-    await card.getByText(title,{exact:true}).waitFor();
-    await page.getByRole('img',{name:title+' offline streets',exact:true}).waitFor();
-    await page.waitForFunction(()=>document.querySelector('.offline-map-coverage')?.textContent==='Local street extract · partial coverage');
-    assert((await page.locator('[data-layer=philippine-streets] path').count())>=2);
-   }
-   await input.fill('zz-no-such-location');
-   await page.getByText('No matching place in the offline map.').waitFor();
-   await input.press('Escape');assert.equal(await input.getAttribute('aria-expanded'),'false');
-   await page.reload();await card.getByText('Philippines',{exact:true}).waitFor();
-   assert.deepEqual(external,[]);
-  }finally{page.off('request',observe)}
- });
+ await check('Maps requires internet while other modules remain available',async()=>{await context.setOffline(true);await go('Maps');await page.getByRole('main',{name:'Online map',exact:true}).waitFor();await page.getByText('Maps require an internet connection.',{exact:false}).waitFor();assert.equal(await page.getByRole('button',{name:'Start GPS'}).isDisabled(),true);assert.equal(await page.locator('.online-map-reticle').count(),0);});
  await check('all modules open in airplane mode',async()=>{for(const name of ['Encyclopedia','Agriculture','First Aid','Engineering & Repairs','Personal Documents','Utilities','Settings']){await go(name);await page.getByRole('heading',{name,exact:true}).waitFor()}});
  await check('agriculture works offline with search, deep links and saved articles',async()=>{await go('Agriculture');await page.getByRole('heading',{name:'Agriculture',exact:true}).waitFor();await page.getByRole('textbox',{name:'Search agriculture'}).fill('pechay');await page.getByRole('link',{name:/Growing pechay/}).click();await page.getByRole('heading',{name:'Growing pechay (bok choy)',exact:true}).waitFor();assert.equal(new URL(page.url()).hash,'#/agriculture/pechay');assert.equal(await page.locator('.agriculture a[href^="http"]').count(),0);await page.getByRole('button',{name:'Bookmark article'}).click();await page.reload();await page.getByRole('heading',{name:'Growing pechay (bok choy)',exact:true}).waitFor();assert.equal(await page.getByRole('button',{name:'Remove bookmark'}).getAttribute('aria-pressed'),'true');await page.getByRole('link',{name:'Agriculture',exact:true}).click();await page.getByRole('textbox',{name:'Search agriculture'}).fill('');await page.getByRole('button',{name:'Show bookmarked agriculture articles'}).click();assert.equal(await page.locator('.agriculture-card').count(),1);await page.goto(url+'/#/plants-agriculture');await page.waitForURL('**/#/agriculture');});
  await check('offline encyclopedia discovery and deep links',async()=>{await go('Encyclopedia');await page.getByRole('heading',{name:'Encyclopedia',exact:true}).waitFor();assert.equal(await page.locator('.ency-card').count(),24);await page.getByRole('textbox',{name:'Search offline encyclopedia'}).fill('kalamunggay');await page.getByRole('link',{name:/Malunggay/}).click();await page.getByRole('heading',{name:'Malunggay',exact:true}).waitFor();assert.equal(new URL(page.url()).hash,'#/encyclopedia/malunggay');assert.equal(await page.locator('.ency-facts li').count(),3);await page.getByRole('button',{name:'Bookmark entry'}).click();await page.reload();await page.getByRole('heading',{name:'Malunggay',exact:true}).waitFor();assert.equal(await page.getByRole('button',{name:'Remove bookmark'}).getAttribute('aria-pressed'),'true');assert.equal(await page.locator('.ency-safety').count(),1);await page.locator('.ency-toolbar a').click();await page.getByRole('button',{name:'Saved (1)',exact:true}).click();assert.equal(await page.locator('.ency-card').count(),1);await page.getByRole('button',{name:'Saved (1)',exact:true}).click();assert.equal(await page.getByRole('link',{name:'Wikipedia',exact:true}).count(),0);await page.getByRole('textbox',{name:'Search offline encyclopedia'}).fill('bowline');await page.getByRole('link',{name:/Bowline knot/}).first().click();await page.getByRole('heading',{name:'Bowline knot',exact:true}).waitFor();assert.equal(await page.locator('.ency-prose ol li').count(),5);await page.locator('.ency-toolbar a').click();await page.getByRole('button',{name:'Random article'}).click();await page.waitForURL('**/#/encyclopedia/*');await page.locator('.ency-facts').waitFor();assert((await page.locator('.ency-facts li').count())>=3)});

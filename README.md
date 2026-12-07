@@ -1,5 +1,6 @@
 # RR: CyberScout Field Deck
-An offline-first field knowledge and preparedness companion.
+
+Field knowledge and preparedness companion. Built-in reference modules remain offline-first; Maps requires internet.
 
 ## Run
 ```sh
@@ -9,4 +10,4 @@ npm run build
 npm run test:browser
 ```
 
-CyberScout includes a reference chat, preparedness notes, online encyclopedia search with saved offline introductions, a local document reader, an emergency checklist, and unit conversion. Chat can optionally connect to your configured model; no AI service or key is bundled. After the first online load, app assets and built-in references are available offline. Browser storage can be cleared and is not an encrypted vault. Keep backups of important files. The prototype does not replace emergency services or professional training.
+See [architecture](docs/ARCHITECTURE.md) and [online Maps](docs/MAPS.md). The prototype does not replace emergency services, professional training or official navigation sources. Back up personal documents; browser storage is not an encrypted vault.
