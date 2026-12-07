@@ -1209,5 +1209,50 @@
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
     "description": "Slanting mangrove prop roots along a tidal channel at Bakhawan Eco-Park in Kalibo, Aklan.",
     "pinnedSha256": "57335dd284404b9478822acbd0aa75a1c8146d428ee1814c42121d9fc04ed916"
+  },
+  {
+    "id": "banana",
+    "file": "TADECO Banana Farm Sto. Tomas.jpg",
+    "credit": "Choy4311",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "description": "Rows of cultivated bananas behind a fence in Santo Tomas, Davao del Norte.",
+    "pinnedSha256": "8c935ef037f3d60328a972a0d945aea037bec7353147aa85ca6871690190d22e"
+  },
+  {
+    "id": "rice",
+    "file": "Practical work in Field.jpg",
+    "credit": "njanam92",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "description": "Agriculture students transplanting rice seedlings in a shallow flooded field.",
+    "pinnedSha256": "eac9b711f72f7cb35ec98a88f1eb959ff6ac2389f3995f1baa611c46d70102b3"
+  },
+  {
+    "id": "jackfruit",
+    "file": "Artocarpus heterophyllus 01 - Fruit.jpg",
+    "credit": "Daniel Di Palma",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "description": "Jackfruits (Artocarpus heterophyllus) growing directly from the trunk.",
+    "pinnedSha256": "355b8f6bf9730cde47f5b20d301da603fe69c8aa016169b7b9d3f80e164f4127"
+  },
+  {
+    "id": "okra",
+    "file": "Okra -- Abelmoschus esculentus.jpg",
+    "credit": "jim evans",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "description": "Pale yellow okra flower and green seed pods on an okra plant (Abelmoschus esculentus).",
+    "pinnedSha256": "317fabf9bedbd9b4bc928136269803a37db3c666134d86ce89b0fdb560a200f6"
+  },
+  {
+    "id": "tokay-gecko",
+    "file": "Tokay gecko (Gekko gecko) adult male.jpg",
+    "credit": "Mark O’Shea",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+    "description": "Adult male tokay gecko with orange spots from Manufahi, Timor-Leste. Cropped from a published research figure.",
+    "pinnedSha256": "1948dc625e4bb26b0984a70ec0c903014da81b5efdb8aea8caf0bf0f144aaa45"
   }
 ]
