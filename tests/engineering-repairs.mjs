@@ -8,7 +8,8 @@ const articles={
  'cross-head-screwdrivers':['Phillips and Pozidriv','Bronzaclose','CC0 1.0'],
  'combination-wrenches':['Combination wrench anatomy','Ocdp','CC BY-SA 3.0'],
  'digital-caliper-anatomy':['Digital caliper anatomy','Hardyplants','CC0 1.0'],
- 'impact-tool-damage':['Mushroomed impact-tool heads','Glenn McKechnie','CC BY-SA 3.0']
+ 'impact-tool-damage':['Mushroomed impact-tool heads','Glenn McKechnie','CC BY-SA 3.0'],
+ 'adjustable-wrench-jaws':['Adjustable wrench jaws','Mike Peel','CC BY-SA 4.0']
 };
 const link=(id='')=>new URL('/#/engineering-repairs'+(id?'/'+id:''),url).href;
 let browser;
@@ -42,7 +43,7 @@ try{
    const page=await context.newPage();page.on('pageerror',error=>errors.push(error.message));
    await page.goto(link());
    await page.getByRole('heading',{level:1,name:'Engineering & Repairs'}).waitFor();
-   assert.equal(await page.locator('.engineering-card').count(),4);
+   assert.equal(await page.locator('.engineering-card').count(),Object.keys(articles).length);
    await page.getByText('More offline reference notes',{exact:true}).click();
    const oldReference=page.getByRole('button',{name:/Practical Action/});
    await oldReference.click();
@@ -55,8 +56,10 @@ try{
    await page.getByRole('link',{name:'Engineering & Repairs',exact:true}).click();
    await search.fill('');
    await page.getByRole('button',{name:'Hand tools',exact:true}).click();
-   assert.equal(await page.locator('.engineering-card').count(),2);
+   assert.equal(await page.locator('.engineering-card').count(),3);
    await page.getByRole('button',{name:'All',exact:true}).click();
+   await search.fill('jaw opening');
+   await page.getByRole('link',{name:/Adjustable wrench jaws/}).waitFor();
    await search.fill('there-is-no-match');
    await page.getByText('No matching articles.').waitFor();
    for(const [id,[title,credit,license]] of Object.entries(articles)){
@@ -79,7 +82,7 @@ try{
    await page.goto(link('not-a-guide'));await page.getByRole('heading',{name:'Article not found'}).waitFor();
    assert.deepEqual(external,[]);
    assert.deepEqual(errors,[]);
-   console.log('PASS Engineering: all four photos/credits and deep links, search, filter and reader rail cold offline at '+width+'px');
+   console.log('PASS Engineering: all five photos/credits and deep links, search, filter and reader rail cold offline at '+width+'px');
   }finally{await context.close()}
  }
 }finally{await browser?.close();if(server?.pid)try{process.kill(-server.pid,'SIGTERM')}catch{}}

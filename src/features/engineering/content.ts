@@ -2,6 +2,7 @@ import drivers from './photos/drivers.webp';
 import wrenches from './photos/wrenches.webp';
 import caliper from './photos/caliper.webp';
 import chisels from './photos/chisels.webp';
+import adjustable from './photos/adjustable.webp';
 
 type Reference = {label:string;url:string};
 type Photograph = {src:string;alt:string;title:string;credit:string;source:string;license:Reference;width:number;height:number};
@@ -47,5 +48,14 @@ export const repairEntries:RepairEntry[]=[
    {title:'Why it is unsafe',body:'A damaged striking end can release fragments when hit. Eye protection does not make a damaged tool acceptable. OSHA treats mushroomed heads as a defect to keep out of service.'},
    {title:'Other hard stops',body:'Loose tool heads, split handles and spread wrench jaws are other reasons to stop using a hand tool. This reference does not cover grinding, reshaping or repairing hardened tools.'}
   ],sources:[{label:'OSHA · Hand tools, 29 CFR 1926.301',url:'https://www.osha.gov/laws-regs/regulations/standardnumber/1926/1926.301'},{label:'OSHA · Hand and Power Tools',url:'https://www.osha.gov/sites/default/files/publications/OSHA3080.pdf'}]
+ },
+ {
+  id:'adjustable-wrench-jaws',title:'Adjustable wrench jaws',category:'Hand tools',description:'Tell tool length apart from jaw capacity, and spot when a wrench is no longer fit for use.',
+  photo:{src:adjustable,width:800,height:450,alt:'Adjustable wrench with one movable jaw, the knurled adjustment wheel, and a 150 mm marking on the handle.',title:'Adjustable spanner',credit:'Mike Peel (www.mikepeel.net)',source:commons+'Adjustable_spanner.jpg',license:{label:'CC BY-SA 4.0',url:'https://creativecommons.org/licenses/by-sa/4.0/'}},
+  sections:[
+   {title:'One fixed jaw, one moving jaw',body:'The open head grips across the flat sides of a fastener. The fixed jaw stays in place; the small knurled wheel shifts the moving jaw. Unlike a fixed-size open end, the same adjustable head can fit a range of widths.'},
+   {title:'Length is not capacity',body:'The handle in the photo is marked 150 mm. That is the nominal wrench length, not the largest nut it can grip. A separate manufacturer specification gives maximum jaw opening. For example, Bahco lists its 8070 as a nominal 150 mm wrench with a 20 mm jaw opening. That specification is for the 8070, not an identification of the photographed tool.'},
+   {title:'When the wrench is unfit',body:'A spread, cracked or visibly damaged jaw can slip; keep the tool out of service. An adjustable wrench is not a torque-measuring tool or a substitute for the specified tooling on a safety-critical assembly.'}
+  ],sources:[{label:'CCOHS · Hand Tools: Wrenches',url:'https://www.ccohs.ca/oshanswers/safety_haz/hand_tools/wrenches.html'},{label:'Bahco · Wrench length and jaw opening, model 8070',url:'https://media.bahco.com/media/media-download/catalogue/2020%20AUS%20Catalogue.pdf#page=145'},{label:'OSHA · Hand tool condition',url:'https://www.osha.gov/laws-regs/regulations/standardnumber/1926/1926.301'}]
  }
 ];
