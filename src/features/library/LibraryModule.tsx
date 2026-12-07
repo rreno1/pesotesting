@@ -1,6 +1,0 @@
-import {useState} from 'react';
-import {Search} from 'lucide-react';
-import {references,searchReferences} from './references';
-import {ReferenceCard} from './ReferenceCard';
-export function LibraryModule({name}:{name:string}){const [q,setQ]=useState(''),[cat,setCat]=useState('All');const cats=['All',...new Set(references.filter(r=>r.module===name).map(r=>r.category))];const items=searchReferences(q,name).filter(r=>cat==='All'||r.category===cat);
-return <main className="module"><h1>{name}</h1><p className="module-note">{name==='Plants & Agriculture'?'Never rely on an app alone to determine whether a wild plant is edible.':name==='First Aid'?'Reference material is not a substitute for emergency services or training.':'Explore curated reference materials.'}</p><div className="searchbar"><Search size={18}/><input aria-label="Search references" placeholder="Search references…" value={q} onChange={e=>setQ(e.target.value)}/></div><div className="filters">{cats.map(c=><button key={c} className={c===cat?'active':''} onClick={()=>setCat(c)}>{c}</button>)}</div><p className="module-note">Tap a card to read its packaged offline reference. Original publications are linked separately and need internet.</p><div className="resource-grid">{items.map(r=><ReferenceCard key={r.url} item={r}/>)}</div>{!items.length&&<p className="empty">No matching references.</p>}</main>}
