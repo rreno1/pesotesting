@@ -1,18 +1,32 @@
 # Online Maps — canonical architecture
-Maps is online-only. Other modules remain offline-first. Do not reintroduce geographic packs, custom renderers or persistent tile storage.
-- Lazy React module, MapLibre GL JS, OpenFreeMap Liberty vector tiles (OSM / OpenMapTiles attribution retained). Round joins do not alter coordinates; source generalization still limits precision. Bounded in-memory tile cache.
-- Reticle selects WGS84 coordinates. Explicit search and lookup use Photon; elevation uses Open-Meteo Copernicus GLO-90. Reverse address is a nearby mapped feature, not containment proof. Missing fields remain unavailable. Barangay and region hierarchy are not independently verified.
-- Opt-in browser location watch displays reported accuracy and updates marker; initial fix recenters. Stops on unmount, retry, offline or user request. Location may use sources other than GPS. Selected coordinates can reach third-party providers.
-- Configure VITE_MAP_STYLE_URL, VITE_MAP_GEOCODER_URL (Photon-compatible), VITE_MAP_ELEVATION_URL (Open-Meteo-compatible). No secrets in VITE variables. Photon public demo is fair-use, not SLA; configure managed/self-hosted service for production demand. Open-Meteo default is noncommercial only.
-- Service worker retains application/knowledge assets, not external geographic data. Activation retires older app shells and legacy map-download caches; preserves unrelated data and documents.
-## Outstanding accuracy work
-PSA/NAMRIA boundary and address verification, DPWH road cross-checks, authoritative maritime boundaries, ferry routes, verified survival POIs, routing, worldwide address completeness and higher-resolution elevation are unfinished. Not a sole emergency or marine navigation system. No guarantee of complete street/coastline detail.
-## Validation
-Run npm install, npm run build, npm run test:browser. Test GPS granted/denied, disconnect/reconnect, provider failures, slow network, mobile memory and gestures, and independently compare boundaries and addresses against official data before release.
 
-## Live data additions
-The PSA/NAMRIA GeoRisk barangay layer is queried by point intersection (June 2016 indicative dataset). Only a single result is accepted; overlapping/no results and service failures remain explicitly unresolved. It does not establish a current legal boundary. Marine Regions/VLIZ WMS reference EEZ overlay is optional; claims may overlap and the overlay is not an official nautical chart. NAMRIA remains the official Philippine reference. Nearby resources use a user-triggered, 5 km Overpass query capped at 300 elements, with straight-line distances, at most three candidates per category and no assertion of completeness, water safety, current access or routing. Configure VITE_MAP_OVERPASS_URL for managed usage. Public Overpass is a shared best-effort service, not an emergency SLA. GPS recenter and coordinate search are supported. Runtime endpoint behavior, coverage, DPWH comparison, current PSGC hierarchy, and official nautical data remain to be independently validated.
+Maps is online-only. Knowledge, guides, agriculture and other existing offline modules are unchanged. Do not reintroduce offline geographic packs, custom renderers, geographic persistent caching or unsupported emergency-ready claims.
 
-NAMRIA official Philippine archipelagic baselines and EEZ FeatureServer layers are loaded on demand as vector references, separate from global Marine Regions. No local data files. Marine claims are source representations, not adjudications. Map controls prevent lookup while moving; stale requests are aborted; provider requests time out after 22 seconds. The build runs deterministic mocked provider and geometry-math tests (npm run test:map). They do not validate actual geographic coverage. Default global raster background layers are suppressed to preserve the black vector theme.
+## Implementation
+- Lazy React / MapLibre GL JS with OpenFreeMap Liberty vector tiles. OSM / OpenMapTiles attribution retained. Black background, white geographic features, rounded line joins, green center reticle, top-right location card. Source geometry is not artificially smoothed. Tile resolution, overzoom, coverage, Web Mercator polar limit and source accuracy remain constraints.
+- A reticle selects WGS84 coordinates; opt-in device location watches report horizontal accuracy and coordinates separately from the reticle, and allow recentering. Browser geolocation may use signals other than GPS. No persistent location history. Search accepts place text or valid latitude/longitude. Location lookup uses Photon and 90 m Copernicus GLO-90 via Open-Meteo; nearest mapped address is not an exact address or verified containment. Unknowns remain unknown.
+- Philippine administrative hierarchy: PSA GeoRisk indicative June 2016 polygon point intersection (region, province, city, barangay). Single unique polygon only; historical administrative names may differ from current PSGC. Street and postal code remain nearest-feature estimates.
+- National roads: DPWH RBIA small, user-triggered envelope query (500-feature cap, reject incomplete output). Amber reference lines, cleared on map movement. Not local-road verification.
+- Maritime: optional Marine Regions/VLIZ global EEZ raster overlay; separately, NAMRIA Philippine archipelagic baselines and EEZ vector sources (green and amber). Claims may overlap; these are source representations, not adjudications or nautical charts. Ferry lines from OSM only where mapped; no schedules or navigational guarantee.
+- Nearby resources: explicit 5 km Overpass query (300 element cap), sorted straight-line distance, up to three candidates per category. Hospital/clinic, emergency assembly/evacuation, fire/police and mapped water. Not verified open, accessible, nearest or potable.
+- Reference routing: OSRM/FOSSGIS car and foot endpoints, explicit origin and destination. Reject endpoint snaps beyond 100 m. No live closures, hazards, schedules, turn-by-turn or emergency-safe guarantee. Route status identifies destination.
+- Abort stale requests on movement/unmount where applicable; 22-second provider timeout, 96-tile in-memory cache cap per source, optional overlays, no persistent geographical datasets. Browser HTTP cache is controlled by browser/provider; legacy app map cache and old shell generations removed on service-worker activation. Preserve unrelated storage, bookmarks and personal documents.
 
-Philippine indicative point intersection also returns region, province, city and barangay attributes from the same polygon, avoiding mixing unrelated nearby address components where available. The historic names are explicitly marked, not current PSGC verification. DPWH RBIA national-road cross-check is a user-triggered small envelope, rejects truncated responses, clears on map movement, and distinguishes national roads from local street coverage. Optional OSRM/FOSSGIS walking and driving reference routes reject endpoints snapped over 100 m; no live closures, hazards, access or ferry schedule assurance. Configure VITE_MAP_CAR_ROUTE_URL and VITE_MAP_WALK_ROUTE_URL with licensed OSRM-compatible route endpoints before sustained/production use. Default public services are best-effort, reasonable noncommercial use only. No full worldwide validation is claimed.
+## Provider configuration
+VITE_MAP_STYLE_URL, VITE_MAP_GEOCODER_URL (Photon-compatible), VITE_MAP_ELEVATION_URL (Open-Meteo-compatible), VITE_MAP_OVERPASS_URL, VITE_MAP_CAR_ROUTE_URL and VITE_MAP_WALK_ROUTE_URL (OSRM-compatible full route endpoint). No secrets in VITE variables. Public Photon, Overpass and FOSSGIS endpoints are shared fair-use services with no emergency SLA; Open-Meteo default is noncommercial. Configure licensed or managed services before commercial/sustained production use. Tile, selected and route coordinates may reach external providers.
+
+## Source documentation
+- https://openfreemap.org/quick_start/
+- https://openmaptiles.org/docs/schema/
+- https://github.com/komoot/photon/blob/master/docs/api-v1.md
+- https://open-meteo.com/en/docs/elevation-api
+- https://portal.georisk.gov.ph/arcgis/rest/services/PSA/Barangay/MapServer/layers
+- https://services1.arcgis.com/IwZZTMxZCmAmFYvF/ArcGIS/rest/services/Road_Classification/FeatureServer/1
+- https://marineregions.org/webservices.php
+- https://services1.arcgis.com/a6ZiHo6on1rCIXAc/ArcGIS/rest/services/ph_arch_baselines/FeatureServer
+- https://services1.arcgis.com/a6ZiHo6on1rCIXAc/ArcGIS/rest/services/EEZ/FeatureServer
+- https://wiki.openstreetmap.org/wiki/Overpass_API
+- https://routing.openstreetmap.de/about.html
+
+## Validation and release gates
+Run npm install, npm run build (includes npm run test:map), npx playwright install chromium, npm run test:map-browser and npm run test:browser. Mocked tests exercise application logic, not live provider correctness. Record actual provider results and independently compare known land/coast/road/address control points, current PSGC records and maritime claims. Test live GPS granted/denied on physical devices, poor network, mobile frame rates and memory, external CORS/service availability, overzoom and global address gaps. No emergency navigation release claim without these checks; no provider can guarantee absolute completeness. No verification is implied by a successful build.

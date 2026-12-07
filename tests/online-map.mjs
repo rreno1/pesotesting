@@ -3,7 +3,7 @@ import {readFile} from 'node:fs/promises';
 import ts from 'typescript';
 const source=await readFile(new URL('../src/features/maps/providers.ts',import.meta.url),'utf8');
 const js=ts.transpileModule(source,{compilerOptions:{target:ts.ScriptTarget.ES2022,module:ts.ModuleKind.ESNext}}).outputText;
-const {validPoint,distance,coordinateInput,nearbyResults,barangayAt,namriaLayer}=await import('data:text/javascript;base64,'+Buffer.from(js).toString('base64'));
+const {validPoint,distance,coordinateInput,nearbyResults,barangayAt,namriaLayer,routeBetween,dpwhRoads}=await import('data:text/javascript;base64,'+Buffer.from(js).toString('base64'));
 const p={lat:10.373,lon:124.749};
 assert.deepEqual(coordinateInput('10.373, 124.749'),p);
 assert.equal(coordinateInput('92, 0'),null);
@@ -22,5 +22,11 @@ const saved=globalThis.fetch;try{
  globalThis.fetch=async()=>new Response(JSON.stringify({error:{message:'unavailable'}}));
  await assert.rejects(()=>barangayAt(p,signal));
  await assert.rejects(()=>namriaLayer('EEZ',signal));
+ await assert.rejects(()=>dpwhRoads(p,signal));
+ const dest={lat:10.374,lon:124.749};const route={distance:120,duration:90,geometry:{type:'LineString',coordinates:[[p.lon,p.lat],[dest.lon,dest.lat]]}};
+ globalThis.fetch=async()=>new Response(JSON.stringify({code:'Ok',routes:[route],waypoints:[{distance:4},{distance:5}]}));
+ assert.deepEqual(await routeBetween(p,dest,'foot',signal),route);
+ globalThis.fetch=async()=>new Response(JSON.stringify({code:'Ok',routes:[route],waypoints:[{distance:4},{distance:101}]}));
+ await assert.rejects(()=>routeBetween(p,dest,'foot',signal));
 }finally{globalThis.fetch=saved;}
 console.log('PASS coordinate parsing, distance, candidate validation, ambiguous barangay and provider failures (mocked).');
