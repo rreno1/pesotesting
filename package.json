@@ -5,11 +5,12 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "npm run photos:prepare && npm run encyclopedia:photos && tsc --noEmit && vite build",
+    "build": "npm run photos:prepare && npm run encyclopedia:photos && npm run test:map && tsc --noEmit && vite build",
     "preview": "vite preview",
     "test:browser": "node tests/regression.mjs",
     "photos:prepare": "node scripts/prepare-guide-photos.mjs",
-    "encyclopedia:photos": "node scripts/prepare-encyclopedia-photos.mjs"
+    "encyclopedia:photos": "node scripts/prepare-encyclopedia-photos.mjs",
+    "test:map": "node tests/online-map.mjs"
   },
   "dependencies": {
     "react": "^18.3.1",
