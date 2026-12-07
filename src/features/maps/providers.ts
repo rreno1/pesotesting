@@ -1,3 +1,13 @@
+import type {StyleSpecification} from 'maplibre-gl';
+const STYLE=import.meta.env.VITE_MAP_STYLE_URL||'https://tiles.openfreemap.org/styles/liberty';
+let styleRequest:Promise<StyleSpecification>|undefined;
+let styleFetchedAt=0;
+export function prepareMapStyle(){
+ if(styleRequest&&(!styleFetchedAt||Date.now()-styleFetchedAt<300000))return styleRequest;
+ styleFetchedAt=0;
+ styleRequest=fetch(STYLE,{signal:AbortSignal.timeout(22000),cache:'default',credentials:'omit'}).then(async r=>{if(!r.ok)throw Error('Map style unavailable');const style=await r.json() as StyleSpecification;if(style.version!==8||!Array.isArray(style.layers)||!style.sources)throw Error('Invalid map style');styleFetchedAt=Date.now();return style;}).catch(e=>{styleRequest=undefined;throw e});
+ return styleRequest;
+}
 export type Point={lat:number;lon:number};
 export type Nearby={name:string;category:string;meters:number;lat:number;lon:number;id:string};
 export const MARINE='https://geo.vliz.be/geoserver/MarineRegions/wms?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=eez_boundaries&STYLES=&TRANSPARENT=TRUE&SRS=EPSG:3857&BBOX={bbox-epsg-3857}&WIDTH=256&HEIGHT=256&FORMAT=image/png';

@@ -1,0 +1,28 @@
+/* Shared surfaces, typography and interaction sizes for all module layouts. */
+.module:not(.editorial-reader){width:min(100%,var(--content-width));padding:var(--space-5) var(--space-5) 40px}
+.module:not(.editorial-reader) :is(h1,.editorial-library-heading h1,.ency-heading h1){font-size:var(--font-title);line-height:1.15;letter-spacing:-.035em;font-weight:650;margin:0 0 8px}
+.module :is(.editorial-library-heading,.ency-heading){margin:0 0 var(--space-4);padding:0}
+.module :is(.editorial-library-heading p,.ency-heading p,.module-note){font-size:var(--font-ui);line-height:1.55;color:var(--muted)}
+:where(.resource-card,.guide-card,.ency-card,.agriculture-card,.engineering-card,.home-reference,.home-status,.ency-discovery){border-radius:var(--card-radius)}
+.module :is(.resource-grid,.guide-grid,.ency-grid,.agriculture-grid,.engineering-grid){gap:var(--space-3)}
+.module :is(.resource-card,.ency-card,.agriculture-card,.engineering-card,.ency-discovery){background:var(--surface);border:1px solid var(--border);border-radius:var(--card-radius);color:var(--text)}
+.module :is(.resource-card,.agriculture-card){padding:var(--space-4)}
+.module :is(.ency-card-copy,.engineering-card>div){padding:var(--space-4)}
+.module :is(.resource-card h3,.ency-card h2,.agriculture-card h2,.engineering-card h2,.aid-card strong){font-size:var(--font-card);font-weight:650;line-height:1.35;letter-spacing:-.015em}
+.module :is(.resource-card p,.ency-card-copy p,.agriculture-card p,.engineering-card p){font-size:var(--font-ui);color:var(--muted);line-height:1.55}
+.module :is(.resource-card,.ency-card,.agriculture-card,.engineering-card):is(:hover,:focus-within){border-color:var(--border-strong)}
+.module :is(.guide-category,.ency-kicker,.agriculture-category,.engineering-card span){font-size:var(--font-caption);font-weight:600;letter-spacing:.02em}
+.module :is(.searchbar,.ency-selects select,.resource-card select,.resource-card input:not([type=checkbox]),.ency-actions button,.ency-actions a,.guide-saved,.primary){min-height:var(--control-height);border-radius:var(--control-radius);font-size:var(--font-ui)}
+.module .searchbar:focus-within{border-color:var(--accent)}
+.module .filters{gap:var(--space-4);margin:var(--space-3) 0 var(--space-5)}
+.module .filters button{min-height:var(--control-height);font-size:var(--font-ui)}
+.module :is(.section-title,.editorial-list-heading h2,.ency-categories h2,.ency-results h2){font-size:19px;line-height:1.35;letter-spacing:-.02em;font-weight:650}
+.editorial-reader :is(.editorial-heading h1,.ency-reader h1){font-size:var(--font-article);font-weight:650;line-height:1.16}
+.editorial-reader :is(.guide-reader-bar,.ency-toolbar){min-height:56px;margin-bottom:var(--space-3);padding-block:8px}
+.editorial-reader :is(.guide-section p,.guide-steps,.ency-prose p,.ency-prose li){font-size:var(--font-body);line-height:1.7;color:#c9c9c9}
+.editorial-reader :is(.editorial-heading .guide-intro,.ency-deck){font-size:16px;line-height:1.65;color:var(--muted)}
+.editorial-reader :is(.editorial-hero img,.editorial-figure img,.ency-figure img,.agriculture-photo img,.engineering-photo img){border-radius:var(--card-radius)}
+.editorial-reader :is(.editorial-hero figcaption,.editorial-figure figcaption,.ency-figure figcaption,.agriculture-photo figcaption,.engineering-photo figcaption){font-size:var(--font-caption);color:var(--muted);line-height:1.5}
+.editorial-reader :is(.guide-warning,.guide-quick-actions,.ency-safety){border-radius:var(--control-radius)}
+.module .empty{font-size:var(--font-ui)}
+@media(max-width:600px){.module:not(.editorial-reader){padding:var(--space-4) var(--space-3) 36px}.module :is(.resource-card,.agriculture-card,.ency-card-copy,.engineering-card>div){padding:var(--space-3)}}

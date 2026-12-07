@@ -7,7 +7,9 @@ import {OfflineStatus} from '../core/offline/OfflineStatus';
 import {APP_VERSION} from './version';
 import {Spinner} from '../shared/ui/Spinner';
 import {Home} from '../features/home/Home';
-const OnlineMap=lazy(()=>import('../features/maps/OnlineMap').then(m=>({default:m.OnlineMap})));
+import {prepareMapStyle} from '../features/maps/providers';
+const importMap=()=>import('../features/maps/OnlineMap');
+const OnlineMap=lazy(()=>{if(navigator.onLine)void prepareMapStyle().catch(()=>{});return importMap().then(m=>({default:m.OnlineMap}));});
 const SurvivalGuides=lazy(()=>import('../features/guides/SurvivalGuides').then(m=>({default:m.SurvivalGuides})));
 const Agriculture=lazy(()=>import('../features/agriculture/Agriculture').then(m=>({default:m.Agriculture})));
 const FirstAid=lazy(()=>import('../features/first-aid/FirstAid').then(m=>({default:m.FirstAid})));
@@ -33,7 +35,7 @@ useEffect(()=>{
 },[]);
 useEffect(()=>{document.getElementById('boot-screen')?.remove()},[]);
 function go(name:string){navigate(name);closeDrawer()}
-const navigation=<><nav aria-label="Main navigation">{modules.map(({name,icon:Icon})=><button key={name} className={page===name?'selected':''} aria-current={page===name?'page':undefined} onClick={()=>go(name)}><Icon size={19}/>{name}</button>)}</nav><footer>Field Deck · v{APP_VERSION}</footer></>;
+const navigation=<><nav aria-label="Main navigation">{modules.map(({name,icon:Icon})=><button key={name} className={page===name?'selected':''} aria-current={page===name?'page':undefined} onPointerEnter={name==='Maps'?()=>{void importMap().catch(()=>{})}:undefined} onFocus={name==='Maps'?()=>{void importMap().catch(()=>{})}:undefined} onClick={()=>go(name)}><Icon size={19}/>{name}</button>)}</nav><footer>Field Deck · v{APP_VERSION}</footer></>;
  return <div className="app">
  <aside className="app-sidebar desktop-sidebar"><div className="drawer-head"><img className="drawer-brand" src="/brand-horizontal.png" width={600} height={114} alt="RR: CyberScout Field Deck"/></div>{navigation}</aside>
  <dialog id="app-drawer" className="app-drawer" ref={drawer} aria-label="Navigation" onClose={()=>{setOpen(false);menu.current?.focus()}} onClick={e=>{if(e.target===e.currentTarget)closeDrawer()}}>
