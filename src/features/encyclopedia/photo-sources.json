@@ -3362,5 +3362,27 @@
     "pinnedSha256": "3f9f56e10f4f9631dcfca50270d19823fd31a9c4f8b4083045b3b73eb9ef0d31",
     "edit": "resized",
     "sourceUrl": "https://science.nasa.gov/earth/earth-observatory/the-growth-of-manila-86780/"
+  },
+  {
+    "id": "sea-cucumbers",
+    "file": "Pepino de mar (Pearsonothuria graeffei), Anilao, Filipinas, 2023-08-22, DD 32.jpg",
+    "credit": "Diego Delso, delso.photo",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "description": "A blackspotted sea cucumber (Pearsonothuria graeffei) with dark feeding tentacles extended, photographed in Anilao, Philippines.",
+    "originalSha256": "6665fce48421341371d8cee46ad0ae0e496633c6ee096db6c7f219bc46c3affd",
+    "pinnedSha256": "fc81491fa2ade84b481f0aadcbded82cfba1af0e6f6f9b23921e3cd0c13ea481",
+    "edit": "resized"
+  },
+  {
+    "id": "reef-manta-ray",
+    "file": "Manta alfredi cruising - journal.pone.0046170.g002A.png",
+    "credit": "Jaine et al. (2012), PLOS ONE, Figure 2A",
+    "license": "CC BY 2.5",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.5/",
+    "description": "A reef manta ray (Mobula alfredi) swimming near Lady Elliot Island, Australia, seen from below with dark belly markings and rolled head fins.",
+    "originalSha256": "988079be02ff0af56cefa6540ef206c9ef8dc65bcd9ecd15077c6bcdae622588",
+    "pinnedSha256": "be99de72e4d38733fbc89f9d594417a35f4d76c31c85ee496fe4fef0f9da700d",
+    "edit": "panel A isolated from the published figure; resized"
   }
 ]
