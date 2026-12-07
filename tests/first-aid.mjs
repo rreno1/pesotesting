@@ -9,7 +9,7 @@ const url=process.env.TEST_URL||'http://127.0.0.1:4189';
 const preview=process.env.TEST_URL?null:spawn(process.execPath,['node_modules/vite/bin/vite.js','preview','--host','127.0.0.1','--port','4189','--strictPort'],{stdio:'ignore'});
 const profile=await mkdtemp(join(tmpdir(),'cyberscout-first-aid-'));
 const launch={headless:true,executablePath:process.env.CHROMIUM_PATH||undefined,args:['--no-sandbox'],...(process.env.TEST_PROXY?{proxy:{server:process.env.TEST_PROXY}}:{})};
-const articlePaths=['recognize-an-emergency','calling-for-emergency-help'];
+const articlePaths=['recognize-an-emergency','calling-for-emergency-help','possible-stroke'];
 let initial,offline;
 try{
  for(let n=0;n<30;n++){
@@ -37,12 +37,19 @@ try{
   await page.setViewportSize({width,height:850});
   await page.goto(url+'/#/first-aid');
   await page.getByRole('heading',{name:'First Aid',exact:true}).waitFor();
-  assert.equal(await page.locator('.aid-card').count(),2);
+  assert.equal(await page.locator('.aid-card').count(),3);
   assert.equal(await page.locator('.aid-card img, .aid-card svg[role="img"]').count(),0);
   await page.getByRole('searchbox',{name:'Search first aid'}).fill('landmark');
   assert.equal(await page.locator('.aid-card').count(),1);
   await page.locator('.aid-card').click();
   await page.waitForURL('**/#/first-aid/calling-for-emergency-help');
+  await page.goto(url+'/#/first-aid');
+  await page.getByRole('searchbox',{name:'Search first aid'}).fill('FAST');
+  assert.equal(await page.locator('.aid-card').count(),1);
+  await page.getByText('Recognizing a possible stroke',{exact:true}).click();
+  await page.waitForURL('**/#/first-aid/possible-stroke');
+  await page.getByText(/even if the signs have gone away/).waitFor();
+  await page.getByRole('img',{name:/FAST diagram/}).waitFor();
   for(const id of articlePaths){
    await page.goto(url+'/#/first-aid/'+id);
    await page.locator('.aid-diagram').first().waitFor();
@@ -66,7 +73,7 @@ try{
  }
  assert.deepEqual(external,[]);
  assert.deepEqual(errors,[]);
- console.log('PASS First Aid: cold airplane-mode restart, 2 deep links, 4 source-documented step diagrams, no cover diagrams, search, fallback, no remote requests (390/768/1440)');
+ console.log('PASS First Aid: cold airplane-mode restart, 3 deep links, 6 source-documented step diagrams, no cover diagrams, search, fallback, no remote requests (390/768/1440)');
 }finally{
  await initial?.close();await offline?.close();preview?.kill();await rm(profile,{recursive:true,force:true});
 }
