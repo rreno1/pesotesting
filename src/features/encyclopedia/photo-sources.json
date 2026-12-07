@@ -3006,5 +3006,43 @@
     "pinnedSha256": "38f00df2bc2e434604c7d18f8ea199b8c8e5189b5de3300d392c5ef20148af1a",
     "edit": "resized",
     "sourceUrl": "https://science.nasa.gov/image-detail/cfe11/"
+  },
+  {
+    "id": "spinner-dolphin",
+    "file": "Gray's spinner dolphin (Stenella longirostris longirostris) Panglao.jpg",
+    "credit": "Charles J. Sharp",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "description": "A spinner dolphin (Stenella longirostris) jumping above the water off Panglao, Bohol.",
+    "verificationUrl": "https://wwhandbook.iwc.int/en/species/spinner-dolphin",
+    "originalSha256": "223373871002d05be8f9fc7cc9fc8beb376c62537c7a198cc757d22c75031035",
+    "pinnedSha256": "dfc7ab700aaa30c584a4e032262ca06ce394684794c9fde4b6dcb95e92fffe3e",
+    "edit": "resized"
+  },
+  {
+    "id": "oceanic-whitetip-shark",
+    "file": "Oceanic whitetip shark, NOAA Fisheries species photograph",
+    "credit": "NOAA Fisheries",
+    "license": "Public domain",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "description": "An oceanic whitetip shark (Carcharhinus longimanus) photographed from below, with several striped fish below it. The source does not specify a location.",
+    "sourceUrl": "https://www.fisheries.noaa.gov/species/oceanic-whitetip-shark",
+    "originalUrl": "https://www.fisheries.noaa.gov/s3/styles/full_width/s3/dam-migration/oceanic_whitetip_shark.jpg?itok=XC2Gz4wW",
+    "verificationUrl": "https://www.fisheries.noaa.gov/national/about-us/website-policies-and-disclaimers",
+    "originalSha256": "7b66dbf9fee08c6305c438ff332fd3f6450af3b903e6e6c7688554a5cdee5b1f",
+    "pinnedSha256": "2e84dd6389248033289c43711f65fe0b71a5f56e81d6166578d06dc20f6a210e",
+    "edit": "resized"
+  },
+  {
+    "id": "mangrove-knee-roots",
+    "file": "Bruguiera gymnorhiza roots.jpg",
+    "credit": "Anonymous Powered",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "description": "Arching knee roots of Bruguiera gymnorhiza protruding from mud on Iriomote Island, Okinawa, Japan.",
+    "verificationUrl": "https://www.nparks.gov.sg/florafaunaweb/flora/3/2/3260",
+    "originalSha256": "7613b3147d44113ea4341f75a3b4b1744915fb0d73564f0470dd75cb5e651dbc",
+    "pinnedSha256": "7086dabcb47790ff55138e3a83ebe534dce0cfd3d8278c14e8954883765e4ab6",
+    "edit": "resized"
   }
 ]
