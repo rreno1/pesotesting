@@ -2,6 +2,9 @@
 .chat-chat-scroll{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;padding:var(--space-5) 0}
 .chat-status{display:flex;align-items:flex-start;gap:var(--space-3);margin-bottom:var(--space-6)}
 .chat-status .ui-page-heading{margin:0 0 var(--space-2)}
-.chat-chat-avatar{display:grid;place-items:center;flex:none;width:40px;height:40px;border-radius:50%;color:var(--accent);background:var(--surface-raised)}
+.chat-chat-avatar{display:grid;place-items:center;flex:none;width:40px;height:40px;border-radius:50%;color:var(--warning);background:rgba(242,189,104,.10)}
 .chat-composer{display:flex;align-items:center;gap:var(--space-2);flex:none;width:min(100%,730px);margin:var(--space-2) auto max(var(--space-3),env(safe-area-inset-bottom));padding:var(--space-2);border:1px solid var(--border);border-radius:var(--card-radius);background:var(--frost-control)}
 .chat-composer .ui-input{flex:1;min-width:0;border:0;background:transparent}
+
+.ui-card.chat-status{background:linear-gradient(145deg,rgba(242,189,104,.10),rgba(242,189,104,.025)),var(--surface);border-color:rgba(242,189,104,.19)}
+.chat-status .ui-page-heading h1{color:var(--warning)}
