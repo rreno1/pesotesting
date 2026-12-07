@@ -2676,5 +2676,29 @@
     "originalSha256": "3005acb9fbba01e69e805804f45c3e039c0b9b048bff16e98b3d181e1f92ce24",
     "pinnedSha256": "1a1694a5912895481d18318079a89dc8bbfed4488b08d28d9d1433520f3ea732",
     "edit": "resized"
+  },
+  {
+    "id": "golden-apple-snail",
+    "file": "Pomacea canaliculata 01.JPG",
+    "credit": "H. Zell",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "description": "Five photographed views of a golden apple snail shell (Pomacea canaliculata), showing the rounded whorls and wide opening. Not a guide to identifying live snails.",
+    "verificationUrl": "https://www.fws.gov/sites/default/files/documents/2025-01/ecological-risk-screening-summary-channeled-applesnail.pdf",
+    "originalSha256": "26bf00ee6f0d8704923650fc77d26dce1af4c01540ff8c831aec0be8680734fc",
+    "pinnedSha256": "968cba75cbb5e8e8e704c6c869453b5517ee10c1e99e5c1fec49012bf314c180",
+    "edit": "resized"
+  },
+  {
+    "id": "samar-cobra",
+    "file": "Naja samarensis 412179681.jpg",
+    "credit": "ryan_potts (ryanpotts on Wikimedia Commons)",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "description": "A Samar cobra (Naja samarensis) rearing in grass, with its yellow head and dark throat visible. Do not approach or identify a snake from a photograph alone.",
+    "verificationUrl": "https://www.inaturalist.org/observations/232031106",
+    "originalSha256": "28db7dbd4e62d8a44f9712a7957d87c4ec2db456fadc1aef1153cc4661afb719",
+    "pinnedSha256": "63760f47eeb6f7ea7f37e9d37c21474769c2b343826a4ca2b9322f91a09a8986",
+    "edit": "resized"
   }
 ]
