@@ -1,3 +1,4 @@
+import {catchUp0329} from './catch-up-0329';
 import {catchUp0129} from './catch-up-0129';
 import {catchUp2329} from './catch-up-2329';
 import {chapterHistory2325} from './chapter-history-2325';
@@ -11,6 +12,7 @@ import { marineAnimals } from './marine-animals';
 export type Entry={id:string;title:string;scientific:string;category:string;group:string;aliases:string[];summary:string;classification:string;safety:string;food:'food'|'conditional'|'not-for-consumption'|'not-applicable'|'toxic'|'unknown';sections:{title:string;body:string}[];facts:string[];sources:{url:string;label:string}[];photo:string|null;related:string[]};
 export const categories=["Biology","Earth science","Physics","Chemistry","Meteorology","Astronomy","Knots & Lashings","Navigation","Tools & Equipment","Engineering","Mathematics","History & Civilization"];
 export const entries:Entry[]=[
+  ...catchUp0329,
   ...catchUp0129,
   ...catchUp2329,
   ...chapterHistory2325,

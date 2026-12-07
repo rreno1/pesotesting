@@ -12,7 +12,7 @@ const results=[];
 const strip=s=>String(s||'').replace(/<[^>]*>/g,' ').replace(/\s+/g,' ').trim();
 for(const item of source) {
   if (item.pinnedSha256) {
-    const officialSources = new Set(['science.nasa.gov','eros.usgs.gov','home.nps.gov','npgallery.nps.gov']);
+    const officialSources = new Set(['science.nasa.gov','eros.usgs.gov','home.nps.gov','npgallery.nps.gov','www.nps.gov']);
     const origin = item.sourceUrl ? new URL(item.sourceUrl) : null;
     if (origin && (origin.protocol !== 'https:' || !officialSources.has(origin.hostname) || origin.username || origin.password)) throw Error('Invalid official photo source for '+item.id);
     const nasaGuidelines = item.license==='NASA media guidelines' && origin?.hostname==='science.nasa.gov' && item.licenseUrl==='https://www.nasa.gov/nasa-brand-center/images-and-media/';

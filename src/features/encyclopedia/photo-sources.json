@@ -1530,5 +1530,236 @@
     "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
     "description": "Branching reef-building coral and small reef fish photographed at Tubbataha Reefs Natural Park, Philippines.",
     "pinnedSha256": "ded7df37d69f0a9f9a9cb1ac916c8a4734cb4bd543aebc4bfb25ba7e4376294b"
+  },
+  {
+    "id": "catenary-chain",
+    "file": "Kette Kettenkurve Catenary 2008 PD.JPG",
+    "credit": "Kamel15",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "description": "A real metal chain hanging in a smooth curve between its two supports.",
+    "pinnedSha256": "b79a41fe9936fae2869d1ab63d0960adf386c0fb3907bd506d88531d2d34f187"
+  },
+  {
+    "id": "bevel-gear-sets",
+    "file": "Engranaje cónico, Nymphenburg, Múnich, Alemania3.JPG",
+    "credit": "Diego Delso, delso.photo",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "description": "Two meshing bevel gears with angled conical profiles in the Nymphenburg mechanism.",
+    "pinnedSha256": "10f05e73dcde4518aa3a0b8d7af3c1b680a918efd3da15e9631cda6d8f9aa08e"
+  },
+  {
+    "id": "dovetail-joint",
+    "file": "Dovetail joint P9070478.jpg",
+    "credit": "Chris Light",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "description": "Interlocking angled ends of timbers at a wooden corner.",
+    "pinnedSha256": "c109783dd3fa7e08e4bd37b4f0bf22cb4f875f5f74dff80b72754ce107d6ddcb"
+  },
+  {
+    "id": "thin-film-interference",
+    "file": "Thin Film Interference Soap Bubble.jpg",
+    "credit": "Pksois23",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "description": "Swirling blues, oranges and greens reflected by a soap bubble under white light.",
+    "pinnedSha256": "c34ea8ea6bfe2cad7c9d79a4af0ef8736a7c36b91f6ae968f0a1d1df60ac7cc9"
+  },
+  {
+    "id": "flyball-governor",
+    "file": "Centrifugal flyball governor.jpg",
+    "credit": "Andy Dingley",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+    "description": "Mechanical flyball governor with paired arms, round weights and a vertical spindle.",
+    "pinnedSha256": "8386d787c26fa7eaf92f2d0349c175a5638a3d65e16af371de2a6c7540c5786c"
+  },
+  {
+    "id": "nautical-dividers",
+    "file": "Navigational compass.jpg",
+    "credit": "Alvesgaspar",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "description": "Two-point nautical dividers opened against a printed chart.",
+    "pinnedSha256": "e8a2e5e63f9a0ca4198845aa552248cc17471ac5df1e9d323d650e3b36fd5ef8"
+  },
+  {
+    "id": "parallel-rules",
+    "file": "Ruler, navigational (AM 1991.239-2).jpg",
+    "credit": "Auckland Museum Tāmaki Paenga Hira, 1991.239, col.3317",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "description": "Two linked wooden straightedges with brass hinges from an Auckland Museum navigational parallel rule.",
+    "pinnedSha256": "ce8673a304f280dc1f9d27871d652d695ecd89a7d0e6847698e6a30941a7b52e"
+  },
+  {
+    "id": "karst-sinkholes",
+    "file": "Catigbian 1 earthquake.JPG",
+    "credit": "P199",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "description": "A historical 2013 photograph of the depression reported as a sinkhole in Catigbian, Bohol.",
+    "pinnedSha256": "f66f410e674e190f4db5bbeb9317b03192943b8b034cde98069bdd0ea6154a51"
+  },
+  {
+    "id": "snow-crystal-branches",
+    "file": "Snow crystals 2.png",
+    "credit": "Electron Microscopy Unit, Beltsville Agricultural Research Center, USDA",
+    "license": "Public domain",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "description": "Low-temperature scanning electron micrograph of a six-armed dendritic snow crystal.",
+    "pinnedSha256": "463cb2f896a0aa91efd737ac30127afb6df0cdb41c163d404a50be560bd5c892"
+  },
+  {
+    "id": "football-polyhedron",
+    "file": "Balón de fútbol 01.jpg",
+    "credit": "jgbarah",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+    "description": "A stitched association football with the alternating polygon pattern.",
+    "pinnedSha256": "0302b3e47a22e62ec51d0c9cc649a94cbf567ca06f3f9f783b47850329bd962a"
+  },
+  {
+    "id": "self-similarity-romanesco",
+    "file": "Romanesco broccoli pattern.jpg",
+    "credit": "Mds08011",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "description": "A close view of a Romanesco head with small pointed florets clustered into larger spiraling shapes.",
+    "pinnedSha256": "2a8e81e7148fd5dec7fd0fc6d1032fe390ba92cd79664b5e595dbdd3387ec2d2"
+  },
+  {
+    "id": "hyperboloid-towers",
+    "file": "World First Hiperboloid structure by Vladimir Shukhov.jpg",
+    "credit": "Arssenev",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "description": "An upward view inside the Polibino Shukhov tower, with straight diagonal lattice members crossing between circular rings.",
+    "pinnedSha256": "14f1cbc184cad475b95b10a99f5a903177189aa23ecc95429d7c521d4d33782e"
+  },
+  {
+    "id": "ice-rime",
+    "file": "Hard rime covered trees at Kitayoko Hyutte.jpg",
+    "credit": "Naganojmmmm",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "description": "Thick white hard rime coating branches near Kitayoko Hyutte in Japan.",
+    "pinnedSha256": "5d692e13954034ef30b15c33f01afe02db35a450ebd05128b55569c46f313608"
+  },
+  {
+    "id": "wave-shaped-fluctus",
+    "file": "Kelvin-Helmholtz clouds.jpg",
+    "credit": "Rick Duffy",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "description": "A row of wave-like cloud curls above buildings and a mountain slope.",
+    "pinnedSha256": "be19f3b0484f070e280a1441eae68fdc7253188ef966ea75eddc3e2aeebc68e7"
+  },
+  {
+    "id": "pinatubo-lahars",
+    "file": "A lahar on the east side of Pinatubo volcano.jpg",
+    "credit": "Chris Newhall / U.S. Geological Survey",
+    "license": "Public domain",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "description": "An October 13, 1991 lahar filling the Pasig–Potrero River on Mount Pinatubo’s east side.",
+    "pinnedSha256": "885fe41f5b80ab256f115950d76aea6e3932427ea1bf0cba923527c1c7462a03"
+  },
+  {
+    "id": "taal-ash-satellite",
+    "file": "Taal Volcano Island, Landsat 8, March 11, 2020",
+    "credit": "NASA Earth Observatory / Joshua Stevens, using USGS Landsat data",
+    "license": "NASA media guidelines",
+    "licenseUrl": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+    "description": "Landsat 8 view of Taal Lake and the pale, ash-affected Volcano Island on March 11, 2020.",
+    "pinnedSha256": "bc960d3a532394458eafdefb31d523ec4a0414fb94d4f421ecb9556f8cf962a7",
+    "sourceUrl": "https://science.nasa.gov/earth/earth-observatory/an-ash-damaged-island-in-the-philippines-146444/"
+  },
+  {
+    "id": "welded-tuff",
+    "file": "Welded tuff at Golden Gate in Yellowstone.JPG",
+    "credit": "Daniel Mayer",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "description": "Exposed welded tuff at Golden Gate, Yellowstone National Park.",
+    "pinnedSha256": "7f9eb5683dd5dc8e764a64306d0444a7ed2fc9fd82e47c759a08b490d9579e26"
+  },
+  {
+    "id": "mercury-lobate-scarps",
+    "file": "Discovery Rupes Scarp, Mariner 10",
+    "credit": "NASA/JPL",
+    "license": "NASA media guidelines",
+    "licenseUrl": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+    "description": "Mariner 10 image of the long Discovery Rupes scarp cutting across cratered terrain on Mercury.",
+    "pinnedSha256": "9592cdaeb7433a437e71e01b0aa26e81976f9fd165feb975f842fb577c4b5310",
+    "sourceUrl": "https://science.nasa.gov/photojournal/discovery-rupes-scarp/"
+  },
+  {
+    "id": "martian-hematite-spherules",
+    "file": "Martian Concretions Near Fram Crater",
+    "credit": "NASA/JPL-Caltech/Cornell/USGS",
+    "license": "NASA media guidelines",
+    "licenseUrl": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+    "description": "Opportunity microscopic image of rounded concretions among grains near Fram Crater on Mars; the supplied image is a composite.",
+    "pinnedSha256": "e1f18fec799babd03ed6d94b4505953f1f8528aa752a691dc65bdb2828275ef9",
+    "sourceUrl": "https://science.nasa.gov/photojournal/martian-concretions-near-fram-crater/"
+  },
+  {
+    "id": "io-volcanic-plumes",
+    "file": "Eruption of Pele, Voyager 1 image mosaic, PIA00323",
+    "credit": "NASA/JPL/USGS",
+    "license": "NASA media guidelines",
+    "licenseUrl": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+    "description": "Processed Voyager 1 mosaic of Io, with Pele’s umbrella-shaped plume visible above the edge.",
+    "pinnedSha256": "24720a34bad06ceaa4d492c03d4b025f19ad2196747f5c46dcdd72d0544c7cae",
+    "sourceUrl": "https://science.nasa.gov/photojournal/eruption-of-pele/"
+  },
+  {
+    "id": "sombrero-dust-lane",
+    "file": "Hubble view of the Sombrero Galaxy (Messier 104)",
+    "credit": "NASA and the Hubble Heritage Team (STScI/AURA)",
+    "license": "NASA media guidelines",
+    "licenseUrl": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+    "description": "Hubble image of the Sombrero Galaxy, with a dark dust lane cutting across the bright central bulge.",
+    "pinnedSha256": "c4631c8d6d8e3644c9a3dccdff1e39b8391c17dd18320c9ecafa0d5280d8515c",
+    "sourceUrl": "https://science.nasa.gov/image-detail/sombrero-galaxy-hubble/"
+  },
+  {
+    "id": "lighthouse-fresnel",
+    "file": "Illuminated third-order Fresnel lens from Anacapa Island Lighthouse",
+    "credit": "Reed McCluskey / U.S. National Park Service",
+    "license": "Public domain",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "description": "An illuminated Anacapa Island Lighthouse Fresnel lens with concentric rings and stacked prisms.",
+    "pinnedSha256": "950b6269b0c1951f2dd62724b29b56c76021e978d3bdd09727b4eb06c02d8e88",
+    "sourceUrl": "https://www.nps.gov/chis/learn/historyculture/fresnellens.htm"
+  },
+  {
+    "id": "san-juanico-main-span",
+    "file": "San Juanico Bridge (001) 2023-11-18.jpg",
+    "credit": "LMP 2001",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "description": "The rising steel truss of San Juanico Bridge is visible between lower approach spans, photographed November 18, 2023.",
+    "pinnedSha256": "5872ec21cc0e1611b001659fb3698f3a95787b42a6839adb83eb4338bab78e9b"
+  },
+  {
+    "id": "coffee-ring",
+    "file": "Coffee Ring Effect using Coffee Image.png",
+    "credit": "Billclawson",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "description": "A dried drop of coffee with a darker rim than its center.",
+    "pinnedSha256": "5cf527563d4c15d0fcfdae80cc31b6fa87978facb9f07ff3ddf67ca7a4908435"
+  },
+  {
+    "id": "graphite-layers",
+    "file": "Graphite-tmu13c.jpg",
+    "credit": "Rob Lavinsky, iRocks.com",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "description": "Platy graphite crystals from Kimmirut on Baffin Island. The specimen shows plates, not individual atomic layers.",
+    "pinnedSha256": "17b8707c45f1a2e0e7e615c4878587c9d5621a672acc6bb3815a9ea439d18f70"
   }
 ]
