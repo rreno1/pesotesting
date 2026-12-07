@@ -4051,5 +4051,39 @@
     "pinnedSha256": "c36315565f9d36f338fdeb58d70ba6d06fb8d64e35f916061c70c97d11936a3b",
     "edit": "resized",
     "sourceUrl": "https://science.nasa.gov/asset/hubble/spiral-galaxy-ngc-1300/"
+  },
+  {
+    "id": "sea-urchins",
+    "file": "Erizo de mar (Tripneustes gratilla), Anilao, Filipinas, 2023-08-24, DD 80.jpg",
+    "credit": "Diego Delso, delso.photo",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "description": "Collector sea urchin (Tripneustes gratilla) with colored spines, photographed on the seabed in Anilao, Philippines.",
+    "originalSha256": "c89fb7cf5ddc8f1978a4fddb0a33dbf0c49acf0b1033e7b9dddda3aab10c6d40",
+    "pinnedSha256": "f07c2fd39529df8999f8251e59fa636c4e6f09d1f134887515049de7e48b7a0a",
+    "edit": "resized"
+  },
+  {
+    "id": "giant-manta-ray",
+    "file": "Mobula birostris 459064525.jpg",
+    "credit": "Alicia Christman",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "description": "Giant manta ray (Mobula birostris) swimming in the eastern Pacific off Mexico with small fish nearby.",
+    "originalUrl": "https://www.inaturalist.org/photos/459064525",
+    "originalSha256": "bf3b5ba785fe8f1a09c5be6af08c28a4b2f61bb5e2e70f1b88c76274a414518e",
+    "pinnedSha256": "39687eccb89b7990668f3966dca2820b50a16e2f76f7442057657c70c3ebab5b",
+    "edit": "resized"
+  },
+  {
+    "id": "seagrass-not-seaweed",
+    "file": "Enhalus acoroides (30774220094).jpg",
+    "credit": "Christian Gloor",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "description": "Ribbon-like leaves of Enhalus acoroides, a flowering seagrass, growing from a sandy seabed in shallow water.",
+    "originalSha256": "7653ecbc21c43f805b3993596b9a3bc6118b304603c60d863b9a020bc5d43927",
+    "pinnedSha256": "2cb5d29309392a418a5daeb9d8105d22319fac644537417d73bf71f11fb433a5",
+    "edit": "resized"
   }
 ]
