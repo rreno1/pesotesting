@@ -22,3 +22,5 @@
 .online-map-message{left:50%;top:50%;transform:translate(-50%,-50%);max-width:75%;text-align:center;background:#101010;padding:12px;border-radius:8px;color:var(--warning)}
 .online-map-message button{display:block;margin:8px auto 0}
 @media(max-width:650px){.online-map-card{top:60px;width:min(240px,62%);max-height:45%}.online-map-tools form{max-width:min(240px,70vw)}}
+
+.survival-results{list-style:none;margin:8px 0;padding:0;display:grid;gap:4px}.survival-results button{text-align:left;width:100%;font-size:11px}.online-map-card details>button{margin:4px 3px 4px 0}.online-map-card a{overflow-wrap:anywhere}

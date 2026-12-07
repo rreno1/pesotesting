@@ -1,6 +1,8 @@
 import {useEffect,useRef,useState} from 'react';
 import maplibregl from 'maplibre-gl';
-import type {Map as LibreMap,StyleSpecification} from 'maplibre-gl';
+import type {Map as LibreMap,StyleSpecification,Marker} from 'maplibre-gl';
+import {barangayAt,nearby,coordinateInput,MARINE} from './providers';
+import type {Nearby} from './providers';
 import {Crosshair,Search} from 'lucide-react';
 import 'maplibre-gl/dist/maplibre-gl.css';
 import './maps.css';
@@ -25,23 +27,26 @@ function tactical(style:StyleSpecification){
  return style;
 }
 export function OnlineMap(){
- const host=useRef<HTMLDivElement>(null),map=useRef<LibreMap|null>(null),requests=useRef<AbortController|null>(null),watch=useRef<number|null>(null),marker=useRef<maplibregl.Marker|null>(null);
+ const host=useRef<HTMLDivElement>(null),map=useRef<LibreMap|null>(null),requests=useRef<AbortController|null>(null),watch=useRef<number|null>(null),marker=useRef<Marker|null>(null);
+ const [survival,setSurvival]=useState<Nearby[]>([]),[survivalStatus,setSurvivalStatus]=useState('Search mapped resources within 5 km.'),[barangay,setBarangay]=useState<string|null>(null),[boundaryStatus,setBoundaryStatus]=useState(''),[marine,setMarine]=useState(false),[gpsFix,setGpsFix]=useState<Point|null>(null);
+ const survivalRequest=useRef<AbortController|null>(null);
  const [online,setOnline]=useState(navigator.onLine),[retry,setRetry]=useState(0),[ready,setReady]=useState(false),[error,setError]=useState(''),[point,setPoint]=useState(start),[query,setQuery]=useState(''),[places,setPlaces]=useState<Place[]>([]),[address,setAddress]=useState<Record<string,unknown>|null>(null),[height,setHeight]=useState<number|null>(null),[details,setDetails]=useState('Select Look up location for address and elevation.'),[gps,setGps]=useState(''),[tracking,setTracking]=useState(false),[busy,setBusy]=useState(false);
- function stopGps(){if(watch.current!==null){navigator.geolocation.clearWatch(watch.current);watch.current=null}marker.current?.remove();marker.current=null}
+ function stopGps(){if(watch.current!==null){navigator.geolocation.clearWatch(watch.current);watch.current=null}marker.current?.remove();marker.current=null;setGpsFix(null)}
  useEffect(()=>{const update=()=>setOnline(navigator.onLine);window.addEventListener('online',update);window.addEventListener('offline',update);return()=>{window.removeEventListener('online',update);window.removeEventListener('offline',update)}},[]);
  useEffect(()=>{
-  setReady(false);setError('');setAddress(null);setHeight(null);setTracking(false);setGps('');setBusy(false);setPlaces([]);setPoint(start);
+  setReady(false);setError('');setAddress(null);setHeight(null);setTracking(false);setGps('');setBusy(false);setPlaces([]);setPoint(start);setBarangay(null);setBoundaryStatus('');setSurvival([]);setSurvivalStatus('Search mapped resources within 5 km.');setMarine(false);
   if(!online||!host.current)return;
   const controller=new AbortController();let active=true,instance:LibreMap|undefined;
   void json<StyleSpecification>(STYLE,controller.signal).then(style=>{
    if(!active||!host.current)return;
-   const m=new maplibregl.Map({container:host.current,style:tactical(style),center:[start.lon,start.lat],zoom:5,maxZoom:20,maxTileCacheSize:96,renderWorldCopies:false,pitchWithRotate:false,dragRotate:false,touchPitch:false,attributionControl:{compact:true}});
-   instance=m;map.current=m;m.addControl(new maplibregl.NavigationControl({showCompass:false}),'bottom-left');
+   const m=new maplibregl.Map({container:host.current,style:tactical(style),center:[start.lon,start.lat],zoom:5,maxZoom:20,maxTileCacheSize:96,renderWorldCopies:false,pitchWithRotate:false,dragRotate:false,touchPitch:false,maxPitch:0,attributionControl:{compact:true}});
+   instance=m;map.current=m;m.touchZoomRotate.disableRotation();m.addControl(new maplibregl.NavigationControl({showCompass:false}),'bottom-left');
    m.on('load',()=>{if(active)setReady(true)});
    m.on('error',()=>{if(active)setError('Some map data could not load. Check connection or retry.')});
+   m.on('movestart',()=>{if(!active)return;requests.current?.abort();survivalRequest.current?.abort();setBarangay(null);setBoundaryStatus('');setSurvival([]);setSurvivalStatus('Search mapped resources within 5 km.');setAddress(null);setHeight(null);setPlaces([]);setBusy(false);});
    m.on('moveend',()=>{if(!active)return;requests.current?.abort();setBusy(false);const c=m.getCenter();setPoint({lat:c.lat,lon:c.lng});setAddress(null);setHeight(null);setDetails('Select Look up location for this point.');});
   }).catch(()=>{if(active)setError('Online map unavailable. Check connection or retry.')});
-  return()=>{active=false;controller.abort();requests.current?.abort();stopGps();instance?.remove();map.current=null};
+  return()=>{active=false;controller.abort();requests.current?.abort();survivalRequest.current?.abort();stopGps();instance?.remove();map.current=null};
  },[online,retry]);
  function begin(){requests.current?.abort();const c=new AbortController();requests.current=c;setBusy(true);return c}
  async function lookup(){
@@ -52,10 +57,11 @@ export function OnlineMap(){
   if(c.signal.aborted)return;
   const props=a.status==='fulfilled'?a.value.features?.[0]?.properties:null;
   const h=e.status==='fulfilled'?e.value.elevation?.[0]:null;
-  setAddress(props||null);setHeight(typeof h==='number'&&Number.isFinite(h)?h:null);setDetails('Address is a nearby mapped feature, not verified containment or an exact address. Elevation is a DEM estimate.');setBusy(false);
+  setAddress(props||null);setHeight(typeof h==='number'&&Number.isFinite(h)?h:null);setDetails((props?'Address: nearby mapped feature, not exact containment. ':'Address provider returned no result. ')+(typeof h==='number'?'Elevation: 90 m DEM estimate.':'Elevation unavailable.'));
+  if(props?.countrycode==='PH'||(point.lat>=4&&point.lat<=22&&point.lon>=116&&point.lon<=128)){try{const name=await barangayAt(point,c.signal);if(!c.signal.aborted){setBarangay(name);setBoundaryStatus(name?'PSA/NAMRIA indicative boundary, June 2016; not current legal verification.':'No unique PSA/NAMRIA indicative barangay match.');}}catch{if(!c.signal.aborted)setBoundaryStatus('PSA/NAMRIA boundary service unavailable.');}}if(!c.signal.aborted)setBusy(false);
  }
  async function search(){
-  if(!ready||busy||!query.trim())return;const c=begin();setPlaces([]);setDetails('Searching…');
+  if(!ready||busy||!query.trim())return;const coordinate=coordinateInput(query);if(coordinate){map.current?.jumpTo({center:[coordinate.lon,coordinate.lat],zoom:16});return;}const c=begin();setPlaces([]);setDetails('Searching…');
   try{const r=await json<Result>(GEOCODER+'/api?'+new URLSearchParams({q:query.trim(),limit:'5'}),c.signal);if(!c.signal.aborted){setPlaces(r.features||[]);setDetails(r.features?.length?'Choose a search result.':'No mapped results.');}}
   catch{if(!c.signal.aborted)setDetails('Search provider unavailable.')}finally{if(!c.signal.aborted)setBusy(false);}
  }
@@ -67,18 +73,20 @@ export function OnlineMap(){
   watch.current=navigator.geolocation.watchPosition(position=>{
    if(!map.current)return;const {latitude,longitude,accuracy}=position.coords;
    if(!Number.isFinite(latitude)||!Number.isFinite(longitude)||Math.abs(latitude)>85)return;
-   setGps('Device location · reported accuracy ±'+Math.round(accuracy)+' m');
+   setGps('Device location · reported accuracy ±'+Math.round(accuracy)+' m');setGpsFix({lat:latitude,lon:longitude});
    if(!marker.current)marker.current=new maplibregl.Marker({color:'#71f59c'}).setLngLat([longitude,latitude]).addTo(map.current);else marker.current.setLngLat([longitude,latitude]);
    if(first){first=false;map.current.jumpTo({center:[longitude,latitude],zoom:16})}
   },err=>{stopGps();setTracking(false);setGps('Device location unavailable: '+(err.code===1?'permission denied':'no fix'));},{enableHighAccuracy:true,maximumAge:0,timeout:15000});
  }
+ async function findSurvival(){if(!ready||!online||survivalStatus==='Searching…')return;survivalRequest.current?.abort();const c=new AbortController();survivalRequest.current=c;setSurvival([]);setSurvivalStatus('Searching…');try{const results=await nearby(point,c.signal);if(!c.signal.aborted){setSurvival(results);setSurvivalStatus(results.length?'Mapped candidates, not verified or guaranteed nearest.':'No mapped candidates returned; this does not mean none exist.');}}catch{if(!c.signal.aborted)setSurvivalStatus('Nearby resource service unavailable or incomplete.');}}
+ function toggleMarine(){const m=map.current;if(!m||!ready)return;try{if(marine){if(m.getLayer('marine-eez'))m.removeLayer('marine-eez');if(m.getSource('marine-eez'))m.removeSource('marine-eez');setMarine(false);}else{m.addSource('marine-eez',{type:'raster',tiles:[MARINE],tileSize:256,maxzoom:10,attribution:'Marine Regions / VLIZ — reference boundaries'});m.addLayer({id:'marine-eez',type:'raster',source:'marine-eez',paint:{'raster-opacity':0.8}});setMarine(true);}}catch{setError('Maritime overlay unavailable.');}}
  const p=address||{};
- const fields=[['Coordinates',point.lat.toFixed(6)+', '+point.lon.toFixed(6)],['Country',display(p.country)],['Region / State',display(p.state)],['Province / County',display(p.county)],['Municipality / City',display(p.city)],['Barangay / Locality',display(p.district||p.locality)],['Street',display(p.street)],['ZIP / Postal code',display(p.postcode)],['Elevation',height===null?'Not available':Math.round(height)+' m · DEM']];
+ const fields=[['Coordinates',point.lat.toFixed(6)+', '+point.lon.toFixed(6)],['Country',display(p.country)],['Region / State',display(p.state)],['Province / County',display(p.county)],['Municipality / City',display(p.city)],['Barangay / Locality',display(barangay||p.district||p.locality)],['Street',display(p.street)],['ZIP / Postal code',display(p.postcode)],['Elevation',height===null?'Not available':Math.round(height)+' m · DEM']];
  return <main className="online-map" aria-label="Online map">
  <div ref={host} className="online-map-canvas" aria-label="Interactive world map"/>
  {online&&ready&&<span className="online-map-reticle" aria-hidden="true"/>}
  {(!online||!ready)&&<div className="online-map-message" role="status">{!online?'Maps require an internet connection. Other Field Deck modules remain available offline.':error||'Loading online map…'}{online&&error&&<button onClick={()=>setRetry(n=>n+1)}>Retry</button>}</div>}
- <div className="online-map-tools"><form onSubmit={e=>{e.preventDefault();void search()}}><input aria-label="Search places" value={query} onChange={e=>setQuery(e.target.value)} placeholder="Search places" disabled={!online||!ready}/><button aria-label="Search" disabled={!online||!ready||busy}><Search size={18}/></button></form><button aria-label={tracking?'Stop GPS':'Start GPS'} aria-pressed={tracking} disabled={!online||!ready} onClick={toggleGps}><Crosshair size={18}/></button>{places.length>0&&<div className="online-map-results">{places.map((place,i)=><button key={i} onClick={()=>choose(place)}>{['name','street','city','state','country'].map(k=>place.properties?.[k]).filter(v=>typeof v==='string').join(', ')||'Unnamed mapped feature'}</button>)}</div>}</div>
- <aside className="online-map-card" aria-label="Location information"><details open><summary>Location information</summary><dl>{fields.map(([label,value])=><div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}</dl><button disabled={!online||!ready||busy} onClick={()=>void lookup()}>Look up location</button><p role="status">{details}</p>{gps&&<p role="status">{gps}</p>}<details><summary>Survival information</summary><p>Medical facilities, evacuation centres, water safety and emergency routes are not verified here. Confirm with local authorities. Not for marine navigation or sole emergency navigation.</p></details><small>Address: Photon / OpenStreetMap · Elevation: <a href="https://open-meteo.com/en/docs/elevation-api">Open-Meteo / Copernicus GLO-90</a>. Selected coordinates may be sent to map services.</small></details>{ready&&error&&<p className="state-warning">{error} <button onClick={()=>setRetry(n=>n+1)}>Retry</button></p>}</aside>
+ <div className="online-map-tools"><form onSubmit={e=>{e.preventDefault();void search()}}><input aria-label="Search places" value={query} onChange={e=>setQuery(e.target.value)} placeholder="Place or lat, lon" disabled={!online||!ready}/><button aria-label="Search" disabled={!online||!ready||busy}><Search size={18}/></button></form><button aria-label={tracking?'Stop GPS':'Start GPS'} aria-pressed={tracking} disabled={!online||!ready} onClick={toggleGps}><Crosshair size={18}/></button>{places.length>0&&<div className="online-map-results">{places.map((place,i)=><button key={i} onClick={()=>choose(place)}>{['name','street','city','state','country'].map(k=>place.properties?.[k]).filter(v=>typeof v==='string').join(', ')||'Unnamed mapped feature'}</button>)}</div>}</div>
+ <aside className="online-map-card" aria-label="Location information"><details open><summary>Location information</summary><dl>{fields.map(([label,value])=><div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}</dl><button disabled={!online||!ready||busy} onClick={()=>void lookup()}>Look up location</button><p role="status">{details}</p>{boundaryStatus&&<p role="status">{boundaryStatus}</p>}{gps&&<p role="status">{gps}</p>}{gpsFix&&<button onClick={()=>map.current?.jumpTo({center:[gpsFix.lon,gpsFix.lat],zoom:16})}>Recenter GPS</button>}<button disabled={!ready} aria-pressed={marine} onClick={toggleMarine}>{marine?'Hide':'Show'} maritime boundaries</button>{marine&&<p>Marine Regions / VLIZ reference EEZ lines; claims may overlap. Not a nautical chart. <a href="https://namria.gov.ph/">NAMRIA</a></p>}<details><summary>Survival information</summary><button disabled={!ready||!online||survivalStatus==='Searching…'} onClick={()=>void findSurvival()}>Find nearby resources</button><p role="status">{survivalStatus}</p><ul className="survival-results">{survival.map(item=><li key={item.id}><button onClick={()=>map.current?.jumpTo({center:[item.lon,item.lat],zoom:17})}>{item.name} · {item.category} · {(item.meters/1000).toFixed(1)} km straight-line</button></li>)}</ul><p>OSM mapped candidates only. Confirm access, opening and evacuation status with local authorities. Never assume mapped water is safe to drink. Distances are not routes. Not for sole emergency or marine navigation.</p></details><small>Address: Photon / OpenStreetMap · Elevation: <a href="https://open-meteo.com/en/docs/elevation-api">Open-Meteo / Copernicus GLO-90</a>. Selected coordinates may be sent to map services.</small></details>{ready&&error&&<p className="state-warning">{error} <button onClick={()=>setRetry(n=>n+1)}>Retry</button></p>}</aside>
  </main>
 }
