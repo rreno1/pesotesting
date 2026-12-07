@@ -1485,5 +1485,23 @@
     "licenseUrl": "https://creativecommons.org/licenses/by/2.5/",
     "description": "A round white fender hung over the side of a sailing vessel as it approaches a dock.",
     "pinnedSha256": "514499cbf9f84feeb895f83e5cdb1526c35cd505c733bfcb161fd4d3ca35dda0"
+  },
+  {
+    "id": "calamansi",
+    "file": "Sliced calamansi (Philippines) 0.jpg",
+    "credit": "Obsidian Soul",
+    "license": "CC0 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "description": "Whole calamansi from the Philippines and cut halves showing orange flesh on a white plate.",
+    "pinnedSha256": "225c7c7bb86c869865f2b0bd081c1e224e7fa5c7511022c7b4d71f692e08b874"
+  },
+  {
+    "id": "pandan",
+    "file": "JfLambakin0029SanMiguelfvf 05.JPG",
+    "credit": "Judgefloro",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "description": "A living clump of culinary pandan (Pandanus amaryllifolius) with long, narrow green leaves.",
+    "pinnedSha256": "1b5dbb51318a992bcd0c7ae44a2ea9e19510ee91e482d8de86d38366213b72ea"
   }
 ]
