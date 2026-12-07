@@ -1,0 +1,5 @@
+.handyman-photo{margin:0 0 var(--space-5)}.handyman-photo img{display:block;width:100%;height:auto;border-radius:var(--card-radius)}
+.handyman-photo figcaption{margin-top:var(--space-2);overflow-wrap:anywhere}
+.handyman-photo a,.handyman .guide-sources a{color:var(--text);text-decoration:underline}
+.handyman .guide-section,.handyman #handyman-sources{scroll-margin-top:72px}
+.handyman-references{margin:var(--space-4) 0}.handyman-references summary{padding:var(--space-3) 0;cursor:pointer;font-weight:var(--weight-heading)}

@@ -1,7 +1,7 @@
 import {matchesTerms,searchTerms} from './search';
 import {contentFor} from './offlineContent';
 export type Reference={title:string;publisher:string;category:string;description:string;url:string;module:string};
-const s='Survival Guides',p='Plants & Agriculture',f='First Aid',e='Engineering & Repairs';
+const s='Survival Guides',p='Plants & Agriculture',f='First Aid',e='Handyman';
 export const references:Reference[]=[
 {title:'Wilderness Survival',publisher:'Scouting America',category:'Wilderness',description:'Official merit badge resources and pamphlet.',url:'https://www.scouting.org/merit-badges/wilderness-survival/',module:s},
 {title:'Emergency Preparedness',publisher:'Scouting America',category:'Preparedness',description:'Disaster planning and emergency kits.',url:'https://www.scouting.org/merit-badges/emergency-preparedness/',module:s},

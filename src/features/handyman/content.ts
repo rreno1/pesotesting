@@ -6,13 +6,13 @@ import adjustable from './photos/adjustable.webp';
 
 type Reference = {label:string;url:string};
 type Photograph = {src:string;alt:string;title:string;credit:string;source:string;license:Reference;width:number;height:number};
-type RepairEntry = {id:string;title:string;category:string;description:string;sections:{title:string;body:string}[];sources:Reference[];photo:Photograph};
+type HandymanEntry = {id:string;title:string;category:string;description:string;sections:{title:string;body:string}[];sources:Reference[];photo:Photograph};
 
 const commons='https://commons.wikimedia.org/wiki/File:';
 const cc0={label:'CC0 1.0',url:'https://creativecommons.org/publicdomain/zero/1.0/'};
 const ccBySa={label:'CC BY-SA 3.0',url:'https://creativecommons.org/licenses/by-sa/3.0/'};
-export const repairsReviewed='2026-12-07';
-export const repairEntries:RepairEntry[]=[
+export const handymanReviewed='2026-12-07';
+export const handymanEntries:HandymanEntry[]=[
  {
   id:'cross-head-screwdrivers',title:'Phillips and Pozidriv',category:'Hand tools',description:'Two cross-head profiles that look alike but do not seat the same way.',
   photo:{src:drivers,width:800,height:600,alt:'Phillips tip and screw on the left; Pozidriv tip and screw with four diagonal marks on the right.',title:'PHILLIPS and POZIDRIV screwdrivers and screw',credit:'Bronzaclose',source:commons+'PHILLIPS_and_POZIDRIV_screwdrivers_and_screw.JPG',license:cc0},

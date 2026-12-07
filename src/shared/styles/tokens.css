@@ -1,7 +1,10 @@
 :root{
  color-scheme:dark;
  --background:#000;--surface:#101010;--surface-raised:#171717;--surface-hover:#242424;
- --border:#303030;--border-strong:#454545;--text:#fff;--muted:#b3b3b3;--subtle:#999;--accent:#71f59c;--accent-ink:#07160c;--error:#f4a5a5;--warning:#f2bd68;
+ --frost-surface:linear-gradient(145deg,rgba(255,255,255,.045),rgba(255,255,255,.012)),rgba(20,20,20,.96);
+ --frost-control:linear-gradient(150deg,rgba(255,255,255,.045),rgba(255,255,255,.008)),rgba(22,22,22,.96);
+ --frost-panel:linear-gradient(155deg,rgba(255,255,255,.035),transparent 65%),rgba(15,15,15,.97);
+ --border:rgba(255,255,255,.085);--border-strong:rgba(255,255,255,.16);--text:#fff;--muted:#b3b3b3;--subtle:#999;--accent:#71f59c;--accent-ink:#07160c;--error:#f4a5a5;--warning:#f2bd68;
  --font-family:Inter,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
  --font-title:28px;--font-section:20px;--font-card:16px;--font-article:28px;--font-body:16px;--font-ui:14px;--font-caption:12px;
  --weight-normal:400;--weight-medium:500;--weight-heading:600;--line-heading:1.3;--line-ui:1.5;--line-body:1.7;

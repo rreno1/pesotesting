@@ -1,5 +1,0 @@
-.engineering-photo{margin:0 0 var(--space-5)}.engineering-photo img{display:block;width:100%;height:auto;border-radius:var(--card-radius)}
-.engineering-photo figcaption{margin-top:var(--space-2);overflow-wrap:anywhere}
-.engineering-photo a,.engineering .guide-sources a{color:var(--text);text-decoration:underline}
-.engineering .guide-section,.engineering #engineering-sources{scroll-margin-top:72px}
-.engineering-references{margin:var(--space-4) 0}.engineering-references summary{padding:var(--space-3) 0;cursor:pointer;font-weight:var(--weight-heading)}
