@@ -1806,5 +1806,23 @@
     "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
     "description": "A Samar water monitor resting on a pale rock, with its patterned back and curved tail visible.",
     "pinnedSha256": "bf200cd7e236d6c2c9b7e7f2bdaa9b1fffd4d5002c853b489486a8f3e9bb3302"
+  },
+  {
+    "id": "philippine-deer",
+    "file": "Rusa marianna by Gregg Yan.jpg",
+    "credit": "Gregg Yan",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "description": "A Philippine deer stag with branching antlers, standing near vegetation and a visible wire fence.",
+    "pinnedSha256": "b2d31f728fefba0d398a60faaf07a11043ff405097d2bd5427700fca3782e160"
+  },
+  {
+    "id": "breadfruit",
+    "file": "Rimas2(1).jpg",
+    "credit": "Ringer",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "description": "Four green breadfruits, locally called rimas, resting on grass with their patterned skin and cut stems visible.",
+    "pinnedSha256": "4c495b1c3f219128b923756d7707cc2b205ba24f6669854edc81175513b309e1"
   }
 ]
