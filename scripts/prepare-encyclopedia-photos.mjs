@@ -12,9 +12,10 @@ const results=[];
 const strip=s=>String(s||'').replace(/<[^>]*>/g,' ').replace(/\s+/g,' ').trim();
 for(const item of source) {
   if (item.pinnedSha256) {
-    const officialSources = new Set(['science.nasa.gov','eros.usgs.gov','home.nps.gov','npgallery.nps.gov','www.nps.gov']);
+    const officialSources = new Set(['science.nasa.gov','eros.usgs.gov','home.nps.gov','npgallery.nps.gov','www.nps.gov','www.metmuseum.org']);
     const origin = item.sourceUrl ? new URL(item.sourceUrl) : null;
     if (origin && (origin.protocol !== 'https:' || !officialSources.has(origin.hostname) || origin.username || origin.password)) throw Error('Invalid official photo source for '+item.id);
+    if (origin?.hostname==='www.metmuseum.org' && (!/^\/art\/collection\/search\/\d+$/.test(origin.pathname) || origin.search || origin.hash || item.license!=='CC0 1.0' || item.licenseUrl!=='https://creativecommons.org/publicdomain/zero/1.0/')) throw Error('Invalid Met Open Access photograph for '+item.id);
     const nasaGuidelines = item.license==='NASA media guidelines' && origin?.hostname==='science.nasa.gov' && item.licenseUrl==='https://www.nasa.gov/nasa-brand-center/images-and-media/';
     if (!/^[a-z0-9-]+$/.test(item.id) || !/^[a-f0-9]{64}$/.test(item.pinnedSha256)
       || !item.credit
