@@ -1788,5 +1788,23 @@
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
     "description": "Mangrove trunks and exposed roots at Bakhawan Eco-park in Kalibo, Aklan, Philippines.",
     "pinnedSha256": "cdea315607ad1f474e79f30e64aeda2c9763ef0894f2cdb4032c914cd30c6348"
+  },
+  {
+    "id": "molave",
+    "file": "Molave (Vitex parviflora) heritage tree at the Arroceros Urban Forest Park.jpg",
+    "credit": "A.C.T. Alejandre",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "description": "A mature molave tree behind a heritage marker at Arroceros Urban Forest Park, Manila.",
+    "pinnedSha256": "6c7dbcdba313aabfc5bd7911d1e0a675bee3667a66b617798c783f392082129d"
+  },
+  {
+    "id": "waray-monitor",
+    "file": "Samar water monitor imported from iNaturalist photo 410634583 on 3 December 2024.jpg",
+    "credit": "Wouter Beukema",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "description": "A Samar water monitor resting on a pale rock, with its patterned back and curved tail visible.",
+    "pinnedSha256": "bf200cd7e236d6c2c9b7e7f2bdaa9b1fffd4d5002c853b489486a8f3e9bb3302"
   }
 ]
