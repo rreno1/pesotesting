@@ -2104,5 +2104,232 @@
     "description": "A Bargibant’s pygmy seahorse (Hippocampus bargibanti) photographed in Anilao, Philippines, camouflaged among yellow-tipped sea fan branches.",
     "pinnedSha256": "f61eb48c23362c9d831db12b2d4132d8c836f9aeecb5351c130a75671bc5dab9",
     "edit": "resized"
+  },
+  {
+    "id": "tangram-equal-area",
+    "file": "Tangram (Geometric puzzle).jpg",
+    "credit": "Aliva Sahoo",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "description": "Seven dark tangram pieces set apart on a light surface: five triangles, one square and one parallelogram.",
+    "pinnedSha256": "c784d122b4805f1e678890c2f381b608b3b6e173c89faba9057170e244769659"
+  },
+  {
+    "id": "napier-rods",
+    "file": "Napier's Bones circa 1700, Computer History Museum.jpg",
+    "credit": "The wub",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "description": "A c. 1700 set of Napier’s bones at the Computer History Museum, with numbered rods and diagonally divided cells.",
+    "pinnedSha256": "cdd736f1446e1de0e3b82e138eb2501652ed59f7af474882463490496a927c38"
+  },
+  {
+    "id": "pascaline-carry",
+    "file": "Machine a Calculer Blaise Pascale 1642 - Musée des arts et métiers.jpg",
+    "credit": "Tieum512",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+    "description": "A Pascaline at the Musée des Arts et Métiers, with six brass setting dials and a row of result windows.",
+    "pinnedSha256": "701d8b971637b9376781ebdb59823f7b7d62569502cd2fd16cb946249d7dabd0"
+  },
+  {
+    "id": "finite-difference-engine",
+    "file": "Babbage Difference Engine.jpg",
+    "credit": "Geni",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "description": "The Science Museum’s working construction of Babbage’s Difference Engine No. 2, with rows of metal number wheels in a glass case.",
+    "pinnedSha256": "baa02af613a04a23aa1654c335b32e56ce1e67d9da0739d4241170e076f15e4c"
+  },
+  {
+    "id": "curta-registers",
+    "file": "Curta-95.jpg",
+    "credit": "Nol Aders",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "description": "A Curta Type II mechanical calculator with numbered setting sliders, a top crank and a circular display.",
+    "pinnedSha256": "ee2ab84937abfcc76b88cbcb9a5c12fc8889f5c347b69adcda472c4b343a1c29"
+  },
+  {
+    "id": "traverse-board",
+    "file": "Navigation Traverse Board Mayflower II ship 1956.jpg",
+    "credit": "EgorovaSvetlana",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "description": "A traverse board aboard the replica ship Mayflower II, with a compass pattern, peg holes and strings.",
+    "pinnedSha256": "01c7a2b1d1aefc7ff15aac43d719025637e06178aa984dadb85200af562749bf"
+  },
+  {
+    "id": "sounding-lead",
+    "file": "Escandallos de plomo. Museo Naval de Madrid.jpg",
+    "credit": "Dorieo, Wikimedia Commons",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "description": "Two historical lead sounding weights on display at the Naval Museum in Madrid; the marked lines are not shown.",
+    "pinnedSha256": "be672380fb79862c47a4116283aeeb745952419716ad43dfe3a1ab654d2196c5"
+  },
+  {
+    "id": "reflecting-octant",
+    "file": "Octante del siglo XVIII. Museo Naval de Madrid.jpg",
+    "credit": "Dorieo, Wikimedia Commons",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "description": "An 18th-century reflecting octant at the Naval Museum in Madrid, with its graduated arc and index arm visible.",
+    "pinnedSha256": "5fd745c64233e02c1b5773aed60c49dd21c09dbe2eb9ae9e367911c142c5a1f8"
+  },
+  {
+    "id": "lighthouse-daymarks",
+    "file": "Cape Hatteras Light.jpg",
+    "credit": "Pmall",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "description": "The bold black-and-white spiral daymark on the tower of Cape Hatteras Lighthouse in North Carolina.",
+    "pinnedSha256": "37381258fc3edcc071305c6ff63945c07f2ff487e0913c5fb7fc9e83713ff820"
+  },
+  {
+    "id": "ship-compass-binnacle",
+    "file": "Compass binnacle from SS Kerimoana, made by Dobbie, McInnes and Clyde Ltd of Glasgow - Wellington Museum - Wellington, NZ - DSC09915.jpg",
+    "credit": "Daderot",
+    "license": "CC0 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "description": "The SS Kerimoana compass binnacle on display at Wellington Museum, with the compass card beneath its glass window.",
+    "pinnedSha256": "a326328e237c6778a2bcfb86c4a92964ea6dd52bdbe085dd0afd09a100cfc5d1"
+  },
+  {
+    "id": "rope-sheepshank",
+    "file": "Sheepshank knot.jpg",
+    "credit": "Tom Murphy VII",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+    "description": "A finished sheepshank in blue cord, showing three parallel central lengths and bights at both ends.",
+    "pinnedSha256": "521d600aebdf820ee62beee8838fc5fbf4320ac507e58ae88f6421b0a21c9d3d"
+  },
+  {
+    "id": "decorative-diamond-knot",
+    "file": "Diamantknoten.JPG",
+    "credit": "StromBer",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "description": "A two-strand decorative diamond knot in leather cord used as a zipper pull.",
+    "pinnedSha256": "d2ba231b681510d39f19eca5f5d7dc037dac80e1664f270506b7ab062db1a610"
+  },
+  {
+    "id": "constrictor-binding",
+    "file": "Constrictor-knot-Marlinespike-hitches.jpg",
+    "credit": "David J. Fred",
+    "license": "CC BY-SA 2.5",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.5/",
+    "description": "The crossed blue turns of a constrictor knot wrapped around a thicker gray braided cord.",
+    "pinnedSha256": "0f5a17f86e5ccb28a6cc44aa15c7433d0611c319e5f51c61fc35237a91b9bb9e",
+    "edit": "cropped and resized"
+  },
+  {
+    "id": "marshallese-stick-charts",
+    "file": "Stick chart, Marshall Islands, 1898 - Südseeabteilung - Ethnological Museum, Berlin - DSC00979.JPG",
+    "credit": "Daderot",
+    "license": "CC0 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "description": "A Marshallese stick chart dated 1898 on display at the Ethnological Museum in Berlin.",
+    "pinnedSha256": "871e00ee5fb8901e08a022c4017514f4f823c685aa9d73da489ba764a02929f2"
+  },
+  {
+    "id": "ship-pelorus",
+    "file": "Pelorus (instrument).jpg",
+    "credit": "Krg",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "description": "A brass pelorus made by J. M. Kleman & Zoon, with a sight and circular angular scale on a wooden base.",
+    "pinnedSha256": "3a21ab585a55d2f6309d38772797e69af4f2a7bd0bdb35acf9d15500c2eaa85b"
+  },
+  {
+    "id": "eye-splice-identification",
+    "file": "Rope Eye splice finished.jpg",
+    "credit": "Rasbak",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "description": "A finished eye splice in three-strand rope; the tucked strand paths can be seen near the base of the loop.",
+    "pinnedSha256": "4a17a53fe1c113aa0fc770735aa0f1ea65fc992666bbceb18bc8a19435a2d9d0"
+  },
+  {
+    "id": "rope-end-whipping",
+    "file": "Double whipping of a rope.jpg",
+    "credit": "jeuwre",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "description": "A frayed rope end on Cutty Sark with two windings of finer cord around the rope.",
+    "pinnedSha256": "722cc3be2677c6621dfb91f22dbb769419c23b0e829a231bfd6c519187a5ce7b"
+  },
+  {
+    "id": "manunggul-burial-jar",
+    "file": "Manunggul Jar displayed at Philippine National Museum of Anthropology.jpg",
+    "credit": "Julan Shirwod Nueva",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "description": "The Manunggul Jar in the National Museum of Anthropology, with the boat and two figures on its lid.",
+    "pinnedSha256": "5767b36e17dff9f86b2d910a7d3dac14828a1e09ddc343b61c3a075bf9e0dd29"
+  },
+  {
+    "id": "aklan-pina-weaving",
+    "file": "Pineapple Fiber Weaving in Aklan.jpg",
+    "credit": "Mhlayson",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "description": "A close-up of a hand guiding pineapple-fiber threads during piña weaving in Kalibo, Aklan.",
+    "pinnedSha256": "e49c952f38a9e85364df3c7936cc866386c33fcf46a2b0b466561afa31f48bbe"
+  },
+  {
+    "id": "inabel-woven-cloth",
+    "file": "Abel Weaver.jpg",
+    "credit": "Anthony Into",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "description": "An Ilocano abel weaver at a wooden handloom, framed by dark foreground threads with orange and yellow warp yarns visible.",
+    "pinnedSha256": "3947a916bf47e1296888116b08a6a13db86b1e52e7bff55987fe18912398e788"
+  },
+  {
+    "id": "lucban-kiping",
+    "file": "Looking up on a Kiping Lantern.jpg",
+    "credit": "Marco Cabazal",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "description": "A red-and-green lantern made with kiping leaves hanging at the 2003 Pahiyas Festival in Lucban, Quezon.",
+    "pinnedSha256": "2be423c3b421831d56513b2f9cf9154622041dd7cb4726310adf90ec294259c4"
+  },
+  {
+    "id": "tower-of-hanoi",
+    "file": "Domaine de Chanteloup, jeux 5.JPG",
+    "credit": "Als33120, with Nathalie Seigne (nathalieS)",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "description": "A full-size wooden Tower of Hanoi puzzle at Domaine de Chanteloup, with differently sized pieces spread across three pegs.",
+    "pinnedSha256": "2ad4c086793c10760cfadfc9eed2e96edc6fc33491f6d75d1c7f551c1c6f20a9"
+  },
+  {
+    "id": "multibeam-survey",
+    "file": "Teledyne Odom MB1 multibeam echosounder.jpg",
+    "credit": "Mredmayne",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "description": "A Teledyne Odom MB1 hydrographic multibeam echo sounder, with two dark acoustic arrays visible on its face.",
+    "pinnedSha256": "6e9b1f03e1ce8572f6b1be8f5159673199cf93d789a23c5579c144f4e48dcfd9"
+  },
+  {
+    "id": "paired-range-lights",
+    "file": "Schillig range lights 0460.jpg",
+    "credit": "Ein Dahmer",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "description": "The former Schillig range lights in Germany: a black front tower in the foreground and a small yellow rear tower to its left in the distance.",
+    "pinnedSha256": "67182504f27b6ab46b8cdc6a30fda90a4801e3e65a71b02a3396298c3ec144fc"
+  },
+  {
+    "id": "tnalak-ikat",
+    "file": "T'nalak weaver at Lake Sebu, South Cotabato.jpg",
+    "credit": "I Travel Philippines / WayPH.com",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "description": "A T’boli weaver working on t’nalak with the warp stretched taut at Lake Sebu, South Cotabato.",
+    "pinnedSha256": "f3a644f3f9dad3e5fbf1f2aaf15a112767226b51a1c96d07fa86da608fef0861",
+    "edit": "cropped and resized"
   }
 ]
