@@ -1,7 +1,7 @@
 import {useEffect,useRef,useState} from 'react';
 import maplibregl from 'maplibre-gl';
 import type {Map as LibreMap,StyleSpecification,Marker} from 'maplibre-gl';
-import {json,barangayAt,nearby,coordinateInput,namriaLayer,dpwhRoads,routeBetween,MARINE,prepareMapStyle} from './providers';
+import {json,barangayAt,nearby,coordinateInput,namriaLayer,dpwhRoads,routeBetween,MARINE,prepareMapStyle,cancelPendingMapStyle} from './providers';
 import type {Nearby} from './providers';
 import {Crosshair,Search,LocateFixed,Plus,Minus} from 'lucide-react';
 import 'maplibre-gl/dist/maplibre-gl.css';
@@ -50,7 +50,7 @@ export function OnlineMap(){
    m.on('movestart',()=>{if(!active)return;setMoving(true);roadRequest.current?.abort();if(m.getLayer('dpwh-roads'))m.removeLayer('dpwh-roads');if(m.getSource('dpwh-roads'))m.removeSource('dpwh-roads');setRoadStatus('');requests.current?.abort();survivalRequest.current?.abort();setBarangay(null);setBoundaryStatus('');setSurvival([]);setSurvivalStatus('Search mapped resources within 5 km.');setAddress(null);setHeight(null);setPlaces([]);setBusy(false);});
    m.on('moveend',()=>{if(!active)return;setMoving(false);requests.current?.abort();const c=m.getCenter().wrap();setPoint(previous=>previous.lat===c.lat&&previous.lon===c.lng?previous:{lat:c.lat,lon:c.lng});setDetails('Select Look up location for this point.');});
   }).catch(()=>{if(active)setError('Online map unavailable. Check connection or retry.')});
-  return()=>{active=false;requests.current?.abort();survivalRequest.current?.abort();maritimeRequest.current?.abort();roadRequest.current?.abort();routeRequest.current?.abort();stopGps();instance?.remove();map.current=null};
+  return()=>{active=false;cancelPendingMapStyle();requests.current?.abort();survivalRequest.current?.abort();maritimeRequest.current?.abort();roadRequest.current?.abort();routeRequest.current?.abort();stopGps();instance?.remove();map.current=null};
  },[online,retry]);
  function begin(){requests.current?.abort();const c=new AbortController();requests.current=c;setBusy(true);return c}
  async function lookup(){

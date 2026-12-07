@@ -2,10 +2,13 @@ import type {StyleSpecification} from 'maplibre-gl';
 const STYLE=import.meta.env.VITE_MAP_STYLE_URL||'https://tiles.openfreemap.org/styles/liberty';
 let styleRequest:Promise<StyleSpecification>|undefined;
 let styleFetchedAt=0;
+let styleController:AbortController|undefined;
+export function cancelPendingMapStyle(){if(styleController&&!styleFetchedAt){styleController.abort();styleController=undefined;styleRequest=undefined;}}
 export function prepareMapStyle(){
  if(styleRequest&&(!styleFetchedAt||Date.now()-styleFetchedAt<300000))return styleRequest;
  styleFetchedAt=0;
- styleRequest=fetch(STYLE,{signal:AbortSignal.timeout(22000),cache:'default',credentials:'omit'}).then(async r=>{if(!r.ok)throw Error('Map style unavailable');const style=await r.json() as StyleSpecification;if(style.version!==8||!Array.isArray(style.layers)||!style.sources)throw Error('Invalid map style');styleFetchedAt=Date.now();return style;}).catch(e=>{styleRequest=undefined;throw e});
+ const controller=new AbortController();styleController=controller;
+ styleRequest=fetch(STYLE,{signal:AbortSignal.any([controller.signal,AbortSignal.timeout(22000)]),cache:'default',credentials:'omit'}).then(async r=>{if(!r.ok)throw Error('Map style unavailable');const style=await r.json() as StyleSpecification;if(style.version!==8||!Array.isArray(style.layers)||!style.sources)throw Error('Invalid map style');if(styleController===controller){styleFetchedAt=Date.now();styleController=undefined;}return style;}).catch(e=>{if(styleController===controller){styleController=undefined;styleRequest=undefined;}throw e});
  return styleRequest;
 }
 export type Point={lat:number;lon:number};
