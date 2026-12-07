@@ -1254,5 +1254,236 @@
     "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
     "description": "Adult male tokay gecko with orange spots from Manufahi, Timor-Leste. Cropped from a published research figure.",
     "pinnedSha256": "1948dc625e4bb26b0984a70ec0c903014da81b5efdb8aea8caf0bf0f144aaa45"
+  },
+  {
+    "id": "vernier-scale",
+    "file": "Vernier caliper.jpg",
+    "credit": "Lgreen~commonswiki (attribution from the original upload record)",
+    "license": "CC BY 2.5",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.5/",
+    "description": "A mechanical vernier caliper with its shorter sliding scale against the main beam.",
+    "pinnedSha256": "f1298f999632c6c9ea652db308cc9c1be9391a72b1d93ae0d43e03458107ea43"
+  },
+  {
+    "id": "dial-indicator",
+    "file": "Dial Indicator in Use.jpg",
+    "credit": "David English",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "description": "A dial indicator held by a magnetic mount beside a lathe workpiece.",
+    "pinnedSha256": "d59a419478a59401ae64c576a568b4cbb8c054c6ee5cd769291fe95552ca8cca"
+  },
+  {
+    "id": "plumb-bob",
+    "file": "Plumb Bob.jpg",
+    "credit": "CatalinaDurhan",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "description": "A plumb bob and its cord laid on a wooden surface.",
+    "pinnedSha256": "6ef565a3012b8982398b4829e2572af303bc17af4608ca062db8778d77f9e96c"
+  },
+  {
+    "id": "fishermans-bend",
+    "file": "Knot-fishermans-ABoK 293-USCG.jpg",
+    "credit": "USCG PTC Developer",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "description": "Two ropes with contrasting colors joined by the two opposed knots of a fisherman’s bend.",
+    "pinnedSha256": "7fd7675ff64ca85fb405028cdc2dfb63f0249a22cb1dc4d9e77a98ba4ed63247"
+  },
+  {
+    "id": "carrick-bend",
+    "file": "Carrick Bend - ABoK 1439 - USCG.jpg",
+    "credit": "USCG PTC Developer",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "description": "A loosely laid carrick bend showing how red and blue ropes alternate over and under.",
+    "pinnedSha256": "dec1ec362aca06a4db8cd7283ae66e6f073d48d24bbf445097a43754fa1f4b59"
+  },
+  {
+    "id": "mobius-strip",
+    "file": "Möbius strip.jpg",
+    "credit": "David Benbennick",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+    "description": "A green paper band joined after a half twist to make a Möbius strip.",
+    "pinnedSha256": "531e0d2591afba379e01698c5365b4a3ed80a9d15dac94cbea01bdab50bcd8f1"
+  },
+  {
+    "id": "parabolic-focus",
+    "file": "Parabolic Solar Cooker.jpg",
+    "credit": "Solarbroman",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "description": "A reflective dish of a parabolic solar cooker angled toward daylight.",
+    "pinnedSha256": "5edc1743f592f03dc27edfd9a6f1494553f9028a1a7596e6dfa37d0ecb3bd2aa"
+  },
+  {
+    "id": "double-rainbow",
+    "file": "Primary and secondary rainbow.jpg",
+    "credit": "Xjs",
+    "license": "CC BY-SA 2.5",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.5/",
+    "description": "A bright inner rainbow and a much fainter outer bow in the same sky.",
+    "pinnedSha256": "5795599d6847e584e1861872bbfa142184c399fdb7eb9bc314a63b999adb6575"
+  },
+  {
+    "id": "cloud-chamber",
+    "file": "Particle Tracks in AWAN Expansion Cloud Chamber.jpg",
+    "credit": "Kebuk awan",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "description": "Two photographs of an expansion cloud chamber showing pale particle tracks.",
+    "pinnedSha256": "cf9e948e2616ce4c396e6c0e7a72004aabe0c8fe1a4965c0be1c21d2dec0746a"
+  },
+  {
+    "id": "chladni-patterns",
+    "file": "Quadratic Chladni plate.JPG",
+    "credit": "High Contrast",
+    "license": "CC BY 3.0 DE",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0/de/",
+    "description": "Sand arranged in looping patterns on a square vibrating Chladni plate.",
+    "pinnedSha256": "4f08344999ea647459ff2ff9f1ef63bf896de58ae6ef4e6561cf167ad326048f"
+  },
+  {
+    "id": "zinc-galvanizing",
+    "file": "Galvanized spangle.jpg",
+    "credit": "Splarka",
+    "license": "Public domain",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "description": "A close-up of contrasting crystalline patches in a galvanized coating.",
+    "pinnedSha256": "a76e4bb80cf4bad4289f38f1c8bc0e3f82c641c5e770ab484d98182f18e2059c"
+  },
+  {
+    "id": "hydrated-copper-sulfate",
+    "file": "Copper Sulfate Crystals.jpg",
+    "credit": "Crystal Titan",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "description": "Blue copper(II) sulfate pentahydrate crystals in a container, as identified by the photographer.",
+    "pinnedSha256": "c831594909d6e4642e6c71f24c1f49899fea7b77550b1a916086caefb384b1d3"
+  },
+  {
+    "id": "ice-halo",
+    "file": "22 degree halo.jpg",
+    "credit": "Kirkwood LJ",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "description": "A circular halo above the low Sun near Sharptor.",
+    "pinnedSha256": "1ea07bfe4fa506d242e4e7623777bfadf09548cf7c18df9867bbe88613ef5992"
+  },
+  {
+    "id": "dent-cogs",
+    "file": "Worm-WormWheel-gearbox.jpg",
+    "credit": "Glenn McKechnie",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+    "description": "A gearbox cutaway showing the dark helical worm below the toothed wheel.",
+    "pinnedSha256": "2f1bdff076ccd48dc7137683f9a2efeaa13f077f3ce5c6074fc43c05dfcf7274"
+  },
+  {
+    "id": "walking-surveyor-wheel",
+    "file": "Surveyor's wheel 01.jpg",
+    "credit": "FBenjr123",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "description": "A yellow measuring wheel with its counter and long handle in Poblacion, Baliuag, Philippines.",
+    "pinnedSha256": "af71c8febd1a8b6fb9ed5579166f433b9df40bc73d1174695da7062f3784e72c"
+  },
+  {
+    "id": "viking-olympus-mons",
+    "file": "Color Mosaic of Olympus Mons on Mars.jpg",
+    "credit": "NASA / Viking 1 Orbiter",
+    "license": "NASA media guidelines",
+    "licenseUrl": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+    "description": "A color mosaic of Viking Orbiter photographs showing the Olympus Mons summit caldera and its surroundings.",
+    "pinnedSha256": "db1099dfa40380f89168357b20c560486b9cfeec53666dd6573d1b1774e6ba69",
+    "sourceUrl": "https://science.nasa.gov/photojournal/color-mosaic-of-olympus-mons/"
+  },
+  {
+    "id": "total-lunar-eclipse-color",
+    "file": "Total Lunar Eclipse 2019-01-21.jpg",
+    "credit": "H. Raab (Vesta)",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "description": "A composite of successive real photographs of the January 2019 lunar eclipse near Sandl, Austria, including the dim reddish interval during totality.",
+    "pinnedSha256": "485af5cffcd94849654a869a5f3ee8dc559b9ee503408e90890075532e752cbe"
+  },
+  {
+    "id": "titan-haze-layers",
+    "file": "Titan's Many Layers.jpg",
+    "credit": "NASA/JPL/Space Science Institute",
+    "license": "NASA media guidelines",
+    "licenseUrl": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+    "description": "Colorized Cassini ultraviolet photograph of layered haze at Titan’s night-side limb. The displayed colors are not direct visible-light colors.",
+    "pinnedSha256": "cf43d7a2dd5dc55c221d6ef0f2af9ef168b260bea106ce664626e3fe8868c1a2",
+    "sourceUrl": "https://science.nasa.gov/photojournal/titans-many-layers/"
+  },
+  {
+    "id": "alluvial-fan",
+    "file": "Death Valley Alluvial Fan from Dante's View.JPG",
+    "credit": "Wilson44691",
+    "license": "CC0 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "description": "The pale, fan-shaped sediment apron at the top center below the Black Mountains, seen from Dante’s View above Death Valley.",
+    "pinnedSha256": "25b90a97dbe3ea084a517dea53e9a4b0faf287481345ef9e88579f7d057520fe",
+    "edit": "cropped and resized"
+  },
+  {
+    "id": "oxbow-lake",
+    "file": "Mamoré River, Landsat 8, 11 July 2019",
+    "credit": "USGS EROS / NASA–USGS Landsat",
+    "license": "Public domain",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "description": "False-color Landsat image of the Mamoré River in Bolivia, with multiple curved remnants of past channels beside the active river.",
+    "pinnedSha256": "60646235a2317137badeebcd5d294a1d58b5fd22a6a62c0afa98723ec862d12b",
+    "sourceUrl": "https://eros.usgs.gov/earthshots/oxbow-lakes"
+  },
+  {
+    "id": "braided-river",
+    "file": "Braided channel at Denali National Park",
+    "credit": "National Park Service / Lisa Merkhofer",
+    "license": "Public domain",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "description": "Multiple branches of a river winding around exposed gravel bars in Denali National Park, Alaska.",
+    "pinnedSha256": "1b5e7054da41ea38093f944fedc4ed48fdb06e14d419ebd0c72085b17ad1f9f1",
+    "sourceUrl": "https://home.nps.gov/articles/braided-stream.htm"
+  },
+  {
+    "id": "rain-shaft",
+    "file": "Rain shaft 1.jpg",
+    "credit": "Couch-scratching-cats",
+    "license": "CC BY-SA 2.5",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.5/",
+    "description": "A dense vertical curtain of falling rain partly obscuring the horizon beneath a thunderstorm. The photo alone does not establish wind severity.",
+    "pinnedSha256": "72fda9b34b6701ce87eba94a44ccf7861af1bde6121e91f2b4860330dd1b0f25"
+  },
+  {
+    "id": "beam-balance",
+    "file": "Scales, equal arm (51360079963).jpg",
+    "credit": "Collection of Auckland Museum Tāmaki Paenga Hira, col.2270, 1995x2.584",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "description": "The complete Auckland Museum Avery scale, showing the central beam and weighing platforms on both sides.",
+    "pinnedSha256": "51957fd8cfd25bb4234d4921f47a4cf32a3d8dbf333729beaba217864b113967"
+  },
+  {
+    "id": "stalactites-stalagmites",
+    "file": "Stalactites and stalagmites in Mammoth Cave",
+    "credit": "U.S. National Park Service",
+    "license": "Public domain",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "description": "Stalactites hanging down from the ceiling and stalagmites rising from the floor of Mammoth Cave.",
+    "pinnedSha256": "d010733c605780577037f6896fb17759ce59cab7fb9ca6ab7d910345089ff05d",
+    "sourceUrl": "https://npgallery.nps.gov/AssetDetail/31AE4F7F-1DD8-B71B-0BF11F0110B23707"
+  },
+  {
+    "id": "boat-fenders",
+    "file": "Fender protecting the side of a sailing vessel.jpg",
+    "credit": "Frank van Mierlo",
+    "license": "CC BY 2.5",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.5/",
+    "description": "A round white fender hung over the side of a sailing vessel as it approaches a dock.",
+    "pinnedSha256": "514499cbf9f84feeb895f83e5cdb1526c35cd505c733bfcb161fd4d3ca35dda0"
   }
 ]
