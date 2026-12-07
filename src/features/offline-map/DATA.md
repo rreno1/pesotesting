@@ -140,3 +140,33 @@ near 120.56078 E, 14.38566 N. Mactan, including nearby reclaimed/coastal areas,
 needs newer independent imagery before publishing a shoreline package. No
 claim is made about what caused individual outliers. It is not safe to route
 boats or infer present tide, boundaries, or access from this layer.
+
+### Central Bontoc walking preview
+
+The Bontoc pack is a second disconnected coverage area, not a link to Janiuay
+or a statewide travel network. The compressed graph is 23,766 bytes, covering
+120.969–120.985° E, 17.080–17.095° N, from the OSM API snapshot of Dec 6,
+2026 (source URL, source SHA-256 and package SHA-256 are in the manifest).
+It contains 999 source nodes and 1,934 directed edges. There are 33 weakly
+connected components; the largest contains 285 nodes. No links were added
+to close gaps. The app rejects cross-pack routes and does not guess a route
+between components. The user can export the pinned ODbL 1.0 graph in-app.
+
+Checked every graph vertex and consecutive source-way segment against the
+pinned raw extract, including whitelisted access flags and explicit directional
+flags. An independent Bellman–Ford pass found 51.2 m for the Public Market /
+Maligcong and Mainit stop case, and 74.6 m for the mapped Sagada stop / Central
+Fire Station case. The market-to-fire-station case is not connected in this
+pack. [PIA](https://pia.gov.ph/news/p52-5-m-lgsf-funds-for-bontoc-8-development-projects-4-completed/)
+corroborates the Public Market's identity; this is not independent confirmation
+of either entrance or of pedestrian access. Earlier DPWH national-road centerline
+agreement (p95 7.8 m in the broader Bontoc pilot) does not validate these local
+streets. Selection snaps to mapped nodes within 35 m, not to a surveyed entrance
+or a verified crossing. These are software-checked route examples only; no
+field survey, live navigation, or emergency clearance.
+
+Rebuild and audit from the original snapshot:
+```sh
+python scripts/package-ph-pedestrian-graph.py osm-bontoc-pilot.osm src/features/offline-map/data/bontoc-walk.pack --pilot bontoc
+python scripts/audit-bontoc-walking.py osm-bontoc-pilot.osm src/features/offline-map/data/bontoc-walk.pack tests/fixtures/bontoc-walking-cases.json
+```

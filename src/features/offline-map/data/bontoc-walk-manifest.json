@@ -1,0 +1,17 @@
+{
+  "name": "Central Bontoc, Mountain Province",
+  "bounds": [
+    120.969,
+    17.08,
+    120.985,
+    17.095
+  ],
+  "source": "https://api.openstreetmap.org/api/0.6/map?bbox=120.966,17.077,120.988,17.098",
+  "sourceDate": "2026-12-06T20:24Z",
+  "sourceSha256": "4df9f3634a1c1a0e7f9c8019f68915e103b62efcea8a6e817640fc5feb174d32",
+  "bytes": 23766,
+  "decodedBytes": 154963,
+  "sha256": "0d497ea5eb1651b6cd987fa2eefac288e6d4bbe1b6915463bcd7cb1d554dece5",
+  "nodes": 999,
+  "edges": 1934
+}

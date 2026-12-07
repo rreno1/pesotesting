@@ -1,12 +1,19 @@
-import rawUrl from './data/janiuay-walk.pack?url';
-import manifest from './data/janiuay-walk-manifest.json';
+import janiuayUrl from './data/janiuay-walk.pack?url';
+import janiuay from './data/janiuay-walk-manifest.json';
+import bontocUrl from './data/bontoc-walk.pack?url';
+import bontoc from './data/bontoc-walk-manifest.json';
 import {compileWalkingGraph,inBounds,type RoutePoint,type WalkingData,type WalkingGraph} from './pedestrian-routing.mjs';
-const bounds=manifest.bounds as WalkingData['bounds'];
-let cache:Promise<{graph:WalkingGraph;data:WalkingData}>|undefined;
-export const walkingCoverage=(at:RoutePoint)=>inBounds(at,bounds);
-export function walkingPack(){
- if(cache)return cache;
- cache=(async()=>{
+const packs={janiuay:{manifest:janiuay,rawUrl:janiuayUrl},bontoc:{manifest:bontoc,rawUrl:bontocUrl}};
+type PackKey=keyof typeof packs;
+const cache=new Map<PackKey,Promise<{graph:WalkingGraph;data:WalkingData}>>();
+export const walkingCoverage=(at:RoutePoint)=>(Object.keys(packs) as PackKey[]).find(key=>inBounds(at,packs[key].manifest.bounds as WalkingData['bounds']));
+export const walkingName=(key:PackKey)=>packs[key].manifest.name;
+export function walkingPack(key:PackKey){
+ const ready=cache.get(key);
+ if(ready)return ready;
+ const {manifest,rawUrl}=packs[key];
+ const bounds=manifest.bounds as WalkingData['bounds'];
+ const pending=(async()=>{
   const resp=await fetch(rawUrl);
   if(!resp.ok)throw Error('Walking package unavailable');
   const zipped=await resp.arrayBuffer();
@@ -22,8 +29,9 @@ export function walkingPack(){
   }
   if(seen!==manifest.decodedBytes)throw Error('Truncated walking package');
   const data=JSON.parse(await new Blob(parts).text()) as WalkingData;
-  if(JSON.stringify(data.bounds)!==JSON.stringify(bounds)||data.sourceSha256!==manifest.sourceSha256||data.sourceDate!==manifest.sourceDate||data.nodes.length!==manifest.nodes||data.edges.length!==manifest.edges)throw Error('Wrong routing manifest');
+  if(JSON.stringify(data.bounds)!==JSON.stringify(bounds)||data.name!==manifest.name||data.source!==manifest.source||data.sourceSha256!==manifest.sourceSha256||data.sourceDate!==manifest.sourceDate||data.nodes.length!==manifest.nodes||data.edges.length!==manifest.edges)throw Error('Wrong routing manifest');
   return {graph:compileWalkingGraph(data),data};
- })().catch(e=>{if(import.meta.env.DEV)console.warn(e);cache=undefined;throw e});
- return cache;
+ })().catch(e=>{if(import.meta.env.DEV)console.warn(e);cache.delete(key);throw e});
+ cache.set(key,pending);
+ return pending;
 }

@@ -18,7 +18,7 @@ import {parseCoordinate} from './coordinates';
 import {SpatialIndex,type Bounds} from './spatial-index';
 import {useDetailedCoastline,useDetailedRoads} from './coastline';
 import {useRegionalRoads} from './regional-roads';
-import {walkingPack,walkingCoverage} from './pedestrian-pack';
+import {walkingPack,walkingCoverage,walkingName} from './pedestrian-pack';
 import {walkingRoute,type RoutePoint,type WalkingResult} from './pedestrian-routing.mjs';
 import {useCoastlinePilots} from './coast-pilots';
 import './offline-map.css';
@@ -332,30 +332,34 @@ export function OfflineMap(){
  const precision=target.detail==='Exact map selection'?'Selected map point · not GPS':target.detail==='Mapped street'?'Mapped street reference point':target.detail==='Indicative barangay label anchor'?'Indicative barangay anchor · not GPS':'Place reference point';
  const elevation=resolved?.elevation;
  const walkPoint:RoutePoint=[tx,-ty];
+ const walkRegion=walkingCoverage(walkPoint);
+ const currentWalkPack=walkFrom?walkingCoverage(walkFrom.at):walkRegion;
+ const canRoute=!!walkRegion&&walkRegion===currentWalkPack;
  useEffect(()=>{walkRun.current++;setWalk(undefined);setWalkBusy(false);setWalkUnavailable(false)},[tx,ty]);
  function clearWalk(){
   walkRun.current++;
   setWalkFrom(undefined);setWalk(undefined);setWalkBusy(false);setWalkUnavailable(false);
  }
  async function routeToTarget(){
-  if(!walkFrom)return;
+  if(!walkFrom||!currentWalkPack||!canRoute)return;
   const run=++walkRun.current;
   setWalk(undefined);setWalkUnavailable(false);setWalkBusy(true);
   try{
-   const {graph}=await walkingPack();
+   const {graph}=await walkingPack(currentWalkPack);
    if(walkRun.current!==run)return;
    setWalk(walkingRoute(graph,walkFrom.at,walkPoint));
   }catch{if(walkRun.current===run)setWalkUnavailable(true)}
   finally{if(walkRun.current===run)setWalkBusy(false)}
  }
  async function exportWalkingData(){
+  if(!currentWalkPack)return;
   try {
-   const {data}=await walkingPack();
+   const {data}=await walkingPack(currentWalkPack);
    const url=URL.createObjectURL(new Blob([JSON.stringify({...data,license:'ODbL 1.0',attribution:'© OpenStreetMap contributors'})],{type:'application/json'}));
-   const a=document.createElement('a');a.href=url;a.download='janiuay-pedestrian-odbl.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),500);
+   const a=document.createElement('a');a.href=url;a.download=currentWalkPack+'-pedestrian-odbl.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),500);
   }catch{setWalkUnavailable(true)}
  }
- const routeText=walkUnavailable?'Offline route data is unavailable.':walk?.status==='outside'?'Both points must be in the Janiuay preview.':walk?.status==='no-access-point'?'Select closer to a mapped walking point.':walk?.status==='same-point'?'Choose a different destination.':walk?.status==='no-route'?'No connected route was found in this pack.':'';
+ const routeText=walkUnavailable?'Offline route data is unavailable.':walk?.status==='outside'?'Both points must be in the same walking preview.':walk?.status==='no-access-point'?'Select closer to a mapped walking point.':walk?.status==='same-point'?'Choose a different destination.':walk?.status==='no-route'?'No connected route was found in this pack.':'';
  const distanceLabel=(meters:number)=>meters<1000?Math.round(meters)+' m':(meters/1000).toFixed(2)+' km';
  const coordinates=Math.abs(ty).toFixed(5)+'°'+(ty>0?'S':'N')+'  '+Math.abs(tx).toFixed(5)+'°'+(tx<0?'W':'E');
  return <main className="offline-map" aria-label="Offline map">
@@ -415,26 +419,26 @@ export function OfflineMap(){
     </form>
     <aside className="offline-map-target" aria-label="Selected location" aria-live="polite">
      <div><div className="offline-map-target-title"><Crosshair size={15} aria-hidden="true"/><strong>{target.name}</strong></div><dl><div><dt>Coordinates · WGS84</dt><dd>{coordinates}<small>{precision}</small></dd></div><div><dt>Address</dt><dd>{address??"Not available offline"}{address&&<small>{resolved?.address?"Administrative area only":target.detail==="Indicative barangay label anchor"?"Named administrative reference only":"Partial location only"}</small>}</dd></div><div><dt>Elevation</dt><dd>{elevation!==undefined?`${Math.round(elevation)} m`:"Not available offline"}{elevation!==undefined&&<small>Copernicus DEM · EGM2008 surface height</small>}</dd></div></dl><small className="offline-map-coverage">{coverage}</small>
-     {(walkingCoverage(walkPoint)||walkFrom)&&<div className="offline-map-walk">
-      <span>Walking preview · Central Janiuay</span>
+     {currentWalkPack&&<div className="offline-map-walk">
+      <span>Walking preview · {walkingName(currentWalkPack)}</span>
       {!walkFrom?<button type="button" onClick={()=>{setWalkFrom({at:walkPoint,name:target.name});setWalk(undefined);setWalkUnavailable(false)}}>Set walk start</button>:<>
        <small>Start: {walkFrom.name}. Select a destination on the map or in search.</small>
-       <button type="button" disabled={walkBusy||!walkingCoverage(walkPoint)} onClick={()=>void routeToTarget()}>{walkBusy?'Finding route…':'Route to selected point'}</button>
-       {!walkingCoverage(walkPoint)&&<small>Outside the walking preview.</small>}
+       <button type="button" disabled={walkBusy||!canRoute} onClick={()=>void routeToTarget()}>{walkBusy?'Finding route…':'Route to selected point'}</button>
+       {!canRoute&&<small>Destination is outside this walking preview.</small>}
        <button type="button" onClick={clearWalk}>Clear route</button>
       </>}
       {routeText&&<small role="status">{routeText}</small>}
       {walk?.status==='ok'&&<div className="offline-map-walk-summary" role="status">
        <strong>{distanceLabel(walk.meters)} mapped walk</strong>
        <ol>{walk.sections.map((section,i)=><li key={i}>{section.label} · {distanceLabel(section.meters)}</li>)}</ol>
-       <small>Start and finish snap to nearby graph points. No live GPS, conditions, or crossing assurance. Follow signs and local advice.</small>
+       <small>Start and finish snap to nearby mapped points. Connections from selected spots to those points are not verified. No live GPS, conditions, or crossing assurance. Follow signs and local advice.</small>
       </div>}
       <button type="button" onClick={()=>void exportWalkingData()}>Walking data (ODbL)</button>
      </div>}</div>
     </aside>
     <div className="offline-map-credit">
      <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap</a><a href="https://docs.overturemaps.org/attribution/#divisions" title="Locality reference points, not political, surveyed or address data">Overture Maps Foundation</a>
-     <button type="button" onClick={download}>Source data</button><a href={barangays.registrySource} title="PSA registry; map anchors derived from indicative NAMRIA/HDX polygons">PSA · NAMRIA/HDX</a><span className="offline-map-maritime-credit">{maritimeLegend}</span>{coastPilot&&<button type="button" onClick={downloadCoast}>Shoreline data</button>}<span className="offline-map-coast-status">{streetScale?(coastPilot?'Detailed OSM shoreline · '+coastPilot.receipt.label:fullCoast?'Imported shoreline · partial coverage':coastDetail.length?'Local OSM shoreline · partial':'Detailed shoreline unavailable'):'Generalized coastline · overview only'}</span><span className="offline-map-safety">{walkingCoverage(walkPoint)?'Not for marine navigation · partial routing coverage':'Reference map · not for navigation'}</span>
+     <button type="button" onClick={download}>Source data</button><a href={barangays.registrySource} title="PSA registry; map anchors derived from indicative NAMRIA/HDX polygons">PSA · NAMRIA/HDX</a><span className="offline-map-maritime-credit">{maritimeLegend}</span>{coastPilot&&<button type="button" onClick={downloadCoast}>Shoreline data</button>}<span className="offline-map-coast-status">{streetScale?(coastPilot?'Detailed OSM shoreline · '+coastPilot.receipt.label:fullCoast?'Imported shoreline · partial coverage':coastDetail.length?'Local OSM shoreline · partial':'Detailed shoreline unavailable'):'Generalized coastline · overview only'}</span><span className="offline-map-safety">{walkRegion?'Not for marine navigation · partial routing coverage':'Reference map · not for navigation'}</span>
     </div>
   </div>
  </main>;

@@ -7,10 +7,18 @@ import argparse, gzip, hashlib, json, math
 from pathlib import Path
 import osmium
 
-SOURCE='https://api.openstreetmap.org/api/0.6/map?bbox=122.490,10.939,122.514,10.960'
-SHA='d9e27810630f68dc4fb58cf4bc7875a58db82e1010e9800041c78437521bf46b'
-DATE='2026-12-06T20:24Z'
-BOUNDS=(122.492,10.940,122.512,10.959) # bounded central Janiuay, Iloilo
+PILOTS={
+    'janiuay': {
+        'source':'https://api.openstreetmap.org/api/0.6/map?bbox=122.490,10.939,122.514,10.960',
+        'sha':'d9e27810630f68dc4fb58cf4bc7875a58db82e1010e9800041c78437521bf46b',
+        'date':'2026-12-06T20:24Z','bounds':(122.492,10.940,122.512,10.959),'name':'Central Janiuay, Iloilo',
+    },
+    'bontoc': {
+        'source':'https://api.openstreetmap.org/api/0.6/map?bbox=120.966,17.077,120.988,17.098',
+        'sha':'4df9f3634a1c1a0e7f9c8019f68915e103b62efcea8a6e817640fc5feb174d32',
+        'date':'2026-12-06T20:24Z','bounds':(120.969,17.080,120.985,17.095),'name':'Central Bontoc, Mountain Province',
+    },
+}
 EXPLICIT={'yes','designated'}
 DEFAULT={'residential','living_street','pedestrian','footway','steps','unclassified'}
 PROFILE='walk'
@@ -18,15 +26,16 @@ R=6371008.8
 def distance(a,b):
     x,y=map(math.radians,a[:2]); X,Y=map(math.radians,b[:2])
     return R*2*math.asin(min(1,math.sqrt(math.sin((Y-y)/2)**2+math.cos(y)*math.cos(Y)*math.sin((X-x)/2)**2)))
-def inside(p):
-    return BOUNDS[0]<=p[0]<=BOUNDS[2] and BOUNDS[1]<=p[1]<=BOUNDS[3]
 def conditional(t):
     return any(k.endswith(':conditional') or k in ('opening_hours','access:seasonal','access:lanes','foot:lanes') for k in t)
 def blocked(t):
     return conditional(t) or t.get('foot','') not in ('',*EXPLICIT) or t.get('access','') not in ('','yes','designated') or t.get('locked') not in (None,'no') or t.get('barrier','') not in ('','kerb','bollard') or t.get('ford') not in (None,'no') or t.get('highway')=='ford' or t.get('crossing') in ('no','unmarked')
-def build(source,dest):
+def build(source,dest,key):
+    pilot=PILOTS[key]
+    w,s,e,n=pilot['bounds']
+    def inside(p): return w<=p[0]<=e and s<=p[1]<=n
     with source.open('rb') as f:
-        if hashlib.file_digest(f,'sha256').hexdigest()!=SHA: raise ValueError('Wrong source snapshot')
+        if hashlib.file_digest(f,'sha256').hexdigest()!=pilot['sha']: raise ValueError('Wrong source snapshot')
     blockers=set(); nodes={}; pending=[]; excluded=set(); restricted_ways=set()
     for item in osmium.FileProcessor(str(source)).with_locations('flex_mem').with_filter(osmium.filter.EmptyTagFilter()):
         t=dict(item.tags)
@@ -68,12 +77,15 @@ def build(source,dest):
         seen.add(ident)
         nodes[u]=[round(x,7),round(y,7)];nodes[v]=[round(X,7),round(Y,7)]
         edges.append([u,v,way,name,kind,meters])
-    data={'schema':1,'profile':PROFILE,'bounds':BOUNDS,'name':'Central Janiuay, Iloilo','source':SOURCE,'sourceDate':DATE,'sourceSha256':SHA,'nodes':[[k,*v] for k,v in sorted(nodes.items())],'edges':sorted(edges)}
+    data={'schema':1,'profile':PROFILE,'bounds':pilot['bounds'],'name':pilot['name'],'source':pilot['source'],'sourceDate':pilot['date'],'sourceSha256':pilot['sha'],'nodes':[[k,*v] for k,v in sorted(nodes.items())],'edges':sorted(edges)}
     if len(edges)<100: raise ValueError('Missing graph')
     raw=json.dumps(data,ensure_ascii=False,separators=(',',':')).encode()
     dest.parent.mkdir(parents=True,exist_ok=True)
     dest.write_bytes(gzip.compress(raw,mtime=0))
+    meta={k:data[k] for k in ('name','bounds','source','sourceDate','sourceSha256')}
+    meta.update(bytes=dest.stat().st_size,decodedBytes=len(raw),sha256=hashlib.sha256(dest.read_bytes()).hexdigest(),nodes=len(nodes),edges=len(edges))
+    dest.with_name(dest.stem+'-manifest.json').write_text(json.dumps(meta,indent=2)+'\n')
     print(len(nodes),'nodes',len(edges),'directed edges',len(raw),'bytes decoded',dest.stat().st_size,'bundled bytes',hashlib.sha256(dest.read_bytes()).hexdigest())
 if __name__=='__main__':
     p=argparse.ArgumentParser();p.add_argument('source',type=Path);p.add_argument('output',type=Path)
-    a=p.parse_args();build(a.source,a.output)
+    p.add_argument('--pilot',choices=PILOTS,default='janiuay');a=p.parse_args();build(a.source,a.output,a.pilot)
