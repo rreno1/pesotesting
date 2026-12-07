@@ -1,40 +1,36 @@
-:root{color-scheme:dark;--background:#000;--surface:#101010;--surface-raised:#171717;--surface-hover:#242424;--border:#303030;--border-strong:#454545;--text:#fff;--muted:#b3b3b3;--subtle:#999;--accent:#71f59c;--accent-ink:#07160c;--error:#f4a5a5;--warning:#f2bd68;--space-2:8px;--space-3:12px;--space-4:16px;--space-5:20px;--card-radius:12px;--control-radius:8px;--control-height:44px;--font-ui:14px;--font-caption:12px;--font-card:17px;--font-body:15px;--font-title:clamp(24px,4vw,34px);--font-article:clamp(27px,4.2vw,42px);--content-width:1160px}
 *{box-sizing:border-box}
 html,body,#root{height:100%;margin:0}
-body{font-family:Inter,system-ui,sans-serif;background:var(--background);color:var(--text)}
+body{font-family:var(--font-family);font-size:var(--font-ui);line-height:var(--line-ui);font-weight:var(--weight-normal);background:var(--background);color:var(--text)}
 button,input,select,textarea{font:inherit}
 button{cursor:pointer;color:inherit}
 button:disabled{opacity:.45;cursor:default}
 button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .app{height:100dvh;display:flex;flex-direction:column;overflow:hidden}
 header{height:58px;flex:none;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:13px;padding:0 20px;background:var(--surface)}
-.icon{display:grid;place-items:center;border:0;background:transparent;padding:7px;border-radius:8px}
-.icon:hover{background:var(--surface-hover)}
 .brand{display:flex;align-items:center;min-width:0;flex:0 1 210px}
 .brand img,.drawer-brand{display:block;width:100%;height:auto;object-fit:contain}
 .drawer-brand{width:min(190px,75%)}
-header>.icon,.drawer-head>.icon{flex:none}
-.status{margin-left:auto;display:flex;align-items:center;gap:6px;font-size:10px;color:var(--muted);letter-spacing:.08em;white-space:nowrap}
+header>.ui-button,.drawer-head>.ui-button{flex:none}
+.status{margin-left:auto;display:flex;align-items:center;gap:6px;font-size:var(--font-caption);color:var(--muted);letter-spacing:.08em;white-space:nowrap}
 .dot{display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--accent)}
 .app-workspace{display:flex;flex:1;flex-direction:column;min-width:0;min-height:0}
 .app-sidebar{height:100%;background:var(--surface);border-right:1px solid var(--border);display:flex;flex-direction:column;padding:16px}
 .desktop-sidebar{display:none}
 .app-drawer{inset:0 auto 0 0;margin:0;width:min(310px,88vw);max-width:none;height:100%;max-height:none;padding:0;border:0;color:var(--text);background:var(--surface)}
-.app-drawer::backdrop{background:#0009;backdrop-filter:blur(3px)}
+.app-drawer::backdrop{background:#0009;}
 .drawer-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:24px}
 .app-sidebar nav{display:grid;gap:4px;overflow:auto}
-.app-sidebar nav button{display:flex;align-items:center;gap:12px;background:none;border:0;padding:12px;border-radius:9px;text-align:left;color:var(--muted)}
+.app-sidebar nav button{display:flex;align-items:center;gap:12px;background:none;border:0;padding:12px;border-radius:var(--control-radius);text-align:left;color:var(--muted)}
 .app-sidebar nav button svg{flex:none}
 .app-sidebar nav button:hover{background:var(--surface-hover);color:var(--text)}
 .app-sidebar nav button:focus-visible{outline-offset:-2px}
 .app-sidebar nav button.selected{background:var(--surface-hover);color:var(--text);box-shadow:inset 2px 0 var(--accent)}
-.app-sidebar footer{margin-top:auto;color:var(--subtle);font-size:12px;padding:12px}
+.app-sidebar footer{margin-top:auto;color:var(--subtle);font-size:var(--font-caption);padding:12px}
 @media(min-width:1024px){
  .app{flex-direction:row}
  .desktop-sidebar{display:flex;flex:0 0 clamp(184px,17vw,238px)}
  .app-workspace .app-menu,.app-workspace .brand{display:none}
 }
-.action{display:flex;align-items:center;gap:7px;background:var(--surface-raised);border:1px solid var(--border-strong);color:var(--text);border-radius:var(--control-radius);min-height:var(--control-height);padding:9px 12px;margin-top:10px;font-size:var(--font-ui)}
 .muted{color:var(--muted);font-size:12px}
 /* Shared lightweight busy indicators */
 .spinner{display:inline-block;width:19px;height:19px;flex:none;border:2px solid var(--border-strong);border-top-color:var(--accent);border-radius:50%;animation:spin .75s linear infinite;vertical-align:middle}
@@ -46,4 +42,3 @@ header>.icon,.drawer-head>.icon{flex:none}
 [role=alert],.state-error,.resource-card .state-error,.placeholder.state-error h2{color:var(--error)}
 .state-warning,.resource-card .state-warning{color:var(--warning)}
 .state-success,.resource-card .state-success{color:var(--accent)}
-.action:hover:not(:disabled),.primary:hover:not(:disabled){border-color:var(--accent)}

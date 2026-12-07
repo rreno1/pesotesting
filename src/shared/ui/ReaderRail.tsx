@@ -1,3 +1,4 @@
+import {Button} from './SystemUI';
 import {useId,type ReactNode} from 'react';
 
 export type ReaderSection = { id: string; title: string };
@@ -14,7 +15,7 @@ export function ReaderRail({sections,children}:{sections:ReaderSection[];childre
   {children}
   <nav className="editorial-toc" aria-labelledby={titleId}>
    <h2 id={titleId}>On this page</h2>
-   {sections.map(({id,title})=><button key={id} type="button" onClick={()=>jump(id)}>{title}</button>)}
+   {sections.map(({id,title})=><Button variant="plain" key={id} onClick={()=>jump(id)}>{title}</Button>)}
   </nav>
  </aside>
 }

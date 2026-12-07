@@ -1,0 +1,10 @@
+:root{
+ color-scheme:dark;
+ --background:#000;--surface:#101010;--surface-raised:#171717;--surface-hover:#242424;
+ --border:#303030;--border-strong:#454545;--text:#fff;--muted:#b3b3b3;--subtle:#999;--accent:#71f59c;--accent-ink:#07160c;--error:#f4a5a5;--warning:#f2bd68;
+ --font-family:Inter,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+ --font-title:28px;--font-section:20px;--font-card:16px;--font-article:28px;--font-body:16px;--font-ui:14px;--font-caption:12px;
+ --weight-normal:400;--weight-medium:500;--weight-heading:600;--line-heading:1.3;--line-ui:1.5;--line-body:1.7;
+ --space-1:4px;--space-2:8px;--space-3:12px;--space-4:16px;--space-5:20px;--space-6:24px;--space-8:32px;
+ --card-radius:12px;--control-radius:8px;--control-height:44px;--content-width:1160px;--reader-width:880px;
+}

@@ -1,20 +1,7 @@
-.field-home{display:flex;flex:1;flex-direction:column;min-height:0;width:min(100%,900px);margin-inline:auto;padding-inline:clamp(12px,4vw,34px)}
-.home-chat-scroll{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;padding:clamp(18px,5vw,44px) 4px 24px;scrollbar-width:thin}
-.home-chat-thread{width:min(100%,730px);margin-inline:auto}
-.home-status{display:flex;align-items:flex-start;gap:16px;background:var(--surface);border:1px solid var(--border);border-radius:var(--card-radius);padding:clamp(14px,3.5vw,24px);margin-bottom:clamp(24px,4.5vw,36px)}
-.home-chat-avatar{display:grid;place-items:center;flex:none;width:34px;height:34px;border-radius:50%;color:var(--accent);background:var(--surface-raised);border:1px solid var(--border)}
-.field-home .home-status h1{font-size:var(--font-title);line-height:1.13;letter-spacing:-.035em;margin:0 0 9px}
-.home-status p,.home-reference span span{color:var(--muted);margin:0;line-height:1.5}
-.field-home section>h2{font-size:20px;line-height:1.2;margin:0 0 14px}
-.home-references{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(245px,100%),1fr));gap:12px}
-.home-reference{position:relative;display:flex;align-items:flex-start;gap:12px;min-width:0;min-height:74px;padding:13px 34px 13px 13px;color:var(--text);text-decoration:none;border:1px solid var(--border);border-radius:var(--card-radius);background:var(--surface)}
-.home-reference:hover{background:var(--surface-hover);border-color:var(--border-strong)}
-.home-reference>svg{flex:none;color:var(--accent)}
-.home-reference strong,.home-reference span span{display:block}
-.home-reference span span{margin-top:4px;font-size:var(--font-ui)}
-.home-reference .home-arrow{position:absolute;right:14px;top:16px;color:var(--muted)}
-
-.home-composer{display:flex;align-items:center;gap:10px;flex:none;width:min(100%,730px);min-height:54px;margin:6px auto max(14px,env(safe-area-inset-bottom));padding:6px 7px 6px 15px;border:1px solid var(--border);border-radius:22px;background:var(--surface)}
-.home-composer input{flex:1;min-width:0;border:0;background:transparent;color:var(--muted);opacity:1}
-.home-composer input::placeholder{color:var(--subtle);opacity:1}
-.home-composer button{display:grid;place-items:center;flex:none;width:40px;height:40px;border-radius:50%;border:0;background:var(--surface-hover);color:var(--muted)}
+.field-home{display:flex;flex:1;flex-direction:column;min-height:0;width:min(100%,var(--content-width));margin-inline:auto;padding-inline:var(--space-4)}
+.home-chat-scroll{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;padding:var(--space-5) 0}
+.home-status{display:flex;align-items:flex-start;gap:var(--space-3);margin-bottom:var(--space-6)}
+.home-status .ui-page-heading{margin:0 0 var(--space-2)}
+.home-chat-avatar{display:grid;place-items:center;flex:none;width:40px;height:40px;border-radius:50%;color:var(--accent);background:var(--surface-raised)}
+.home-composer{display:flex;align-items:center;gap:var(--space-2);flex:none;width:min(100%,730px);margin:var(--space-2) auto max(var(--space-3),env(safe-area-inset-bottom));padding:var(--space-2);border:1px solid var(--border);border-radius:var(--card-radius);background:var(--surface)}
+.home-composer .ui-input{flex:1;min-width:0;border:0;background:transparent}

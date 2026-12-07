@@ -1,13 +1,10 @@
+@import '../shared/styles/tokens.css';
 @import './base.css';
 @import './modules.css';
 @import './reader.css';
 @import './responsive.css';
-
 @import './data.css';
-
 @import './guides.css';
-
 @import './editorial.css';
-
 @import './encyclopedia.css';
 @import './shared.css';

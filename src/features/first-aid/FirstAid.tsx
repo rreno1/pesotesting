@@ -1,6 +1,6 @@
+import {SearchField,PageHeading,SectionHeading,ContentCard,CardGrid,ReaderToolbar,ReaderHeading,EmptyState} from '../../shared/ui/SystemUI';
 import {useCardBatch,BatchMore} from '../../shared/ui/CardBatch';
 import {useDeferredValue,useMemo,useState} from 'react';
-import {ArrowLeft,ArrowUpRight,Search} from 'lucide-react';
 import {ReaderByline} from '../../shared/ui/ReaderByline';
 import {ReaderRail} from '../../shared/ui/ReaderRail';
 import {ReferenceCard} from '../library/ReferenceCard';
@@ -43,9 +43,9 @@ function StepDiagram({step:{id,visual}}:{step:AidStep}){
  </figure>
 }
 function Reader({article:a}:{article:AidArticle}){
- return <main className="module guide-reader editorial-reader aid"><div className="guide-reader-bar"><a href={root}><ArrowLeft size={18}/> First Aid</a></div>
+ return <main className="module guide-reader editorial-reader aid"><ReaderToolbar href={root} label="First Aid"/>
   <article className="editorial-article">
-   <div className="editorial-heading"><h1>{a.title}</h1><p className="guide-intro">{a.summary}</p><ReaderByline detail={`Source-checked ${a.reviewed}`}/></div>
+   <ReaderHeading title={a.title} description={a.summary}><ReaderByline detail={`Source-checked ${a.reviewed}`}/></ReaderHeading>
    <div className="editorial-columns">
     <ReaderRail sections={a.steps.map(s=>({id:section(s.id),title:s.title}))}/>
     <div className="editorial-body">
@@ -71,12 +71,12 @@ export function FirstAid({id}:{id?:string}){
   return article?<Reader article={article}/>:<main className="module"><h1>First Aid article not found</h1><a href={root}>Return to First Aid</a></main>;
  }
  return <main className="module aid" ref={batch.root} onScroll={batch.onScroll}>
-  <div className="editorial-library-heading"><h1>First Aid</h1><p>Recognize urgent situations and get help safely.</p><p className="module-note">Offline reference · Philippines</p></div>
-  <div className="searchbar"><Search size={18} aria-hidden="true"/><input type="search" aria-label="Search first aid" value={query} onChange={e=>setQuery(e.target.value)} placeholder="Search first aid…"/></div>
+  <PageHeading title="First Aid" description="Recognize urgent situations and get help safely." note="Offline reference · Philippines"/>
+  <SearchField aria-label="Search first aid" value={query} onChange={e=>setQuery(e.target.value)} placeholder="Search first aid…"/>
   <p className="editorial-safety">For a serious emergency in the Philippines, call 911. This reference does not replace a dispatcher or first-aid training.</p>
-  {!!guides.length&&<section aria-label="First Aid guides"><h2>Field guides</h2><div className="resource-grid">{guides.slice(0,batch.limit).map(a=><a className="resource-card aid-card" key={a.id} href={`${root}/${a.id}`}><strong>{a.title}</strong><span>{a.summary}</span><span className="aid-card-action">Read guide <ArrowUpRight size={16} aria-hidden="true"/></span></a>)}</div></section>}
-  {!!refs.length&&refLimit>0&&<section aria-label="Additional First Aid reference notes"><h2>Reference notes</h2><div className="resource-grid">{refs.slice(0,refLimit).map(r=><ReferenceCard key={r.url} item={r}/>)}</div></section>}
+  {!!guides.length&&<section aria-label="First Aid guides"><SectionHeading title="Field guides"/><CardGrid>{guides.slice(0,batch.limit).map(a=><ContentCard key={a.id} href={`${root}/${a.id}`} title={a.title} description={a.summary} footer="Read guide"/>)}</CardGrid></section>}
+  {!!refs.length&&refLimit>0&&<section aria-label="Additional First Aid reference notes"><SectionHeading title="Reference notes"/><CardGrid>{refs.slice(0,refLimit).map(r=><ReferenceCard key={r.url} item={r}/>)}</CardGrid></section>}
   <BatchMore batch={batch} total={total}/>
-  {(!guides.length&&!refs.length)&&<p className="empty">No matching first-aid guides or references.</p>}
+  {(!guides.length&&!refs.length)&&<EmptyState>No matching first-aid guides or references.</EmptyState>}
  </main>
 }

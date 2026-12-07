@@ -1,3 +1,4 @@
+import {Button} from './SystemUI';
 import {useEffect,useLayoutEffect,useRef,useState} from 'react';
 import type {RefObject} from 'react';
 const BATCH=7;
@@ -24,5 +25,5 @@ export function useCardBatch(total:number,filterKey:string,active=true){
 }
 export function BatchMore({batch,total}:{batch:{limit:number;sentinel:RefObject<HTMLDivElement>;more:()=>void};total:number}){
  if(batch.limit>=total)return null;
- return <div className="batch-more" ref={batch.sentinel}><button type="button" className="action" onClick={batch.more}>Show {Math.min(BATCH,total-batch.limit)} more</button><span>{batch.limit} of {total}</span></div>;
+ return <div className="batch-more" ref={batch.sentinel}><Button onClick={batch.more}>Show {Math.min(BATCH,total-batch.limit)} more</Button><span>{batch.limit} of {total}</span></div>;
 }

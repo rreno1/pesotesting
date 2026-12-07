@@ -1,9 +1,6 @@
-.aid .aid-card{display:grid;gap:.55rem;text-decoration:none;align-content:start}
-.aid .aid-card strong{font-size:1.125rem}
-.aid-card-action{display:inline-flex;align-items:center;gap:.45rem}
-.aid-diagram{margin:1rem 0;max-width:30rem}
-.aid-diagram svg{display:block;width:100%;height:auto;font-family:system-ui,sans-serif}
-.aid-diagram figcaption,.aid-step-sources{font-size:.875rem;line-height:1.5}
-.aid-diagram figcaption{margin-top:.5rem}
-.aid-step-sources{padding-inline-start:1.25rem}
+.aid-diagram{margin:var(--space-4) 0;max-width:30rem}
+.aid-diagram svg{display:block;width:100%;height:auto;font-family:var(--font-family)}
+.aid-diagram figcaption{margin-top:var(--space-2)}
+.aid-step-sources{font-size:var(--font-ui);line-height:var(--line-ui);padding-inline-start:var(--space-5)}
 .aid-step-sources a{overflow-wrap:anywhere;text-underline-offset:.2em}
+.aid .editorial-safety{margin-top:var(--space-4)}
