@@ -1,4 +1,5 @@
-import {useState} from 'react';
+import {useCardBatch,BatchMore} from '../../shared/ui/CardBatch';
+import {useDeferredValue,useMemo,useState} from 'react';
 import {ArrowLeft,ArrowUpRight,Search} from 'lucide-react';
 import {ReaderByline} from '../../shared/ui/ReaderByline';
 import {ReaderRail} from '../../shared/ui/ReaderRail';
@@ -37,21 +38,23 @@ function RepairArticle({entry}:{entry:RepairEntry}){
 
 export function EngineeringRepairs({id}:{id?:string}){
  const [query,setQuery]=useState(''),[category,setCategory]=useState('All');
+ const deferredQuery=useDeferredValue(query);
+ const previousReferences=useMemo(()=>category==='All'?searchReferences(deferredQuery,'Engineering & Repairs'):[],[category,deferredQuery]);
+ const results=useMemo(()=>{const terms=searchTerms(deferredQuery);return repairEntries.filter(entry=>(category==='All'||category===entry.category)&&(!terms.length||matchesTerms(terms,[entry.title,entry.category,entry.description,...entry.sections.flatMap(section=>[section.title,section.body])].join(' '))))},[category,deferredQuery]);
+ const total=results.length+previousReferences.length,batch=useCardBatch(total,JSON.stringify([deferredQuery,category]),!id);const refLimit=Math.max(0,batch.limit-results.length);
  if(id){
   const entry=repairEntries.find(item=>item.id===id);
   if(entry)return <RepairArticle entry={entry} key={entry.id}/>;
   return <main className="module engineering"><h1>Article not found</h1><a href={engineeringPath}>Return to Engineering &amp; Repairs</a></main>;
  }
- const terms=searchTerms(query);
- const previousReferences=category==='All'?searchReferences(query,'Engineering & Repairs'):[];
- const results=repairEntries.filter(entry=>(category==='All'||category===entry.category)&&matchesTerms(terms,[entry.title,entry.category,entry.description,...entry.sections.flatMap(section=>[section.title,section.body])].join(' ')));
- return <main className="module engineering">
+ return <main className="module engineering" ref={batch.root} onScroll={batch.onScroll}>
   <div className="editorial-library-heading"><h1>Engineering &amp; Repairs</h1><p>Identify tools, understand fit and recognize when equipment is unsafe to use.</p><p className="module-note">Offline reference</p></div>
   <div className="guide-search"><div className="searchbar"><Search size={18} aria-hidden="true"/><input type="search" aria-label="Search engineering and repairs" placeholder="Search engineering and repairs…" value={query} onChange={event=>setQuery(event.target.value)}/></div></div>
   <div className="filters" aria-label="Engineering categories">{categories.map(item=><button type="button" key={item} className={category===item?'active':''} aria-pressed={category===item} onClick={()=>setCategory(item)}>{item}</button>)}</div>
   <div className="editorial-list-heading"><h2>{category==='All'?'Field articles':category}</h2><span role="status">{results.length} {results.length===1?'article':'articles'}</span></div>
-  <div className="engineering-grid">{results.map(entry=><a className="engineering-card" key={entry.id} href={`${engineeringPath}/${entry.id}`}><img src={entry.photo.src} alt="" loading="lazy" width={entry.photo.width} height={entry.photo.height}/><div><span>{entry.category}</span><h2>{entry.title}</h2><p>{entry.description}</p><ArrowUpRight size={17} aria-hidden="true"/></div></a>)}</div>
+  <div className="engineering-grid">{results.slice(0,batch.limit).map(entry=><a className="engineering-card" key={entry.id} href={`${engineeringPath}/${entry.id}`}><img src={entry.photo.src} alt="" loading="lazy" decoding="async" width={entry.photo.width} height={entry.photo.height}/><div><span>{entry.category}</span><h2>{entry.title}</h2><p>{entry.description}</p><ArrowUpRight size={17} aria-hidden="true"/></div></a>)}</div>
   {!results.length&&<p className="empty">No matching articles.</p>}
-  {previousReferences.length>0&&<details className="engineering-references"><summary>More offline reference notes</summary><div className="resource-grid">{previousReferences.map(reference=><ReferenceCard key={reference.url} item={reference}/>)}</div></details>}
+  {previousReferences.length>0&&refLimit>0&&<details className="engineering-references"><summary>More offline reference notes</summary><div className="resource-grid">{previousReferences.slice(0,refLimit).map(reference=><ReferenceCard key={reference.url} item={reference}/>)}</div></details>}
+  <BatchMore batch={batch} total={total}/>
  </main>;
 }
