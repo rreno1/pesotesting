@@ -170,3 +170,29 @@ Rebuild and audit from the original snapshot:
 python scripts/package-ph-pedestrian-graph.py osm-bontoc-pilot.osm src/features/offline-map/data/bontoc-walk.pack --pilot bontoc
 python scripts/audit-bontoc-walking.py osm-bontoc-pilot.osm src/features/offline-map/data/bontoc-walk.pack tests/fixtures/bontoc-walking-cases.json
 ```
+
+### Central Talakag walking preview
+
+Bounded at 124.590–124.612° E, 8.222–8.241° N, from the pinned Dec 6, 2026 OSM
+API extract. The 5,895-byte ODbL 1.0 pack has 225 source nodes and 424 directed
+edges in 14 weakly connected components (largest: 94 nodes), all on mapped
+residential or unclassified roads. It does not cover the whole municipality.
+No highway crossings, footpaths, or join links were assumed. Package and
+source digests and bounds are in the manifest; export the exact graph in-app.
+
+An independent XML audit checked every source node, segment and mapped
+direction; Bellman–Ford measured 124.8 m between example points near the mapped
+transport terminal and market and 117.3 m from the market-side example toward
+Barangay 4. A terminal-to-town-center example is disconnected and returns no
+route. Fixture points near features are not entrances or an access survey.
+The [EMB regional environmental report](https://r10.emb.gov.ph/wp-content/uploads/2024/04/EMB-X-RSOBER-2019.pdf#page=238)
+references a public market area in Talakag, but does not certify its map location
+or pedestrian access. The earlier DPWH national-road comparison is not
+verification of these residential routes. The preview does not assess
+current road conditions or suitability for emergencies.
+
+```sh
+python scripts/package-ph-pedestrian-graph.py osm-talakag-pilot.osm src/features/offline-map/data/talakag-walk.pack --pilot talakag
+python scripts/audit-bontoc-walking.py osm-talakag-pilot.osm src/features/offline-map/data/talakag-walk.pack tests/fixtures/talakag-walking-cases.json tests/fixtures/talakag-walking-disconnected.json
+node tests/pedestrian-bontoc.mjs talakag
+```

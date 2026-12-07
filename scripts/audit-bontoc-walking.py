@@ -1,9 +1,9 @@
-"""Use the pinned raw OSM extract to audit Bontoc graph edges and route fixtures."""
+"""Use the pinned raw OSM extract to audit pedestrian graph edges and route fixtures."""
 import gzip, hashlib, json, math, sys, xml.etree.ElementTree as ET
 from collections import defaultdict, deque
 from pathlib import Path
 
-source, pack, fixtures = map(Path, sys.argv[1:])
+source, pack, fixtures = map(Path, sys.argv[1:4])
 data = json.loads(gzip.decompress(pack.read_bytes()))
 assert hashlib.sha256(source.read_bytes()).hexdigest() == data['sourceSha256']
 root = ET.parse(source).getroot()
@@ -48,7 +48,14 @@ for case in cases:
     assert (a,b)==(case['startId'],case['endId'])
     assert all(distance(case[label],positions[k])<35 for label,k in [('start',a),('end',b)])
     assert shortest(a,b)==round(10*case['meters'])
-assert shortest(cases[0]['startId'],cases[1]['endId']) is None
+if len(sys.argv)>4:
+    gap=json.loads(Path(sys.argv[4]).read_text())
+    a,b=[min(positions,key=lambda k:distance(gap[label],positions[k])) for label in ('start','end')]
+    assert (a,b)==(gap['startId'],gap['endId'])
+    assert all(distance(gap[label],positions[k])<35 for label,k in [('start',a),('end',b)])
+    assert shortest(a,b) is None
+else:
+    assert shortest(cases[0]['startId'],cases[1]['endId']) is None
 print(json.dumps({'verifiedSourceNodes':len(positions),'verifiedDirectedEdges':len(data['edges']),
  'weakComponentCount':len(components),'largestWeakComponent':max(components),'testedMeters':[x['meters'] for x in cases],
  'documentedDisconnectedCase':True}))

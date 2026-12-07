@@ -18,6 +18,11 @@ PILOTS={
         'sha':'4df9f3634a1c1a0e7f9c8019f68915e103b62efcea8a6e817640fc5feb174d32',
         'date':'2026-12-06T20:24Z','bounds':(120.969,17.080,120.985,17.095),'name':'Central Bontoc, Mountain Province',
     },
+    'talakag': {
+        'source':'https://api.openstreetmap.org/api/0.6/map?bbox=124.587,8.219,124.615,8.244',
+        'sha':'29e0250437dcc2b06f4f2e1051b1ba1c2bcbacd625b37b4efcc1a4b5da0ed020',
+        'date':'2026-12-06T20:24Z','bounds':(124.590,8.222,124.612,8.241),'name':'Central Talakag, Bukidnon',
+    },
 }
 EXPLICIT={'yes','designated'}
 DEFAULT={'residential','living_street','pedestrian','footway','steps','unclassified'}

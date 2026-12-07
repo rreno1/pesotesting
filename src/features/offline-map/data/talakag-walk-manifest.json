@@ -1,0 +1,17 @@
+{
+  "name": "Central Talakag, Bukidnon",
+  "bounds": [
+    124.59,
+    8.222,
+    124.612,
+    8.241
+  ],
+  "source": "https://api.openstreetmap.org/api/0.6/map?bbox=124.587,8.219,124.615,8.244",
+  "sourceDate": "2026-12-06T20:24Z",
+  "sourceSha256": "29e0250437dcc2b06f4f2e1051b1ba1c2bcbacd625b37b4efcc1a4b5da0ed020",
+  "bytes": 5895,
+  "decodedBytes": 31666,
+  "sha256": "b3e6646f0f46bc937bf1a94c3d99e4bca8affe041e49e03d43fd1b2aab2794db",
+  "nodes": 225,
+  "edges": 424
+}

@@ -10,6 +10,9 @@ const local=!process.env.TEST_URL;
 const preview=local?spawn(process.execPath,['node_modules/vite/bin/vite.js','preview','--host','127.0.0.1','--port','4192','--strictPort'],{stdio:'ignore'}):null;
 const janiuay=JSON.parse(await readFile(new URL('./fixtures/janiuay-walking-case.json',import.meta.url)));
 const [bontoc]=JSON.parse(await readFile(new URL('./fixtures/bontoc-walking-cases.json',import.meta.url)));
+const [talakag]=JSON.parse(await readFile(new URL('./fixtures/talakag-walking-cases.json',import.meta.url)));
+const talakagGap=JSON.parse(await readFile(new URL('./fixtures/talakag-walking-disconnected.json',import.meta.url)));
+const routes=[janiuay,bontoc,talakag];
 const pick=async(p,[lon,lat])=>{
  const search=p.getByRole('combobox',{name:'Find a city or mapped street'});
  await search.fill(lat.toFixed(7)+', '+lon.toFixed(7));
@@ -35,7 +38,7 @@ try{
  await warm.goto(base+'/#/maps',{waitUntil:'domcontentloaded'});
  await warm.waitForFunction(()=>!!navigator.serviceWorker.controller);
  const online=[];
- for(const r of [janiuay,bontoc]){online.push(await trip(warm,r));await warm.getByRole('button',{name:'Clear route'}).click();}
+ for(const r of routes){online.push(await trip(warm,r));await warm.getByRole('button',{name:'Clear route'}).click();}
  await ctx.close();
  ctx=await chromium.launchPersistentContext(profile,launch);
  await ctx.setOffline(true);
@@ -44,7 +47,7 @@ try{
  for(const width of [390,768,1440]){
   await page.setViewportSize({width,height:850});
   await page.goto(base+'/#/maps',{waitUntil:'domcontentloaded'});
-  for(const [i,r] of [janiuay,bontoc].entries()){
+  for(const [i,r] of routes.entries()){
    assert.equal(await trip(page,r),online[i]);
    await page.getByRole('button',{name:'Clear route'}).click();
   }
@@ -59,16 +62,23 @@ try{
   assert.equal(await page.getByRole('button',{name:'Set walk start'}).count(),0);
   assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
  }
- await pick(page,bontoc.start);
+ await pick(page,talakagGap.start);
+ await page.getByRole('button',{name:'Set walk start'}).click();
+ await pick(page,talakagGap.end);
+ await page.getByRole('button',{name:'Route to selected point'}).click();
+ await page.getByText('No connected route was found in this pack.',{exact:true}).waitFor();
+ assert.equal(await page.locator('[data-layer=walking-route]').count(),0);
+ await page.getByRole('button',{name:'Clear route'}).click();
+ await pick(page,talakag.start);
  const download=page.waitForEvent('download');
  await page.getByRole('button',{name:'Walking data (ODbL)'}).click();
  const exportFile=await download;
- assert.equal(exportFile.suggestedFilename(),'bontoc-pedestrian-odbl.json');
+ assert.equal(exportFile.suggestedFilename(),'talakag-pedestrian-odbl.json');
  const exportData=JSON.parse(await readFile(await exportFile.path(),'utf8'));
- assert.equal(exportData.name,'Central Bontoc, Mountain Province');
+ assert.equal(exportData.name,'Central Talakag, Bukidnon');
  assert.equal(exportData.license,'ODbL 1.0');
- assert.equal(exportData.nodes.length,999);
- assert.equal(exportData.edges.length,1934);
+ assert.equal(exportData.nodes.length,225);
+ assert.equal(exportData.edges.length,424);
  if(local){
    await page.evaluate(async()=>{
     for(const k of await caches.keys()){
@@ -87,5 +97,5 @@ try{
    assert.equal(await page.locator('[data-layer=walking-route]').count(),0);
   }
  assert.deepEqual(ext,[]);
- console.log('PASS Janiuay and Bontoc real graph routes match in cold offline mode at three viewport sizes, outside area fails closed, no external calls.');
+ console.log('PASS Janiuay, Bontoc and Talakag real graph routes match in cold offline mode at three viewport sizes, outside area fails closed, no external calls.');
 }finally{await ctx?.close();preview?.kill();await rm(profile,{recursive:true,force:true})}
