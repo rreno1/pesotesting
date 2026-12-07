@@ -2331,5 +2331,25 @@
     "description": "A T’boli weaver working on t’nalak with the warp stretched taut at Lake Sebu, South Cotabato.",
     "pinnedSha256": "f3a644f3f9dad3e5fbf1f2aaf15a112767226b51a1c96d07fa86da608fef0861",
     "edit": "cropped and resized"
+  },
+  {
+    "id": "crown-of-thorns",
+    "file": "Acanthaster planci in Bohol (Philippines).jpg",
+    "credit": "Michel Dammeron",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "description": "A crown-of-thorns sea star (Acanthaster) on a reef off Balicasag Island, Bohol, with many arms covered in long spines.",
+    "pinnedSha256": "0954f9590e04340d795e4d376996af87e178fd6708b4d213d183035fb4b1c592",
+    "edit": "resized"
+  },
+  {
+    "id": "straw-mushroom",
+    "file": "Volv volvacea yogya DSC 0969.jpg",
+    "credit": "Kembangraps",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "description": "Cultivated paddy straw mushrooms (Volvariella volvacea) displayed in Yogyakarta, Indonesia. This photo is not a guide to identifying edible wild mushrooms.",
+    "pinnedSha256": "eeb1d1e58c462da924305914c0047d3e00fc3a91cb43cf6aeec31a8e6d8cb9f6",
+    "edit": "resized"
   }
 ]
