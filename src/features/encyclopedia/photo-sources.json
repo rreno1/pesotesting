@@ -1824,5 +1824,234 @@
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
     "description": "Four green breadfruits, locally called rimas, resting on grass with their patterned skin and cut stems visible.",
     "pinnedSha256": "4c495b1c3f219128b923756d7707cc2b205ba24f6669854edc81175513b309e1"
+  },
+  {
+    "id": "feeler-gauge-leaves",
+    "file": "Metric feeler gauge.jpg",
+    "credit": "Mauro Cateb",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "description": "A fan of thin marked leaves opened around a metric feeler gauge’s pivot.",
+    "pinnedSha256": "b85477d6e1f782c0e483e1887dd013afde1a8fd1dd15cf48b894953b64252f9e"
+  },
+  {
+    "id": "gauge-blocks",
+    "file": "GaugeBlockMetricSet.jpg",
+    "credit": "Glenn McKechnie",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "description": "Rectangular reference-length blocks of different sizes arranged in a fitted Mitutoyo case.",
+    "pinnedSha256": "cc26094a52ed4f7cdd2aed883b9f2b78091ecb56c6dee74186ccf21d52aab740"
+  },
+  {
+    "id": "go-no-go-plug",
+    "file": "GaugePlugThreadGoNoGo.jpg",
+    "credit": "Glenn McKechnie",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "description": "A cropped view of a threaded plug gauge, showing its two metal threaded ends.",
+    "pinnedSha256": "c66af92348654bc995be6bd2237df8e964ff8f21e80e1b181d156dda7d82e049",
+    "edit": "cropped and resized"
+  },
+  {
+    "id": "architectural-scale",
+    "file": "Architectural scale.jpg",
+    "credit": "Mariko GODA",
+    "license": "CC BY-SA 2.5",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.5/",
+    "description": "The triangular tip and graduated faces of an architect’s scale.",
+    "pinnedSha256": "27c1b9fc2e20febe68da24558840d0543eaee9494123e52546808bc23fb2f348"
+  },
+  {
+    "id": "mortise-gauge",
+    "file": "Mortise gauge.jpg",
+    "credit": "Jordanhill School D&T Dept",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "description": "A wooden mortise gauge across a work surface, showing its fence and two marking points.",
+    "pinnedSha256": "e31bd8514ccdcfdf46f4f160373d1e8a156286d1a42fe958a6f69f8a270690dc"
+  },
+  {
+    "id": "mechanical-tally",
+    "file": "Hand Tally Counter.jpg",
+    "credit": "Ajay Kumar Chaurasiya",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "description": "A handheld metal tally counter with a top button and small digit window.",
+    "pinnedSha256": "25954e645fca9ad534cc5535a376a68e4295a9897892d3d02ec2404d59bf944f"
+  },
+  {
+    "id": "files-and-rasps",
+    "file": "Hand files and rasps.jpg",
+    "credit": "Michaelkurek011",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "description": "A coarse rasp and two hand files laid across one another on a wooden surface.",
+    "pinnedSha256": "88aec5c5f723a175958fdddeb805d81752416b472a42e83e71dc83e89c92286d"
+  },
+  {
+    "id": "analog-multimeter-dial",
+    "file": "Analog multimeter.jpg",
+    "credit": "Zamanological",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "description": "An analog multimeter with curved scales, a moving pointer and a range selector.",
+    "pinnedSha256": "601c9bbd22dce4c3a268febd1ef6d0cfe7d6684432ebde9e54c2b84c6456f1d7"
+  },
+  {
+    "id": "alpine-butterfly-loop",
+    "file": "Knot-AlpineButterfly.jpg",
+    "credit": "Magicmike",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "description": "A finished alpine butterfly loop in unloaded cord, with a central loop between the two standing parts.",
+    "pinnedSha256": "67ce632c2af6a225800980787a71a296febec99e02280e8c570eb95fe7b6aae1"
+  },
+  {
+    "id": "figure-eight-stopper",
+    "file": "Figure eight knot.JPG",
+    "credit": "Just plain Bill",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "description": "Two photographs of the same white figure-eight stopper in loose and snug forms.",
+    "pinnedSha256": "16e61a032e1914d3d91ac92d9722140fe6437c7f55382ed3894ef9bd91a42f90"
+  },
+  {
+    "id": "slip-loop-pattern",
+    "file": "Knot-slip-ABoK 529-USCG.jpg",
+    "credit": "USCG PTC Developer",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "description": "A blue rope with a slip loop, photographed on a plain white surface.",
+    "pinnedSha256": "7fdb740011c3d9eb80424e94462984cfcc733153158461d4ed767558787af6cd"
+  },
+  {
+    "id": "pyrite-cubes",
+    "file": "NM Pyrite Cubes.jpg",
+    "credit": "Bryan Barnes",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "description": "Two blocky pyrite crystals on a calcite-bearing rock from New Mexico.",
+    "pinnedSha256": "468a708729b7646bde616d0de6aae05c9df511995d39fd78d5937c401c85c927"
+  },
+  {
+    "id": "muscovite-sheets",
+    "file": "Muscovite mica.jpg",
+    "credit": "2x910",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "description": "A thin sheet of muscovite from Brazil, shown face-on and along its edge next to a scale.",
+    "pinnedSha256": "27d82489d1d933d509d25a7671a70f9c3d39441bbe59b0dfd1b85c2e1912db1a"
+  },
+  {
+    "id": "density-hydrometer",
+    "file": "Laboratory Hydrometer test.jpg",
+    "credit": "Maame1Yaa",
+    "license": "CC0 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "description": "A hand holds a glass hydrometer by its stem above the liquid in a graduated cylinder.",
+    "pinnedSha256": "e979ecd8e5c06bcc5011121f6b6e5e69764c71f94caaeb2c08445355fd192d13",
+    "edit": "cropped and resized"
+  },
+  {
+    "id": "volumetric-flask-mark",
+    "file": "Volumetric flask.jpg",
+    "credit": "Jeffrey M. Vinocur",
+    "license": "CC BY 2.5",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.5/",
+    "description": "Close-up of the faint, thin volume calibration ring around the narrow neck of a glass volumetric flask.",
+    "pinnedSha256": "78b19b97355cb4ac073ad5db1ff14f83078d258717431e19415468493c43442f",
+    "edit": "cropped and resized"
+  },
+  {
+    "id": "sewing-shuttle-thread",
+    "file": "Wool weaving shuttle, showing pirn and eyes..JPG",
+    "credit": "Martin of Sheffield",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "description": "A wooden boat shuttle seen from above, with an elongated pirn holding yarn inside its cavity.",
+    "pinnedSha256": "582a0b3266a8a1e477644626599916c38950a882223568ad2c2a315bf61a5814"
+  },
+  {
+    "id": "calcite-double-images",
+    "file": "Calcite-refraction-property.jpg",
+    "credit": "Danpl",
+    "license": "CC0 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "description": "Printed characters appear twice through a clear calcite crystal resting on a page.",
+    "pinnedSha256": "5172294fcd986ba4d10123275a08db4701588fde3f1d5fa753247cb64e2de0a9"
+  },
+  {
+    "id": "iron-filings-fields",
+    "file": "Iron-filings-around-magnet.jpg",
+    "credit": "Benjamin Crowell",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+    "description": "Iron filings gather into curved chains in a photographed magnetic-field demonstration.",
+    "pinnedSha256": "3166f7b8db016277d2ec8f9b370d1618c2b8f5bff546ddfdba8b092a180034d7"
+  },
+  {
+    "id": "windsock-direction",
+    "file": "Wind Sock (7569306054).jpg",
+    "credit": "Penny Higgins",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+    "description": "An orange-and-white windsock drooping from a pole in open, hilly terrain.",
+    "pinnedSha256": "ec4f1f71635b2a6b261f24cd6c2e4636c477d82eca2f73e5d22427f1e0caf7ad"
+  },
+  {
+    "id": "pilot-balloon-tracking",
+    "file": "Meteorology observer releasing pilot balloon.png",
+    "credit": "Library and Archives Canada · Canadian Forces Joint Imagery Centre, item 4327475",
+    "license": "Public domain",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "description": "A 1940 meteorology observer checks a theodolite beside a pilot balloon before release.",
+    "pinnedSha256": "4f08f4d994d104aad52a8739fac4d6033bb48722fed79d4ab5f14021d70f854c"
+  },
+  {
+    "id": "holmess-stereoscope",
+    "file": "Holmes stereoscope.jpg",
+    "credit": "Davepape",
+    "license": "Public domain",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "description": "A reproduction Holmes stereoscope seen from the viewing end, with two scenes on a stereo card.",
+    "pinnedSha256": "4de7481bdd9dd945d370132175cac9fe97c3ce7f5f2a5558af924c8800411ad2"
+  },
+  {
+    "id": "film-projector-transport",
+    "file": "Projecteur cinématographique 35mm.jpg",
+    "credit": "Roman Bonnefoy (Romanceor)",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "description": "Side of a working 35 mm cinema projector, with its illuminated lens and parts of the film path visible.",
+    "pinnedSha256": "ae540f83b6ddefaa4be9b4262b22d31c8fdf497ea5778c669d38238c45ab37c4",
+    "edit": "cropped and resized"
+  },
+  {
+    "id": "banton-funerary-textile",
+    "file": "Banton cloth at National Museum of Anthropology in Manila, Philippines.jpg",
+    "credit": "Filipinayzd",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "description": "Uneven surviving fragments of the Banton burial cloth, laid out in a display at the National Museum of Anthropology in Manila.",
+    "pinnedSha256": "544aa663ad8b229714443a1eae438690dd611f2ba138d7572c442ca9467c1269"
+  },
+  {
+    "id": "morse-key-switch",
+    "file": "Morse Key.jpg",
+    "credit": "Lauren.mcalary",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "description": "A manual Morse key with a dark lever, upright contact posts and a wooden base.",
+    "pinnedSha256": "e8b819c143874a6f935d4352bae047dabbe00f4e82a243cafb9cebe843513ca3"
+  },
+  {
+    "id": "decorative-stopper-knots",
+    "file": "Decorative Stopper Knots.JPG",
+    "credit": "Cobanyastigi",
+    "license": "CC0 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "description": "Photographed red cordwork specimens, including decorative stopper knots, arranged and numbered on a light surface.",
+    "pinnedSha256": "29eba5c6b2108a00fb3ba487bc645eeefc5e8d7d7de26786fc3addf028e4d974"
   }
 ]
