@@ -2053,5 +2053,24 @@
     "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
     "description": "Photographed red cordwork specimens, including decorative stopper knots, arranged and numbered on a light surface.",
     "pinnedSha256": "29eba5c6b2108a00fb3ba487bc645eeefc5e8d7d7de26786fc3addf028e4d974"
+  },
+  {
+    "id": "lionfish",
+    "file": "Pez león colorado (Pterois volitans), Anilao, Filipinas, 2023-08-24, DD 97.jpg",
+    "credit": "Diego Delso, delso.photo",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "description": "A red lionfish (Pterois volitans) photographed from above in Anilao, with pale body bands and long fins spread over pink rock.",
+    "pinnedSha256": "6c66fa39776d9c06401232a7d1067276020b7fc817ed89ca66a14c24630018fe"
+  },
+  {
+    "id": "dragonflies",
+    "file": "Dragonfly (or Tutubi).jpg",
+    "credit": "ShmilyDigital",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "description": "A dragonfly perched on a green leaf, with its long abdomen and transparent wings visible.",
+    "edit": "cropped and resized",
+    "pinnedSha256": "c6e87cdcf7e342c735958d70d14c94cfe941230d16a1d5ebcaa10ae25c0d88bd"
   }
 ]
