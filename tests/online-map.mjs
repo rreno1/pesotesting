@@ -16,7 +16,7 @@ const results=nearbyResults(entries,p);assert.equal(results.length,2);assert.equ
 const signal=new AbortController().signal;
 const saved=globalThis.fetch;try{
  globalThis.fetch=async()=>new Response(JSON.stringify({features:[{attributes:{brgy_name:'Fixture barangay'}}]}));
- assert.equal(await barangayAt(p,signal),'Fixture barangay');
+ assert.deepEqual(await barangayAt(p,signal),{brgy_name:'Fixture barangay'});
  globalThis.fetch=async()=>new Response(JSON.stringify({features:[{attributes:{brgy_name:'A'}},{attributes:{brgy_name:'B'}}]}));
  assert.equal(await barangayAt(p,signal),null);
  globalThis.fetch=async()=>new Response(JSON.stringify({error:{message:'unavailable'}}));
