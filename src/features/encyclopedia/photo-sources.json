@@ -3700,5 +3700,41 @@
     "pinnedSha256": "cc56239be2bf5b1d9dda947008296814705e05972da36dd176d0b4c35392348a",
     "edit": "resized",
     "sourceUrl": "https://www.metmuseum.org/art/collection/search/255890"
+  },
+  {
+    "id": "pantropical-spotted-dolphin",
+    "file": "Anim1080 - Flickr - NOAA Photo Library.jpg",
+    "credit": "Laura Morse / NOAA Fisheries, Southeast Fisheries Science Center",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "description": "Pantropical spotted dolphins (Stenella attenuata) swimming in the bow wave of the NOAA Ship David Starr Jordan in the tropical Pacific.",
+    "originalUrl": "https://www.flickr.com/photos/51647007@N08/5019926273",
+    "originalSha256": "bc762a948a24a43af795414a09eccd6c50d29f598968a94327f2139ddf0413f0",
+    "pinnedSha256": "a846ffe777bf4e967a0dbf4c8a0ce28f1dfe7271c269ec260ec1d93446ba80d7",
+    "edit": "resized"
+  },
+  {
+    "id": "rissos-dolphin",
+    "file": "Grampus griseus 7402615.jpg",
+    "credit": "William Terry Hunefeld",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "description": "A Risso’s dolphin (Grampus griseus) at the surface, showing its rounded head, pale scars and dark dorsal fin.",
+    "originalUrl": "https://www.inaturalist.org/photos/7402615",
+    "originalSha256": "2876564f65acae070a22430714758a6c10a5465c992029f99262bad3d23f483f",
+    "pinnedSha256": "07a34b795c154d92abade586e600bdee99d3fcd22a427dbc3df099c36bcdb002",
+    "edit": "resized"
+  },
+  {
+    "id": "mangrove-vivipary",
+    "file": "Rhizophora mangle-propagules.jpg",
+    "credit": "Umehlig",
+    "license": "CC BY-SA 2.5",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.5/",
+    "description": "Developing red mangrove propagules (Rhizophora mangle) still attached to the parent tree in Pará, Brazil.",
+    "originalUrl": "https://commons.wikimedia.org/wiki/File:Rhizophora_mangle-propagules.jpg",
+    "originalSha256": "2aae82cb932908d5fa047adf239724dc9ef33d9ac537a1c1d4c002d27392df52",
+    "pinnedSha256": "c8441519555a0ccf3dea619a3b73eb2e8f34ec468e43925820f901b1cd6efbc8",
+    "edit": "resized"
   }
 ]
