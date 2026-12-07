@@ -57,7 +57,13 @@
   },
   {
     "id": "collared-kingfisher",
-    "file": "Todiramphus chloris, collared kingfisher.jpg"
+    "file": "A White Collared Kingfisher snacking on a small crustacean in Manila Bay, Philippines.jpg",
+    "credit": "Luke Marcos Imbong",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "description": "A turquoise-and-white collared kingfisher on shoreline rocks in Manila Bay, holding a small crustacean in its bill.",
+    "pinnedSha256": "a61e194973e7c60b1c60cf3ada2c64917b51713c701cbaead16810fd6f1c9864",
+    "edit": "cropped and resized"
   },
   {
     "id": "green-turtle",
@@ -2072,5 +2078,15 @@
     "description": "A dragonfly perched on a green leaf, with its long abdomen and transparent wings visible.",
     "edit": "cropped and resized",
     "pinnedSha256": "c6e87cdcf7e342c735958d70d14c94cfe941230d16a1d5ebcaa10ae25c0d88bd"
+  },
+  {
+    "id": "nautiluses",
+    "file": "Nautilus pompilius (detail).jpg",
+    "credit": "© Hans Hillewaert",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "description": "A living chambered nautilus (Nautilus pompilius) at Pairi Daiza in Belgium, with a striped shell, a visible eye and protruding tentacles.",
+    "pinnedSha256": "fcaba1784336630d513b2c6ebe04620461c95f18d2262430f39c2fa8490c122c",
+    "edit": "color adjustment by Togabi; resized"
   }
 ]
