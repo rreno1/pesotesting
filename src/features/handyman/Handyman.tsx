@@ -48,7 +48,7 @@ export function Handyman({id}:{id?:string}){
   return <main className="module handyman"><h1>Article not found</h1><a href={handymanPath}>Return to Handyman</a></main>;
  }
  return <main className="module handyman" ref={batch.root} onScroll={batch.onScroll}>
-  <PageHeading title="Handyman" description="Identify tools, understand fit and recognize when equipment is unsafe to use." note="Offline reference"/>
+  <PageHeading title="Handyman" kicker="The field library" description="Identify tools, understand fit and recognize when equipment is unsafe to use." note="Offline reference"/>
   <SearchField aria-label="Search Handyman" placeholder="Search Handyman…" value={query} onChange={event=>setQuery(event.target.value)}/>
   <FilterBar items={categories} value={category} onChange={setCategory} label="Handyman categories"/>
   <SectionHeading title={category==='All'?'Field articles':category} meta={results.length+' '+(results.length===1?'article':'articles')}/>

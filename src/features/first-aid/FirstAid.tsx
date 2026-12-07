@@ -71,7 +71,7 @@ export function FirstAid({id}:{id?:string}){
   return article?<Reader article={article}/>:<main className="module"><h1>First Aid article not found</h1><a href={root}>Return to First Aid</a></main>;
  }
  return <main className="module aid" ref={batch.root} onScroll={batch.onScroll}>
-  <PageHeading title="First Aid" description="Recognize urgent situations and get help safely." note="Offline reference · Philippines"/>
+  <PageHeading title="First Aid" kicker="Emergency care" description="Recognize urgent situations and get help safely." note="Offline reference · Philippines"/>
   <SearchField aria-label="Search first aid" value={query} onChange={e=>setQuery(e.target.value)} placeholder="Search first aid…"/>
   <p className="editorial-safety">For a serious emergency in the Philippines, call 911. This reference does not replace a dispatcher or first-aid training.</p>
   {!!guides.length&&<section aria-label="First Aid guides"><SectionHeading title="Field guides"/><CardGrid>{guides.slice(0,batch.limit).map(a=><ContentCard key={a.id} href={`${root}/${a.id}`} title={a.title} description={a.summary} footer="Read guide"/>)}</CardGrid></section>}

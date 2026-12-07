@@ -8,3 +8,5 @@
 
 .ui-card.chat-status{background:linear-gradient(145deg,rgba(242,189,104,.10),rgba(242,189,104,.025)),var(--surface);border-color:rgba(242,189,104,.19)}
 .chat-status .ui-page-heading h1{color:var(--warning)}
+
+.chat-status .ui-eyebrow{color:var(--warning)}

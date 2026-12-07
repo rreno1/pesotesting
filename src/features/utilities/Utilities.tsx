@@ -23,5 +23,5 @@ function Converter(){
 export function Utilities(){
  const [checked,setChecked]=useState<string[]>(()=>readLocal('checklist',[])),[error,setError]=useState(false);
  function flip(s:string){const next=checked.includes(s)?checked.filter(x=>x!==s):[...checked,s];setChecked(next);setError(!writeLocal('checklist',next))}
- return <main className="module"><PageHeading title="Utilities" description="Offline field tools."/><CardGrid><Calculator/><Converter/><Card><h3>Emergency kit</h3><p>{checked.length} of {supplies.length} checked · starter checklist</p><div className="checklist">{supplies.map(s=><label key={s}><input type="checkbox" checked={checked.includes(s)} onChange={()=>flip(s)}/>{s}</label>)}</div>{error&&<Notice tone="error">Checklist could not be saved.</Notice>}</Card></CardGrid></main>
+ return <main className="module"><PageHeading title="Utilities" kicker="Field tools" description="Offline field tools."/><CardGrid><Calculator/><Converter/><Card><h3>Emergency kit</h3><p>{checked.length} of {supplies.length} checked · starter checklist</p><div className="checklist">{supplies.map(s=><label key={s}><input type="checkbox" checked={checked.includes(s)} onChange={()=>flip(s)}/>{s}</label>)}</div>{error&&<Notice tone="error">Checklist could not be saved.</Notice>}</Card></CardGrid></main>
 }

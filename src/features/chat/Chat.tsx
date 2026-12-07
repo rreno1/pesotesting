@@ -15,7 +15,7 @@ export function Chat() {
   return <main className="field-chat" aria-label="Chat">
     <div className="chat-chat-scroll">
       <div className="chat-chat-thread">
-    <Card className="chat-status"><span className="chat-chat-avatar"><Construction size={20} aria-hidden="true"/></span><div><PageHeading title="Chat is in development"/><p id="chat-unavailable">Chat isn’t available yet. You can still explore Maps and the Field Deck’s offline library.</p></div></Card>
+    <Card className="chat-status"><span className="chat-chat-avatar"><Construction size={20} aria-hidden="true"/></span><div><PageHeading title="Chat is in development" kicker="AI assistant"/><p id="chat-unavailable">Chat isn’t available yet. You can still explore Maps and the Field Deck’s offline library.</p></div></Card>
 
     <section aria-labelledby="chat-library">
       <SectionHeading title={<span id="chat-library">Field Deck resources</span>}/><CardGrid>{references.map(({title,href,icon:Icon,description})=><ContentCard key={href} title={title} href={href} description={description} category={<Icon size={19} aria-hidden="true"/>} footer="Open module"/>)}</CardGrid>

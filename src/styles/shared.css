@@ -72,3 +72,5 @@ a.ui-card:is(:hover,:focus-visible){border-color:var(--border-strong)}
 .state-warning,.ui-card .state-warning{color:var(--warning)}
 .state-success,.ui-card .state-success{color:var(--accent)}
 @media(max-width:600px){.ui-card,.ui-card-body{padding:var(--space-3)}.ui-content-card{padding:0}.ui-card-grid{grid-template-columns:1fr}}
+
+.ui-eyebrow{font-size:var(--font-caption);font-weight:var(--weight-medium);text-transform:uppercase;letter-spacing:.08em;line-height:var(--line-ui);color:var(--accent)}
