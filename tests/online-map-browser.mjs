@@ -1,0 +1,40 @@
+import {chromium} from 'playwright';
+import assert from 'node:assert/strict';
+import {spawn} from 'node:child_process';
+const url=process.env.TEST_URL||'http://127.0.0.1:4173';
+const server=process.env.TEST_URL?null:spawn('npm',['run','preview','--','--host','127.0.0.1','--port','4173','--strictPort'],{stdio:'ignore'});
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+let browser;
+try{
+ for(let i=0;i<60;i++){try{if((await fetch(url)).ok)break}catch{}await sleep(250)}
+ browser=await chromium.launch({headless:true,args:['--no-sandbox','--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader']});
+ const context=await browser.newContext({viewport:{width:390,height:844},isMobile:true,hasTouch:true,geolocation:{latitude:10.373,longitude:124.749,accuracy:12},permissions:['geolocation']});
+ const page=await context.newPage();page.setDefaultTimeout(20000);const errors=[];page.on('pageerror',e=>errors.push(e.message));
+ const respond=(route,body)=>route.fulfill({json:body,headers:{'access-control-allow-origin':'*'}});
+ await context.route('https://tiles.openfreemap.org/styles/liberty',r=>respond(r,{version:8,sources:{},layers:[{id:'base',type:'background',paint:{'background-color':'#000'}}]}));
+ await context.route('https://photon.komoot.io/reverse?*',r=>respond(r,{features:[{properties:{country:'Philippines',countrycode:'PH',street:'Fixture road',postcode:'0000'}}]}));
+ await context.route('https://api.open-meteo.com/v1/elevation?*',r=>respond(r,{elevation:[17]}));
+ await context.route('https://portal.georisk.gov.ph/arcgis/rest/services/PSA/Barangay/MapServer/4/query?*',r=>respond(r,{features:[{attributes:{brgy_name:'Fixture barangay',city_name:'Fixture town',prov_name:'Fixture province',reg_name:'Fixture region'}}]}));
+ await context.route('https://overpass-api.de/api/interpreter',r=>respond(r,{elements:[{type:'node',id:1,lat:10.373,lon:124.749,tags:{amenity:'hospital',name:'Fixture hospital'}}]}));
+ await page.goto(url+'/#/maps');
+ await page.locator('.online-map-reticle').waitFor();
+ assert.equal(await page.locator('.online-map-reticle').count(),1);
+ await page.getByRole('button',{name:'Start GPS'}).click();
+ await page.getByText(/reported accuracy ±12 m/).waitFor();
+ await page.getByRole('button',{name:'Look up location'}).click();
+ await page.getByText('Fixture barangay',{exact:true}).waitFor();
+ await page.getByText('Fixture town',{exact:true}).waitFor();
+ await page.getByText('17 m · DEM',{exact:true}).waitFor();
+ await page.getByText('Survival information',{exact:true}).click();
+ await page.getByRole('button',{name:'Find nearby resources'}).click();
+ await page.getByRole('button',{name:/Fixture hospital/}).waitFor();
+ await page.getByRole('button',{name:'Stop GPS'}).click();
+ await page.getByText('GPS stopped',{exact:true}).waitFor();
+ await context.setOffline(true);
+ await page.getByText('Maps require an internet connection.',{exact:false}).waitFor();
+ assert.equal(await page.locator('.online-map-reticle').count(),0);
+ assert.equal(await page.getByRole('button',{name:'Start GPS'}).isDisabled(),true);
+ assert.deepEqual(errors,[]);
+ await context.close();
+ console.log('PASS mocked mobile online-map rendering, GPS, address, survival search and disconnect. No live geographic accuracy implied.');
+}finally{await browser?.close();server?.kill()}

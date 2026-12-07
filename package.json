@@ -5,18 +5,20 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "npm run photos:prepare && npm run encyclopedia:photos && tsc --noEmit && vite build",
+    "build": "npm run photos:prepare && npm run encyclopedia:photos && npm run test:map && tsc --noEmit && vite build",
     "preview": "vite preview",
     "test:browser": "node tests/regression.mjs",
     "photos:prepare": "node scripts/prepare-guide-photos.mjs",
     "encyclopedia:photos": "node scripts/prepare-encyclopedia-photos.mjs",
-    "test:map-location": "node tests/map-location.mjs"
+    "test:map": "node tests/online-map.mjs",
+    "test:map-browser": "node tests/online-map-browser.mjs"
   },
   "dependencies": {
     "react": "^18.3.1",
     "react-dom": "^18.3.1",
     "lucide-react": "^0.468.0",
-    "pdfjs-dist": "4.10.38"
+    "pdfjs-dist": "4.10.38",
+    "maplibre-gl": "^5.6.0"
   },
   "devDependencies": {
     "@types/react": "^18.3.12",

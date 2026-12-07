@@ -1,0 +1,26 @@
+.online-map{position:relative;flex:1;min-height:0;overflow:hidden;background:#000;color:#fff}
+.online-map-canvas{position:absolute;inset:0}
+.online-map-reticle{position:absolute;top:50%;left:50%;width:24px;height:24px;transform:translate(-50%,-50%);border:1.5px solid var(--accent);border-radius:50%;pointer-events:none;z-index:1}
+.online-map-reticle:after{content:'';position:absolute;left:50%;top:50%;width:3px;height:3px;border-radius:50%;background:var(--accent);transform:translate(-50%,-50%)}
+.online-map-card,.online-map-tools,.online-map-message{position:absolute;z-index:2}
+.online-map-tools{top:12px;left:12px;display:flex;gap:6px;align-items:flex-start;max-width:calc(100% - 24px)}
+.online-map-tools form{display:flex;max-width:260px;border:1px solid #303030;border-radius:8px;background:#101010}
+.online-map-tools input{min-width:0;width:100%;border:0;background:none;padding:9px;color:#fff}
+.online-map button{border:1px solid #303030;border-radius:7px;background:#101010;color:#fff;padding:8px}
+.online-map-tools form button{border:0;background:none}
+.online-map-results{position:absolute;top:45px;left:0;display:grid;width:min(260px,85vw);background:#101010;border-radius:8px;overflow:hidden}
+.online-map-results button{text-align:left}
+.online-map-card{right:12px;top:12px;width:min(290px,43%);max-height:calc(100% - 60px);overflow:auto;background:#101010ed;border:1px solid #303030;border-radius:9px;padding:11px;font-size:12px}
+.online-map-card summary{cursor:pointer;font-weight:600}
+.online-map-card dl{margin:10px 0}
+.online-map-card dl div{display:grid;grid-template-columns:1fr 1fr;gap:5px;padding:4px 0;border-bottom:1px solid #252525}
+.online-map-card dt,.online-map-card small,.online-map-card p{color:#b3b3b3}
+.online-map-card dd{margin:0;overflow-wrap:anywhere}
+.online-map-card a{color:#fff}
+.online-map-card p{margin:7px 0}
+.online-map-card small{display:block;margin-top:9px}
+.online-map-message{left:50%;top:50%;transform:translate(-50%,-50%);max-width:75%;text-align:center;background:#101010;padding:12px;border-radius:8px;color:var(--warning)}
+.online-map-message button{display:block;margin:8px auto 0}
+@media(max-width:650px){.online-map-card{top:60px;width:min(240px,62%);max-height:45%}.online-map-tools form{max-width:min(240px,70vw)}}
+
+.survival-results{list-style:none;margin:8px 0;padding:0;display:grid;gap:4px}.survival-results button{text-align:left;width:100%;font-size:11px}.online-map-card details>button{margin:4px 3px 4px 0}.online-map-card a{overflow-wrap:anywhere}
