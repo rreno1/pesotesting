@@ -1761,5 +1761,32 @@
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
     "description": "Platy graphite crystals from Kimmirut on Baffin Island. The specimen shows plates, not individual atomic layers.",
     "pinnedSha256": "17b8707c45f1a2e0e7e615c4878587c9d5621a672acc6bb3815a9ea439d18f70"
+  },
+  {
+    "id": "reticulated-python",
+    "file": "RETICULATED PYTHON.jpg",
+    "credit": "Kirkamon A. Cabello",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "description": "A reticulated python coiled around tree branches in Misamis Oriental, its head and patterned scales visible.",
+    "pinnedSha256": "349bb80d1087f9ee4f16cf73321ff42a274f81e37796c17a7203e970e2520976"
+  },
+  {
+    "id": "eggplant",
+    "file": "Philippine Eggplant.jpg",
+    "credit": "Sabutananvinceaaron",
+    "license": "CC0 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "description": "A slender purple eggplant still attached to the plant, photographed in the Philippines.",
+    "pinnedSha256": "ba2521700678a2f42e0fc8938b0a6a9606e0661c022879bcd58fd575617088db"
+  },
+  {
+    "id": "mangroves",
+    "file": "Mangroves at Bakhawan Eco-park and Research Centre.jpg",
+    "credit": "Paolobon140",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "description": "Mangrove trunks and exposed roots at Bakhawan Eco-park in Kalibo, Aklan, Philippines.",
+    "pinnedSha256": "cdea315607ad1f474e79f30e64aeda2c9763ef0894f2cdb4032c914cd30c6348"
   }
 ]
