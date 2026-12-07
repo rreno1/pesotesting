@@ -1503,5 +1503,32 @@
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
     "description": "A living clump of culinary pandan (Pandanus amaryllifolius) with long, narrow green leaves.",
     "pinnedSha256": "1b5dbb51318a992bcd0c7ae44a2ea9e19510ee91e482d8de86d38366213b72ea"
+  },
+  {
+    "id": "weaver-ants",
+    "file": "Close-up photograph of Oecophylla smaragdina (Red weaver ant).jpg",
+    "credit": "Basile Morin",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "description": "An Asian weaver ant with orange legs and a segmented body, photographed in Laos.",
+    "pinnedSha256": "f296b69d2d63fc01552f80563bd22e3e2b6a9ee9832b4e0ba93a5415f7a0bb7f"
+  },
+  {
+    "id": "mud-crabs",
+    "file": "Scylla serrata.jpg",
+    "credit": "Almandine",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "description": "Dorsal view of a male giant mud crab (Scylla serrata) from Mie, Japan, one example of a mud crab species.",
+    "pinnedSha256": "dce03a73527641d1b5d8af0ae19dd7bd1e1684c76b00e3b7d2dea74633479977"
+  },
+  {
+    "id": "coral-reefs",
+    "file": "Coral reef in Tubbataha Natural Park.jpg",
+    "credit": "Catherine Kim (University of Queensland)",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "description": "Branching reef-building coral and small reef fish photographed at Tubbataha Reefs Natural Park, Philippines.",
+    "pinnedSha256": "ded7df37d69f0a9f9a9cb1ac916c8a4734cb4bd543aebc4bfb25ba7e4376294b"
   }
 ]
