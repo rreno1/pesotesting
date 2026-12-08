@@ -1,5 +1,6 @@
-import type {Entry} from '../catalog';
-export const subjectEntries: Entry[] = [
+import {coreEntries, mech} from '../shared';
+import type {Entry} from '../../catalog';
+const articles: Entry[] = [
   {
     "id": "concrete-slump-cone",
     "title": "What a concrete slump cone can and cannot measure",
@@ -1196,3 +1197,8 @@ export const subjectEntries: Entry[] = [
     "photo": null
   }
 ];
+
+export const subjectEntries: Entry[] = [...articles, ...coreEntries([
+{id:'levers-mechanical-advantage',title:'Why a lever multiplies force',topic:'Pivot, moment arm and mechanical advantage',category:'Engineering',group:'Simple machines',aliases:['fulcrum','pivot','mechanical advantage','lever arm'],summary:'A longer input moment arm can balance a larger force acting closer to the pivot.',body:'For a rigid lever in equilibrium, clockwise and counterclockwise torques balance. Torque depends on force and on the perpendicular distance from the pivot to the force’s line of action. An ideal lever can trade distance for force, but it does not create energy. Friction and deformation change real performance.',example:'In a simple drawing, a downward force 30 cm from the pivot balances three times that force applied in the opposite rotational direction 10 cm from the pivot. The example describes torque balance, not a safe lifting capacity.',facts:['A lever rotates about a fulcrum.','A force aimed directly through the pivot produces no turning torque.','A longer effort arm can increase ideal force advantage.'],refs:mech,related:['pulleys-and-load-sharing']},
+{id:'pulleys-and-load-sharing',title:'Fixed and movable pulleys',topic:'Ideal load sharing',category:'Engineering',group:'Simple machines',aliases:['block and tackle','fixed pulley','mechanical advantage'],summary:'A fixed pulley can redirect a pull; a movable pulley can let more than one rope segment support a load.',body:'In an ideal arrangement, a light rope passing through frictionless pulleys has equal tension throughout. A fixed pulley by itself changes the direction of force without changing its magnitude. If two vertical rope segments each support the moving load, each can carry half its weight in the ideal example; the operator must pull more rope than the load rises.',example:'Actual lifting equipment has friction, anchor limits and load ratings. Do not use an ideal diagram to judge a working load, design a rig, or support a person.',facts:['Count the rope segments that lift the moving assembly, not just the number of wheels.','A fixed pulley can redirect a force without multiplying it.','Reduced ideal input force requires increased pull distance.'],refs:mech,related:['levers-mechanical-advantage']}
+])];

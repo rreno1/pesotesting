@@ -1,7 +1,7 @@
-import {Card,Button} from '../../shared/ui/SystemUI';
+import {Card,Button} from '../ui/SystemUI';
 import {useState} from 'react';
 import {ExternalLink,BookOpen,ChevronDown} from 'lucide-react';
 import type {Reference} from './references';
 import {contentFor} from './offlineContent';
-import {aliases,articlePath} from '../guides/content';
+import {aliases,articlePath} from '../../features/survival-guides/content';
 export function ReferenceCard({item:r}:{item:Reference}){const [open,setOpen]=useState(false);const body=contentFor(r.title);const guide=r.module==='Survival Guides'?aliases[r.title]:undefined;if(guide)return <Card className="reference-card"><a href={articlePath(guide)} className="reference-open"><div className="resource-meta">{r.category} · FIELD GUIDE</div><h3>{r.title}</h3><p>{r.description}</p><span className="reference-read"><BookOpen size={14}/> Read guide</span></a></Card>;return <Card className="reference-card"><Button type="button" variant="plain" className="reference-open" aria-expanded={open} onClick={()=>setOpen(v=>!v)}><div className="resource-meta">{r.publisher} · {body.length?'OFFLINE SUMMARY':'REFERENCE INDEX'}</div><h3>{r.title}</h3><p>{r.description}</p><div className="reference-source"><span className="reference-read"><BookOpen size={14}/> {open?'Close':body.length?'Read offline':'View details'}</span><ChevronDown size={15} className={open?'expanded':''}/></div></Button>{open&&<div className="reference-body"><h4>Field reference</h4>{body.length?body.map((p,i)=><p key={i}>{p}</p>):<p>No local summary is installed for this item.</p>}<p className="module-note">CyberScout summary, not the complete official publication. Use official guidance and appropriate training.</p><a href={r.url} target="_blank" rel="noopener noreferrer">Original source (internet) <ExternalLink size={14}/></a></div>}</Card>}

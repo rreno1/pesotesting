@@ -4,8 +4,8 @@ dist/
 !.env.example
 
 # Generated, optimized guide photographs (downloaded at build time)
-src/features/guides/photos/*.webp
-src/features/guides/photos/available.json
+src/features/survival-guides/photos/*.webp
+src/features/survival-guides/photos/available.json
 
 src/features/encyclopedia/photos/*.webp
 src/features/encyclopedia/photos/available.json

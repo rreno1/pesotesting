@@ -5,7 +5,7 @@ import {ReaderRail} from '../../shared/ui/ReaderRail';
 import {useDeferredValue,useMemo,useState} from 'react';
 import {Bookmark,Sprout} from 'lucide-react';
 import {agricultureArticles,type AgricultureArticle} from './content';
-import {matchesTerms,searchTerms} from '../library/search';
+import {matchesTerms,searchTerms} from '../../shared/reference/search';
 import './agriculture.css';
 import {AgriculturePhotoFigure,agricultureCover,agricultureStep} from './Photo';
 

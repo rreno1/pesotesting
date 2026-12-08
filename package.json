@@ -7,7 +7,7 @@
     "dev": "vite",
     "build": "npm run photos:prepare && npm run encyclopedia:photos && tsc --noEmit && vite build",
     "preview": "vite preview",
-    "photos:prepare": "node scripts/prepare-guide-photos.mjs",
+    "photos:prepare": "node scripts/prepare-survival-guide-photos.mjs",
     "encyclopedia:photos": "node scripts/prepare-encyclopedia-photos.mjs"
   },
   "dependencies": {

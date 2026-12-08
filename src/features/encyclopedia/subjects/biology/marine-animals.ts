@@ -1,4 +1,4 @@
-import type { Entry } from './catalog';
+import type { Entry } from '../../catalog';
 
 type Animal = {
   id: string; title: string; name: string; family: string; kind: 'turtle' | 'ray' | 'shark' | 'dolphin' | 'toothed' | 'baleen';

@@ -1,5 +1,6 @@
-import type {Entry} from '../catalog';
-export const subjectEntries: Entry[] = [
+import {coreEntries, reference} from '../shared';
+import type {Entry} from '../../catalog';
+const articles: Entry[] = [
   {
     "id": "contour-gauge",
     "title": "How a pin contour gauge records a profile",
@@ -1253,3 +1254,7 @@ export const subjectEntries: Entry[] = [
     "photo": null
   }
 ];
+
+export const subjectEntries: Entry[] = [...articles, ...coreEntries([
+{id:'measurement-resolution',title:'Resolution, precision and accuracy',topic:'Understanding measuring instruments',category:'Tools & Equipment',group:'Measurement',aliases:['calipers','ruler','repeatability','zero offset'],summary:'A finely marked tool is not necessarily accurate, and similar repeated readings do not prove that a tool is unbiased.',body:'Resolution describes how small a difference the measuring system can indicate. Precision concerns agreement between repeated measurements under specified conditions. Accuracy is closeness to an accepted reference or true value. A systematic zero offset can affect every reading even when the readings agree closely.',example:'A caliper that consistently reads 0.2 mm when closed may return nearly identical readings for the same object while still being offset. A finer digital display does not by itself remove the offset.',facts:['Resolution and accuracy are not synonyms.','A reference check helps identify systematic errors.','Repeated readings can reveal spread but not necessarily bias.'],refs:reference('JCGM · International Vocabulary of Metrology','https://www.bipm.org/en/committees/jc/jcgm/publications'),related:['si-prefixes']}
+])];

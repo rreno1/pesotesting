@@ -1,5 +1,7 @@
-import type {Entry} from '../catalog';
-export const subjectEntries: Entry[] = [
+import {coreEntries, reference} from '../shared';
+import {scienceEntries} from '../shared';
+import type {Entry} from '../../catalog';
+const articles: Entry[] = [
   {
     "id": "titan-radar-river-valley",
     "title": "What radar revealed about a long channel on Titan",
@@ -1219,3 +1221,25 @@ export const subjectEntries: Entry[] = [
     "photo": null
   }
 ];
+
+export const subjectEntries: Entry[] = [...articles, ...coreEntries([
+{id:'lunar-phases-cycle',title:'Why the Moon changes phase',topic:'A changing view of the sunlit half',category:'Astronomy',group:'Moon and eclipses',aliases:['waxing','waning','new moon','full moon'],summary:'Ordinary lunar phases come from seeing different portions of the Moon’s sunlit half as it orbits Earth.',body:'The Sun always illuminates about half the Moon except during a lunar eclipse. At new Moon the sunlit side mainly faces away from Earth; at full Moon it mainly faces us. A quarter Moon looks half-lit because the word quarter refers to the position in the phase cycle, not the lit fraction you see.',example:'Place a ball in a single lamp’s light and imagine observing from different positions. The illuminated side follows the lamp, but the visible fraction changes with the viewing angle. In the sky, the Moon’s orbit changes the relative viewing geometry.',facts:['Earth’s shadow does not cause ordinary lunar phases.','Waxing means the visible lit fraction is increasing.','The same phase can look rotated from different locations.'],refs:reference('NASA Science · Moon phases','https://science.nasa.gov/moon/moon-phases/'),related:['eclipse-seasons','spring-and-neap-tides']}
+]), ...scienceEntries([
+{id:'eclipse-seasons',title:'Why eclipses do not happen every month',scientific:'Orbital nodes and eclipse seasons',category:'Astronomy',group:'Moon and eclipses',aliases:['eclipse geometry','orbital inclination','lunar nodes'],refs:['eclipse','moon','solarSafety'],
+  summary:'An eclipse requires the Moon to reach the right phase while near a crossing of its tilted orbit and Earth’s orbital plane.',
+  body:'The Moon’s orbit is inclined relative to the plane of Earth’s orbit around the Sun. The two planes meet along a line, and the Moon crosses Earth’s orbital plane at two nodes. A new or full Moon far from a node normally passes above or below the alignment needed for an eclipse.',
+  context:'During an eclipse season the Sun lies near the line of nodes, so a new Moon near a node can cause a solar eclipse and a full Moon near a node can pass into Earth’s shadow. A solar eclipse is visible only from places in the appropriate part of the moving shadow.',
+  facts:['Most new moons do not produce solar eclipses.','Most full moons do not enter Earth’s shadow.','A node is a crossing, not a fixed object in space.'],related:['annular-solar-eclipse','stellar-parallax'],
+  safety:'Never view an uneclipsed, partial or annular Sun directly without proper solar eye protection. Consult official eclipse-viewing guidance.'},
+{id:'annular-solar-eclipse',title:'Annular solar eclipses',scientific:'Apparent size and the antumbra',category:'Astronomy',group:'Moon and eclipses',aliases:['ring of fire','annulus','solar eclipse'],refs:['types','eclipse','solarSafety'],
+  summary:'An annular eclipse occurs when the aligned Moon appears too small to cover the Sun’s entire disk.',
+  body:'The Moon’s apparent diameter changes with its distance. Where an observer sees the smaller lunar disk entirely inside the solar disk, a bright ring of the Sun remains. Outside the central path another observer may see only a partial eclipse.',
+  context:'Do not mistake the ring for the solar corona visible during totality. It is the uncovered bright surface of the Sun. There is no safe naked-eye interval during an annular eclipse.',
+  facts:['Annular means ring-shaped.','The Sun’s surface remains partly exposed throughout annularity.','Location determines whether the event looks annular or partial.'],related:['eclipse-seasons','stellar-parallax'],
+  safety:'Do not look at the Sun without proper solar eye protection during any part of an annular eclipse. Ordinary sunglasses are not sufficient.'},
+{id:'stellar-parallax',title:'How stellar parallax measures distance',scientific:'Astrometric parallax',category:'Astronomy',group:'Stars and distance',aliases:['parsec','distance to stars','apparent shift'],refs:['parallax'],
+  summary:'A nearby star seems to shift against farther stars when our viewpoint changes. That tiny angle reveals its distance.',
+  body:'Compare the star from positions on opposite sides of Earth’s orbit. To a good approximation, the parallax angle is half the apparent shift attributed to the orbit, after accounting for proper motion. A nearer star produces a larger shift for the same baseline.',
+  context:'By definition, a parallax of one arcsecond corresponds to one parsec. Simple inversion works best for well-measured angles; a noisy or negative measured parallax should not be interpreted as a literal negative distance.',
+  facts:['The effect depends on viewpoint, not a sudden stellar jump.','One arcsecond is one three-thousand-six-hundredth of a degree.','Parallax and proper motion are distinct.'],related:['eclipse-seasons','annular-solar-eclipse']}
+])];

@@ -10,7 +10,7 @@ import {Chat} from '../features/chat/Chat';
 import {prepareMapStyle} from '../features/maps/providers';
 const importMap=()=>import('../features/maps/OnlineMap');
 const OnlineMap=lazy(()=>{if(navigator.onLine)void prepareMapStyle().catch(()=>{});return importMap().then(m=>({default:m.OnlineMap}));});
-const SurvivalGuides=lazy(()=>import('../features/guides/SurvivalGuides').then(m=>({default:m.SurvivalGuides})));
+const SurvivalGuides=lazy(()=>import('../features/survival-guides/SurvivalGuides').then(m=>({default:m.SurvivalGuides})));
 const Agriculture=lazy(()=>import('../features/agriculture/Agriculture').then(m=>({default:m.Agriculture})));
 const FirstAid=lazy(()=>import('../features/first-aid/FirstAid').then(m=>({default:m.FirstAid})));
 const Handyman=lazy(()=>import('../features/handyman/Handyman').then(m=>({default:m.Handyman})));

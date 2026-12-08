@@ -1,5 +1,7 @@
-import type {Entry} from '../catalog';
-export const subjectEntries: Entry[] = [
+import {coreEntries, reference} from '../shared';
+import {scienceEntries} from '../shared';
+import type {Entry} from '../../catalog';
+const articles: Entry[] = [
   {
     "id": "melor-samar-overpass",
     "title": "What a 2015 satellite overpass showed after Melor reached Northern Samar",
@@ -1298,3 +1300,18 @@ export const subjectEntries: Entry[] = [
     "photo": null
   }
 ];
+
+export const subjectEntries: Entry[] = [...articles, ...coreEntries([
+{id:'pagasa-wind-signal-basics',title:'What a PAGASA wind signal means',topic:'Interpreting tropical cyclone wind warnings',category:'Meteorology',group:'Philippine weather advisories',aliases:['TCWS','tropical cyclone wind signal','PAGASA cyclone signal'],summary:'A Tropical Cyclone Wind Signal describes an anticipated wind threat in a named land area, not a cyclone’s strength everywhere.',body:'PAGASA issues the numbered signal for an area. A higher signal corresponds to stronger expected general winds and a shorter warning lead time in the signal system. Signals can differ between nearby places and change as the storm and forecasts evolve.',example:'Read the current official bulletin for your locality and check separate rainfall, flood and storm-surge information. This offline article explains terminology and does not provide live warnings or tell you whether it is safe to travel.',facts:['The signal applies to a specified area.','A wind signal does not measure rainfall or surge.','The current bulletin can supersede an earlier one.'],refs:reference('PAGASA · Tropical Cyclone Wind Signal','https://pagasa.dost.gov.ph/learning-tools/tropical-cyclone-wind-signal'),related:['weather-air-pressure']}
+]), ...scienceEntries([
+{id:'weather-air-pressure',title:'What a barometer measures',scientific:'Station and sea-level air pressure',category:'Meteorology',group:'Weather measurements',aliases:['barometer','atmospheric pressure','hectopascals'],refs:['air'],
+  summary:'A barometer measures air pressure. A weather report may show a value adjusted to sea level.',
+  body:'Air has weight, so pressure generally falls with altitude. A station on a hill and one at sea level can measure different pressures even under the same large-scale weather pattern. Adjusting station readings to a common sea-level reference helps forecasters compare them.',
+  context:'Always compare like with like: raw station pressure versus raw station pressure at the same site, or corrected sea-level pressure across sites. A falling reading is a clue, not a stand-alone forecast or direct measurement of wind speed.',
+  facts:['Pressure is force per unit area.','Hectopascals are a common weather-report unit.','Pressure trend and pressure level are different observations.'],related:['humidity-and-dew-point','heat-transfer-modes']},
+{id:'humidity-and-dew-point',title:'Relative humidity and dew point',scientific:'Water vapor, saturation and temperature',category:'Meteorology',group:'Weather measurements',aliases:['dew point','relative humidity','water vapor'],refs:['humidity'],
+  summary:'Relative humidity describes how close the air is to saturation at its current temperature. Dew point expresses that moisture as a temperature.',
+  body:'Relative humidity compares the actual vapor pressure with the saturation vapor pressure at the same air temperature. Cooling the air without changing its water vapor can raise relative humidity because saturation vapor pressure falls as temperature falls.',
+  context:'The dew point is the temperature at which air with that vapor content would become saturated under standard interpretation. Dew on a surface depends on whether that surface cools enough; a high relative humidity alone does not show where condensation will occur.',
+  facts:['Equal relative humidity can accompany different vapor amounts.','Dew point is reported in temperature units.','Air at saturation has 100% relative humidity under the same convention.'],related:['weather-air-pressure','heat-transfer-modes']}
+])];

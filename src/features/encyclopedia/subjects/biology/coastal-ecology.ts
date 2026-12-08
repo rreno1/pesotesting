@@ -1,4 +1,4 @@
-import type { Entry } from './catalog';
+import type { Entry } from '../../catalog';
 
 const refs: Record<string, {label:string;url:string}> = {
  PH:{label:'SEAFDEC · Handbook of Mangroves in the Philippines, Panay',url:'https://repository.seafdec.org.ph/handle/10862/3053'},

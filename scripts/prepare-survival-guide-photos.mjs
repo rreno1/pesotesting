@@ -1,8 +1,8 @@
 import {createHash} from 'node:crypto';
 import {mkdir,readFile,writeFile,rm} from 'node:fs/promises';
 import sharp from 'sharp';
-const folder=new URL('../src/features/guides/photos/',import.meta.url);
-const source=JSON.parse(await readFile(new URL('../src/features/guides/photo-sources.json',import.meta.url),'utf8'));
+const folder=new URL('../src/features/survival-guides/photos/',import.meta.url);
+const source=JSON.parse(await readFile(new URL('../src/features/survival-guides/photo-sources.json',import.meta.url),'utf8'));
 await mkdir(folder,{recursive:true});
 const headers={'User-Agent':'CyberScoutFieldDeck/0.4.0 (offline educational guide photo packaging; https://github.com/rreno1/pesotesting)'};
 const wait=ms=>new Promise(resolve=>setTimeout(resolve,ms));

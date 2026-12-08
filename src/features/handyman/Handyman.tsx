@@ -3,9 +3,9 @@ import {useCardBatch,BatchMore} from '../../shared/ui/CardBatch';
 import {useDeferredValue,useMemo,useState} from 'react';
 import {ReaderByline} from '../../shared/ui/ReaderByline';
 import {ReaderRail} from '../../shared/ui/ReaderRail';
-import {ReferenceCard} from '../library/ReferenceCard';
-import {searchReferences} from '../library/references';
-import {matchesTerms,searchTerms} from '../library/search';
+import {ReferenceCard} from '../../shared/reference/ReferenceCard';
+import {searchReferences} from '../../shared/reference/references';
+import {matchesTerms,searchTerms} from '../../shared/reference/search';
 import {handymanEntries,handymanReviewed} from './content';
 import './handyman.css';
 

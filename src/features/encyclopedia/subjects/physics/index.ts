@@ -1,5 +1,7 @@
-import type {Entry} from '../catalog';
-export const subjectEntries: Entry[] = [
+import {coreEntries, reference} from '../shared';
+import {scienceEntries} from '../shared';
+import type {Entry} from '../../catalog';
+const articles: Entry[] = [
   {
     "id": "camera-obscura-box",
     "title": "How a box camera obscura brings an optical image inside",
@@ -1084,3 +1086,18 @@ export const subjectEntries: Entry[] = [
     "photo": null
   }
 ];
+
+export const subjectEntries: Entry[] = [...articles, ...coreEntries([
+{id:'newton-third-law',title:'Why paired forces don’t cancel',topic:'Newton’s third law of motion',category:'Physics',group:'Forces and motion',aliases:['action and reaction','Newton’s third law','interaction pair'],summary:'Forces in a third-law pair are equal and opposite, but they act on different objects.',body:'If object A pushes on object B, B pushes on A with an equal force in the opposite direction. Those two forces cannot cancel in a calculation for A alone because only one of them acts on A. To predict A’s acceleration, combine all the forces that actually act on A.',example:'When pushing a cart horizontally, your hand pushes the cart and the cart pushes your hand. The cart can accelerate if the horizontal forces on the cart itself do not balance. Two equal interaction forces do not mean the same acceleration for both objects.',facts:['Each force in the pair acts on a different object.','An interaction pair acts at the same time.','Objects with unequal masses can accelerate differently.'],refs:reference('OpenStax Physics · Newton’s third law','https://openstax.org/books/physics/pages/4-4-newtons-third-law-of-motion'),related:['buoyancy-archimedes','levers-mechanical-advantage']}
+]), ...scienceEntries([
+{id:'buoyancy-archimedes',title:'Buoyancy and displaced fluid',scientific:'Archimedes’ principle',category:'Physics',group:'Forces in fluids',aliases:['buoyant force','displacement','why boats float'],refs:['buoyancy'],
+  summary:'The upward buoyant force equals the weight of the fluid an object displaces.',
+  body:'Pressure in a resting fluid increases with depth, so the upward force on a submerged object can exceed the downward fluid force on its upper side. The net force from the fluid is upward. An object floating at rest displaces enough liquid to balance its own weight.',
+  context:'A hollow hull spreads a vessel’s mass over a larger volume. It can displace a useful amount of water before flooding over the sides. This does not tell you a boat’s safe load: stability, freeboard and approved capacity matter separately.',
+  facts:['Buoyancy acts on submerged parts of an object.','A floating object at rest has balanced vertical forces.','A floating steel hull does not contradict the density of solid steel.'],related:['butuan-boats','heat-transfer-modes']},
+{id:'heat-transfer-modes',title:'Conduction, convection and radiation',scientific:'Modes of thermal energy transfer',category:'Physics',group:'Heat and materials',aliases:['heat transfer','thermal radiation','convection'],refs:['heat'],
+  summary:'Heat can move by direct interaction within material, by moving fluid, or by electromagnetic radiation.',
+  body:'Conduction transfers energy between neighboring parts of material. Convection transports energy with moving liquid or gas. Radiation transfers energy as electromagnetic waves and does not need matter between source and target.',
+  context:'Several modes often occur together. In a warm room, energy can pass through a wall by conduction, move with circulating air by convection, and transfer directly between surfaces by radiation.',
+  facts:['Liquids and gases can both convect.','Radiation can transfer energy through a vacuum.','Different materials conduct heat at different rates.'],related:['buoyancy-archimedes','humidity-and-dew-point']}
+])];

@@ -5,7 +5,7 @@ import {ReaderRail} from '../../shared/ui/ReaderRail';
 import {memo,useDeferredValue,useEffect,useMemo,useRef,useState} from 'react';
 import {ArrowUpRight,Bookmark,Shuffle,Lightbulb,History} from 'lucide-react';
 import {readLocal,writeLocal} from '../../core/storage/localStorage';
-import {matchesTerms,searchTerms} from '../library/search';
+import {matchesTerms,searchTerms} from '../../shared/reference/search';
 import {entries,categories,entryFor,entryPath,type Entry} from './catalog';
 type Photo={id:string;file:string;credit:string;license:string;licenseUrl:string;description?:string;sourceUrl?:string;edit?:string};
 const images=import.meta.glob('./photos/*.webp',{eager:true,query:'?url',import:'default'}) as Record<string,string>;

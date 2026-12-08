@@ -1,5 +1,7 @@
-import type {Entry} from '../catalog';
-export const subjectEntries: Entry[] = [
+import {marineAnimals} from './marine-animals';
+import {coastalEcology} from './coastal-ecology';
+import type {Entry} from '../../catalog';
+const articles: Entry[] = [
   {
     "id": "philippine-eagle",
     "title": "Philippine eagle",
@@ -5816,3 +5818,5 @@ export const subjectEntries: Entry[] = [
     ]
   }
 ];
+
+export const subjectEntries: Entry[] = [...articles, ...marineAnimals, ...coastalEcology];

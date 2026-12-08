@@ -1,5 +1,6 @@
-import type {Entry} from '../catalog';
-export const subjectEntries: Entry[] = [
+import {coreEntries, reference, si} from '../shared';
+import type {Entry} from '../../catalog';
+const articles: Entry[] = [
   {
     "id": "jali-nested-grid",
     "title": "Reading two scales of repetition in a carved marble jali",
@@ -1091,3 +1092,8 @@ export const subjectEntries: Entry[] = [
     "photo": null
   }
 ];
+
+export const subjectEntries: Entry[] = [...articles, ...coreEntries([
+{id:'ratio-scale-models',title:'Ratios and scale models',topic:'Proportional lengths',category:'Mathematics',group:'Ratios and measurement',aliases:['scale factor','similar figures','unit ratio'],summary:'A scale factor multiplies corresponding lengths by a constant ratio.',body:'Write a scale ratio with matching units before converting. A 1:100 model means one unit on the model represents 100 of the same units on the object. Similar shapes keep their corresponding angles even though the lengths change. Area and volume do not scale in the same way as length.',example:'If a 1:100 floor plan shows a 3.5 cm wall, its represented length is 350 cm, or 3.5 m. If a drawing is printed at half size, check its scale bar rather than relying on the original printed ratio.',facts:['1:100 is a length ratio, not an area ratio.','Doubling both sides of a square quadruples its area.','A scale bar shrinks with the drawing when it is resized uniformly.'],refs:reference('OpenStax Elementary Algebra · Proportion and similar figures','https://openstax.org/books/elementary-algebra-2e/pages/8-7-solve-proportion-and-similar-figure-applications'),related:['reading-contour-lines','si-prefixes']},
+{id:'si-prefixes',title:'Metric prefixes without guesswork',topic:'Powers of ten in measurement',category:'Mathematics',group:'Ratios and measurement',aliases:['kilo','milli','micro','metric conversion','SI units'],summary:'An SI prefix scales a unit by a specified power of ten, and its symbol is case-sensitive.',body:'Kilo means one thousand, milli means one thousandth, and micro means one millionth. Put the prefix symbol directly beside the unit symbol and leave a space between the number and the combined symbol. The difference between m and M matters: milli means 10⁻³ and mega means 10⁶.',example:'A length of 2.5 m is 2,500 mm. For area, apply the factor in both dimensions: one square metre equals one million square millimetres.',facts:['The prefix micro uses the symbol μ.','A kilometre contains a thousand metres.','Unit prefixes do not change the physical quantity.'],refs:si,related:['ratio-scale-models','measurement-resolution']}
+])];

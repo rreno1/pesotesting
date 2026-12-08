@@ -6,7 +6,7 @@ import {memo,useDeferredValue,useEffect,useMemo,useRef,useState} from 'react';
 import {ArrowUpRight,Bookmark} from 'lucide-react';
 import {guides,guideFor,articlePath,type Guide} from './content';
 import {Photo,Figure} from './Photo';
-import {matchesTerms,searchTerms} from '../library/search';
+import {matchesTerms,searchTerms} from '../../shared/reference/search';
 const covers=import.meta.glob('./images/*.svg',{eager:true,query:'?url',import:'default'}) as Record<string,string>;
 const cover=(g:Guide)=>covers['./images/'+g.art+'.svg'];
 const key='cyberscout:guide-bookmarks';

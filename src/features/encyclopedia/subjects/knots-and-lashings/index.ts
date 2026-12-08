@@ -1,5 +1,6 @@
-import type {Entry} from '../catalog';
-export const subjectEntries: Entry[] = [
+
+import type {Entry} from '../../catalog';
+const articles: Entry[] = [
   {
     "id": "zeppelin-bend",
     "title": "Recognizing the two crossing ends of a Zeppelin bend",
@@ -1045,3 +1046,5 @@ export const subjectEntries: Entry[] = [
     ]
   }
 ];
+
+export const subjectEntries: Entry[] = [...articles];
