@@ -4,6 +4,7 @@ import maplibregl from 'maplibre-gl';
 import type {Map as LibreMap,StyleSpecification,Marker} from 'maplibre-gl';
 import {json,barangayAt,nearby,coordinateInput,namriaLayer,dpwhRoads,routeBetween,MARINE,prepareMapStyle,cancelPendingMapStyle,distance} from './providers';
 import type {Nearby} from './providers';
+import {isPhilippineAddress,localityField,mayBeInPhilippines} from './locationDetails';
 import {Spinner} from '../../shared/ui/Spinner';
 import {Crosshair,Search,LocateFixed,Plus,Minus} from 'lucide-react';
 import 'maplibre-gl/dist/maplibre-gl.css';
@@ -63,14 +64,14 @@ export function OnlineMap(){
   if(!ready||busy||moving)return;const c=begin();setAddress(null);setHeight(null);setDetails('Looking up location…');
   const params=new URLSearchParams({lat:String(point.lat),lon:String(point.lon),limit:'1'});
   const dem=new URL(ELEVATION);dem.searchParams.set('latitude',String(point.lat));dem.searchParams.set('longitude',String(point.lon));
-  const inPhilippines=point.lat>=4&&point.lat<=22&&point.lon>=116&&point.lon<=128;
+  const inPhilippines=mayBeInPhilippines(point);
   const boundary=inPhilippines?barangayAt(point,c.signal).then(value=>({value,failed:false}),()=>({value:null,failed:true})):null;
   const [a,e]=await Promise.allSettled([json<Result>(GEOCODER+'/reverse?'+params,c.signal),json<{elevation?:number[]}>(dem.href,c.signal)]);
   if(c.signal.aborted)return;
   const props=a.status==='fulfilled'?a.value.features?.[0]?.properties:null;
   const h=e.status==='fulfilled'?e.value.elevation?.[0]:null;
   setAddress(props||null);setHeight(typeof h==='number'&&Number.isFinite(h)?h:null);setDetails((props?'Address: nearby mapped feature, not exact containment. ':'Address provider returned no result. ')+(typeof h==='number'?'Elevation: 90 m DEM estimate.':'Elevation unavailable.'));
-  if(boundary||props?.countrycode==='PH'){const result=await (boundary??barangayAt(point,c.signal).then(value=>({value,failed:false}),()=>({value:null,failed:true})));if(!c.signal.aborted){setBarangay(result.value);setBoundaryStatus(result.failed?'PSA/NAMRIA boundary service unavailable.':result.value?'PSA/NAMRIA indicative boundary, June 2016; not current legal verification.':'No unique PSA/NAMRIA indicative barangay match.');}}if(!c.signal.aborted)setBusy(false);
+  if(boundary||(props&&isPhilippineAddress(props))){const result=await (boundary??barangayAt(point,c.signal).then(value=>({value,failed:false}),()=>({value:null,failed:true})));if(!c.signal.aborted){setBarangay(result.value);setBoundaryStatus(result.failed?'PSA/NAMRIA boundary service unavailable.':result.value?'PSA/NAMRIA indicative boundary, June 2016; not current legal verification.':'No unique PSA/NAMRIA indicative barangay match.');}}if(!c.signal.aborted)setBusy(false);
  }
  async function search(){
   if(!ready||!query.trim())return;const coordinate=coordinateInput(query);if(coordinate){requests.current?.abort();setBusy(false);setSearching(false);setSearchStatus('');setPlaces([]);fly(coordinate);return;}const c=begin();setPlaces([]);setSearching(true);setSearchStatus('Searching places…');
@@ -109,7 +110,7 @@ export function OnlineMap(){
   if(m.getLayer('reference-route'))m.removeLayer('reference-route');if(m.getSource('reference-route'))m.removeSource('reference-route');
   try{const r=await routeBetween(routeStart,point,routeMode,c.signal);if(c.signal.aborted||map.current!==m)return;m.addSource('reference-route',{type:'geojson',data:{type:'Feature',geometry:r.geometry,properties:{}}});m.addLayer({id:'reference-route',type:'line',source:'reference-route',layout:{'line-join':'round','line-cap':'round'},paint:{'line-color':'#71f59c','line-width':3}});setRouteStatus((r.distance/1000).toFixed(2)+' km · '+Math.ceil(r.duration/60)+' min estimated to '+point.lat.toFixed(5)+', '+point.lon.toFixed(5)+'. Endpoint connections, closures and hazards unverified.');}catch{if(!c.signal.aborted)setRouteStatus('Route unavailable or endpoints not reliably connected. No route drawn.');}}
  const p=address||{};
- const fields=[['Coordinates',point.lat.toFixed(6)+', '+point.lon.toFixed(6)],['Country',barangay?'Philippines':display(p.country)],['Region / State',display(barangay?.reg_name||p.state)],['Province / County',display(barangay?.prov_name||p.county)],['Municipality / City',display(barangay?.city_name||p.city)],['Barangay / Locality',display(barangay?.brgy_name||p.district||p.locality)],['Street',display(p.street)],['ZIP / Postal code',display(p.postcode)],['Elevation',height===null?'Not available':Math.round(height)+' m · DEM']];
+ const fields=[['Coordinates',point.lat.toFixed(6)+', '+point.lon.toFixed(6)],['Country',barangay?'Philippines':display(p.country)],['Region / State',display(barangay?.reg_name||p.state)],['Province / County',display(barangay?.prov_name||p.county)],['Municipality / City',display(barangay?.city_name||p.city)],localityField(point,p,barangay),['Street',display(p.street)],['ZIP / Postal code',display(p.postcode)],['Elevation',height===null?'Not available':Math.round(height)+' m · DEM']];
  return <main className="online-map" aria-label="Online map">
  <div ref={host} className="online-map-canvas" aria-label="Interactive world map"/>
  {online&&ready&&<span className="online-map-reticle" aria-hidden="true"/>}
