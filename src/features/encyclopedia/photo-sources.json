@@ -4085,5 +4085,15 @@
     "originalSha256": "7653ecbc21c43f805b3993596b9a3bc6118b304603c60d863b9a020bc5d43927",
     "pinnedSha256": "2cb5d29309392a418a5daeb9d8105d22319fac644537417d73bf71f11fb433a5",
     "edit": "resized"
+  },
+  {
+    "id": "intertidal-mudflats",
+    "file": "Schiermonnikoog marina 4.jpg",
+    "credit": "Jvhertum",
+    "license": "Public domain",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Schiermonnikoog_marina_4.jpg",
+    "description": "Exposed wet mud at low tide in the Wadden Sea near Schiermonnikoog, Netherlands; boats mark the shallow water in the distance.",
+    "edit": "resized"
   }
 ]

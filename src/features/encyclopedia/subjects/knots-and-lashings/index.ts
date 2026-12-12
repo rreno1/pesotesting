@@ -20,6 +20,10 @@ const articles: Entry[] = [
         "body": "In the tabletop photograph the red and blue cords have separate standing portions on opposite sides. Each color is visible near the middle, and the short ends leave in opposite directions from the standing portions. The colors are simply markers for following each path through the center."
       },
       {
+        "title": "Tie a Zeppelin bend for light camp chores",
+        "body": "Use two loose cords of similar thickness in different colors. Leave yourself enough tail to work with. Practice on a table before joining cords for a light task such as bundling empty bags.\n\n1. Make two opposing loops. In the photos, the blue tail crosses above its long part and the red tail crosses below its long part.\n2. Lay the blue loop over the red loop with their openings aligned. Keep the tails on opposite sides, not trapped between the loops.\n3. Take the blue tail down around the edge of both loops and back up through the shared opening.\n4. Take the red tail up around the other edge of both loops and back down through the opening. The two tails pass each other in opposite directions.\n\nBefore tightening, trace each tail through both loops. Pull the two long parts and then the tails to snug the knot evenly. If both tails point the same way, either tail missed a loop, or the knot slips under a gentle hand tug, undo it and try again. Do not use this guide for climbing, rescue, towing, lifting, or supporting a person."
+      },
+      {
         "title": "How to read the evidence",
         "body": "The finished object is an unloaded sample. It says nothing about breaking strength, slippery materials, climbing, rescue or appropriate loads."
       }
@@ -33,6 +37,10 @@ const articles: Entry[] = [
       {
         "label": "Primary reference · Finished bends",
         "url": "https://commons.wikimedia.org/wiki/File:Zeppelin_Bend_Final.jpg"
+      },
+      {
+        "label": "Animated Knots by Grog · Zeppelin bend technique",
+        "url": "https://www.animatedknots.com/zeppelin-bend-knot"
       }
     ],
     "photo": null,
